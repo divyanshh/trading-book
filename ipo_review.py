@@ -8804,6 +8804,360 @@ FOOTNOTE_NOV_30_0930 = (
     "positive 29% of the time), which is measured."
 )
 
+
+def _for_dec_01() -> list[IPO]:
+    """Tuesday 1 December, written on Monday evening's boards — investorgain
+    stamped 30-Nov 18:37 (TMC Transformers 16:10) and ipowatch's board, dated
+    30 November with no clock.
+
+    Two rows moved enough to change their calls. **Encube Ethicals went from a
+    zero premium at 09:30 to Rs 161 by the evening**, the largest one-day move
+    this review has recorded on an unopened issue, and it turns a LEAN SKIP into
+    a provisional buy. **Integris Medtech is priced at last** — Rs 450-473,
+    Rs 1,112.60 Cr, anchors done, 4 to 8 December — and arrives with a Rs 53
+    premium, so it stops being a NO CALL. Foodlink closed at 3.1x with its
+    premium down to Rs 1, which grades the SKIP rather than revisiting it, and
+    Matangi opens this morning. One new name appeared, TMC Transformers, with
+    neither band nor premium. Derived from the 30 November 09:30 cards; those
+    stay above."""
+    foodlink_m, matangi_m, monomark_m, swara_m, encube_m, integris_m, mahanadi_m, siddhivinayak_m = (
+        _for_nov_30_0930()
+    )
+    foodlink = replace(
+        foodlink_m,
+        call="CLOSED 30 NOV — the SKIP stands, and the book finished at 3.1x",
+        dates="opened 26 Nov · closed 30 Nov · allotment today, 1 Dec · listing 3 Dec",
+        gmp="₹1 — 0.52% on ₹191 (investorgain 30-Nov 18:37) · ipowatch ₹1, 0.52%, dated 30 Nov",
+        gmp_pct=0.52,
+        expected="~−2.1%",
+        apply_as="closed",
+        book="3.1x overall at the close (investorgain) — no QIB/NII/retail split on either board",
+        stats=(
+            ("price band", "₹181 – ₹191"),
+            ("lot size", "78 shares ≈ ₹14,898 at the cap"),
+            ("issue size", "₹360.76 Cr"),
+            ("final book", "3.1x overall — investorgain, after the 30 Nov close"),
+            ("grey market", "₹1 on both boards, stamped 30 Nov evening"),
+            ("premium, in sequence", "₹21 → ₹18 → ₹7 → ₹4 → ₹3.5 → ₹1 across six prints"),
+            ("what is still open", "allotment today; the 3 Dec listing is the grading"),
+        ),
+        flags=(
+            ("premium ₹21 → ₹1 — it fell in every one of six prints", "fail"),
+            ("0.52% is ~−2.1% once the 2.6-point haircut comes off", "fail"),
+            ("the final 3.1x is barely twice the 1.49x it carried after day 2", "warn"),
+            ("neither board publishes the QIB/NII/retail split of the final", "warn"),
+            ("ipowatch still flags the row Open — its status field is stale", "warn"),
+        ),
+        note=(
+            foodlink_m.note
+            + " <strong>1 December: it is closed, and the SKIP is a graded call rather than a live "
+            "one.</strong> The book finished at <b>3.1x</b> overall on investorgain&rsquo;s reading "
+            "&mdash; roughly double the 1.49x it carried into the last day, which is the ordinary "
+            "last-day surge and not a rescue. <b>Neither board publishes the QIB, NII and retail "
+            "split of that final</b>, so the thing this review actually objected to &mdash; a book "
+            "carried by the retail tail while QIB sat at exactly 1.00x &mdash; cannot be checked "
+            "against the close. The premium is the clearer signal: <b>₹3.5 &rarr; ₹1</b> over the "
+            "closing day, <b>0.52%</b> of the ₹191 cap, <b>~&minus;2.1%</b> after the haircut, and "
+            "both boards agree on it for the first time in three sessions. <b>Allotment is today "
+            "and it lists on 3 December</b>, which is when this call gets graded alongside "
+            "Mahanadi&rsquo;s and Crystal&rsquo;s. One discrepancy said plainly: ipowatch still "
+            "flags the row &ldquo;Open&rdquo; while investorgain marks it closed. The issue closed "
+            "on 30 November; ipowatch&rsquo;s status field is stale."
+        ),
+    )
+    matangi = replace(
+        matangi_m,
+        call="BUY — it opens today, at the best risk-adjusted premium on the board",
+        tone="pass",
+        dates="opens today, 1 Dec · closes 3 Dec · allotment 4 Dec · listing 8 Dec",
+        gmp="₹28 — 16.28% on ₹172 (investorgain 30-Nov 18:37; ipowatch ₹28, 16.28%, 30 Nov)",
+        gmp_pct=16.28,
+        expected="~+13.7%",
+        apply_as="retail one lot = 87 shares ≈ ₹14,964 at the cap",
+        book="opens this morning — the first real reading arrives tonight",
+        stats=(
+            ("price band", "₹163 – ₹172"),
+            ("lot size", "87 shares ≈ ₹14,964 at the cap"),
+            ("issue size", "₹125.16 Cr"),
+            ("dates", "1 – 3 Dec · allot 4 Dec · list 8 Dec"),
+            ("grey market", "₹28 on both boards, stamped 30 Nov evening"),
+            ("premium, in sequence", "₹27 → ₹31 → ₹30 → ₹28 across four prints"),
+            ("odds above issue", "better than even — a judgement, not a measured rate"),
+        ),
+        flags=(
+            ("premium ₹28, 16.28% — ~+13.7% after the measured haircut", "pass"),
+            ("a small issue at ₹125 Cr, which is where premiums hold best", "pass"),
+            ("both boards print ₹28 to the rupee", "pass"),
+            ("premium ₹31 → ₹30 → ₹28 — three prints lower in a row", "warn"),
+            ("no book yet — bidding opens this morning", "warn"),
+        ),
+        note=(
+            matangi_m.note
+            + " <strong>1 December: it opens today, and the call firms to BUY at one retail "
+            "lot.</strong> The premium slipped another two rupees over Monday, <b>₹30 &rarr; "
+            "₹28</b>, which is <b>16.28%</b> of the ₹172 cap and <b>~+13.7%</b> once the 2.6-point "
+            "haircut comes off. <b>That is still the best risk-adjusted number on this board</b>: "
+            "Monomark&rsquo;s and Encube&rsquo;s headline premiums are larger, but Monomark has "
+            "fallen in four consecutive prints and Encube&rsquo;s premium is one day old. "
+            "<b>The direction is the honest caveat</b> &mdash; ₹31 &rarr; ₹30 &rarr; ₹28 is a "
+            "drift down, not a collapse, and at ₹125.16 Cr this is the size of issue where a "
+            "premium of this order has historically survived to listing. Retail one lot is "
+            "<b>87 shares &asymp; ₹14,964</b>; bidding opens this morning and the first book "
+            "reading lands tonight. <b>His call, as always, and one lot is the whole of it.</b>"
+        ),
+    )
+    monomark = replace(
+        monomark_m,
+        gmp="₹17 — 26.15% on ₹65 (investorgain 30-Nov 18:37; ipowatch ₹17, 26.15%, 30 Nov)",
+        gmp_pct=26.15,
+        expected="~+23.6%",
+        flags=(
+            ("premium ₹17, 26.15% — still the highest percentage on the board", "pass"),
+            ("premium ₹24 → ₹20 → ₹19 → ₹17 — four prints lower in a row", "fail"),
+            ("the board's own range on this row is 17 low / 24 high — it sits at the floor", "warn"),
+            ("opens tomorrow, 2 Dec — there is no book to read yet", "warn"),
+            ("both boards print ₹17 — one opinion on this row, not two", "warn"),
+        ),
+        note=(
+            monomark_m.note
+            + " <strong>1 December: a fourth consecutive fall, and that matters more than the "
+            "level.</strong> <b>₹19 &rarr; ₹17</b> on both boards, <b>26.15%</b> of the ₹65 cap "
+            "and <b>~+23.6%</b> after the haircut &mdash; still the largest percentage here. But "
+            "the sequence is <b>₹24 &rarr; ₹20 &rarr; ₹19 &rarr; ₹17</b>, four prints down with "
+            "none up, and investorgain&rsquo;s own range column puts the row at <b>17 low against "
+            "a 24 high</b>: it is sitting at the bottom of its own week. <b>A premium that has "
+            "given back 29% of itself before the book even opens is one being sold into, not bid "
+            "for.</b> The call stays PROVISIONAL BUY at one retail lot (225 shares &asymp; "
+            "₹14,625) and is decided on Tuesday&rsquo;s book &mdash; but if the next print is "
+            "lower again, the sequence outweighs the level and this becomes a skip."
+        ),
+    )
+    swara = replace(
+        swara_m,
+        gmp="₹1.5 — 1.35% on ₹111 (investorgain 30-Nov 18:37) · ipowatch ₹1, 0.90%, dated 30 Nov",
+        gmp_pct=1.35,
+        expected="~−1.3%",
+        flags=(
+            ("unchanged across a full session: ₹1.5 on one board, ₹1 on the other", "warn"),
+            ("negative after the haircut on both boards", "fail"),
+            ("₹799.88 Cr is far the largest of the three opening this week", "warn"),
+            ("issue size cut ₹1,000 Cr → ₹799.88 Cr", "warn"),
+            ("half the DRHP issue was an exit", "warn"),
+        ),
+        note=(
+            swara_m.note
+            + " <strong>1 December: it did not move all day.</strong> investorgain still reads "
+            "<b>₹1.5</b> (1.35%, <b>~&minus;1.3%</b> after the haircut) and ipowatch still "
+            "<b>₹1</b> (0.90%, ~&minus;1.7%) &mdash; the same two numbers as the 08:37 print. "
+            "<b>An issue that opens tomorrow and whose premium has not moved in a full session is "
+            "one nobody is competing for.</b> At <b>₹799.88 Cr</b> it is more than six times the "
+            "size of Matangi and four and a half times Monomark, and size is the enemy of a thin "
+            "premium. LEAN SKIP, unchanged, and nearer to SKIP than to anything else on this page."
+        ),
+    )
+    encube = replace(
+        encube_m,
+        call="PROVISIONAL BUY — the zero premium became ₹161 in a single day",
+        tone="pass",
+        gmp="₹161 — 24.51% on ₹657 (investorgain 30-Nov 18:37) · ipowatch ₹166, 25.27%, 30 Nov",
+        gmp_pct=24.51,
+        expected="~+21.9% on investorgain’s ₹161; ~+22.7% on ipowatch’s ₹166",
+        apply_as="retail one lot = 22 shares ≈ ₹14,454 at the cap",
+        horizon="listing only",
+        book="not open — anchor 2 Dec, opens 3 Dec",
+        stats=(
+            ("price band", "₹625 – ₹657"),
+            ("lot size", "22 shares ≈ ₹14,454 at the cap"),
+            ("issue size", "₹2,830.79 Cr, all OFS — cut from ₹3,000 Cr in the DRHP"),
+            ("dates", "anchor 2 Dec · 3 – 7 Dec · allot 8 Dec · list 10 Dec"),
+            ("valuation", "~₹20,034 Cr post-issue; ~45.9x FY26 earnings on one reviewer’s figure"),
+            ("retail quota", "35%"),
+            ("grey market", "₹161 investorgain · ₹166 ipowatch, both 30 Nov evening"),
+            ("premium, in sequence", "₹0 → ₹0 → ₹161 — flat for days, then one jump"),
+            ("odds above issue", "better than even at this premium — a judgement, not a measurement"),
+        ),
+        flags=(
+            ("premium ₹0 → ₹161 in one session, 24.51% of the cap", "pass"),
+            ("~+21.9% after the haircut — the second-best expected listing on the board", "pass"),
+            ("both boards now carry it, within five rupees of each other", "pass"),
+            ("one day of premium history — there is no sequence to read", "warn"),
+            ("100% offer for sale — the company receives nothing", "warn"),
+            ("~45.9x FY26 earnings — not cheap", "warn"),
+            ("₹2,830 Cr is the largest issue here by a factor of two and a half", "warn"),
+        ),
+        note=(
+            encube_m.note
+            + " <strong>1 December: the largest one-day move this review has recorded on an "
+            "unopened issue, and it flips the call.</strong> At 09:30 yesterday Encube had "
+            "<b>₹0</b> on the one board that listed it. By 18:37 investorgain printed <b>₹161</b> "
+            "&mdash; <b>24.51%</b> of the ₹657 cap, <b>~+21.9%</b> after the 2.6-point haircut "
+            "&mdash; and ipowatch <b>₹166</b> (25.27%, ~+22.7%). <b>Two boards, five rupees apart, "
+            "which makes this two readings rather than one.</b> The LEAN SKIP written yesterday "
+            "rested entirely on the absence of a premium, and that reason is gone; it becomes a "
+            "<b>PROVISIONAL BUY at one retail lot (22 shares &asymp; ₹14,454)</b>. "
+            "<b>What has not changed, and should be weighed against it:</b> the issue is "
+            "<b>100% an offer for sale</b>, so the company receives nothing, the valuation is "
+            "around <b>45.9x FY26 earnings</b>, and at <b>₹2,830 Cr</b> it is two and a half times "
+            "the next-largest name here &mdash; and big issues are where premiums thin out between "
+            "the grey market and the listing. <b>It is also one day old.</b> A premium with no "
+            "sequence behind it cannot be read the way Matangi&rsquo;s four prints can. The anchor "
+            "book is on 2 December and the issue opens on the 3rd; both will say more than "
+            "yesterday&rsquo;s jump does. <b>Provisional is doing real work in that call.</b>"
+        ),
+    )
+    integris = replace(
+        integris_m,
+        call="PROVISIONAL BUY — priced at last, and it arrives with a premium",
+        tone="pass",
+        dates="opens 4 Dec · closes 8 Dec · allotment 9 Dec · listing 11 Dec",
+        band="₹450 – ₹473",
+        size="₹1,112.60 Cr",
+        split="not itemised on either board",
+        gmp="₹53 — 11.21% on ₹473 (investorgain 30-Nov 18:37) · ipowatch does not carry it",
+        gmp_pct=11.21,
+        expected="~+8.6%",
+        apply_as="retail one lot = 31 shares ≈ ₹14,663 at the cap",
+        horizon="listing only",
+        book="not open — opens 4 Dec",
+        stats=(
+            ("price band", "₹450 – ₹473 (investorgain; ipowatch’s sidebar agrees)"),
+            ("lot size", "31 shares ≈ ₹14,663 at the cap"),
+            ("issue size", "₹1,112.60 Cr"),
+            ("dates", "4 – 8 Dec · allot 9 Dec · list 11 Dec"),
+            ("anchor book", "marked done on investorgain; no amount or investor count published"),
+            ("grey market", "₹53 on investorgain only — ipowatch’s GMP table has no Integris row"),
+            ("odds above issue", "a little better than even — a judgement, not a measurement"),
+        ),
+        flags=(
+            ("priced at last: ₹450–473, lot 31, after a fortnight of TBA", "pass"),
+            ("premium ₹53, 11.21% — ~+8.6% after the haircut", "pass"),
+            ("anchor book marked done", "pass"),
+            ("one board only — ipowatch does not carry it, so this is a single opinion", "warn"),
+            ("one day of premium history", "warn"),
+            ("the fresh/OFS split is not published on either board", "warn"),
+        ),
+        note=(
+            integris_m.note
+            + " <strong>1 December: it is priced, and the NO CALL ends.</strong> After a fortnight "
+            "in which both boards carried it with TBA dates and a TBA band &mdash; and one of them "
+            "briefly withdrew the dates altogether &mdash; investorgain now gives the full row: "
+            "band <b>₹450&ndash;473</b>, issue <b>₹1,112.60 Cr</b>, lot <b>31 shares &asymp; "
+            "₹14,663</b>, open <b>4 December</b>, close <b>8 December</b>, allotment the 9th, "
+            "listing the <b>11th</b>, with the <b>anchor book marked done</b>. The premium arrives "
+            "with it at <b>₹53</b>, <b>11.21%</b> of the cap, <b>~+8.6%</b> after the haircut. "
+            "<b>The caveat is that this is one board.</b> ipowatch&rsquo;s GMP table has no "
+            "Integris row at all; its band and dates appear only in a sidebar with no stamp. So "
+            "the premium is a single opinion, one day old, on an issue whose fresh-versus-OFS "
+            "split neither board publishes &mdash; and for a ₹1,112 Cr medtech issue, how much of "
+            "that goes to the company rather than to exiting holders is not a detail. "
+            "<b>PROVISIONAL BUY at one retail lot</b>, to be re-read when the RHP figures and a "
+            "second board land. It opens on Friday, so there are three sessions to find out."
+        ),
+    )
+    tmc = IPO(
+        name="TMC Transformers",
+        call="NO CALL — a date, a size, and nothing else",
+        tone="warn",
+        dates="opens 4 Dec · closes 8 Dec · allotment 9 Dec · listing 11 Dec (investorgain 30-Nov 16:10)",
+        band="not announced on either board",
+        size="₹550.00 Cr",
+        split="not published",
+        gmp="none quoted — investorgain prints “--”, ipowatch prints ₹0",
+        gmp_pct=0.0,
+        expected="n/a — there is no band to express a premium against",
+        apply_as="nothing yet — there is no price",
+        horizon="not yet a decision — re-read when the RHP lands",
+        book="not open — opens 4 Dec",
+        stats=(
+            ("price band", "not announced; ipowatch’s ticker says TBA"),
+            ("lot size", "not published"),
+            ("issue size", "₹550.00 Cr (investorgain)"),
+            ("dates", "4 – 8 Dec · allot 9 Dec · list 11 Dec"),
+            ("grey market", "no quote on either board"),
+        ),
+        note=(
+            "<strong>New on the board on Monday evening.</strong> TMC Transformers appears on "
+            "investorgain with a <b>₹550 Cr</b> size and the same window as Integris &mdash; "
+            "<b>4 to 8 December</b>, listing the 11th &mdash; and on ipowatch with those dates and "
+            "a band of TBA. <b>There is no price band, no lot size and no premium on either "
+            "board</b>, and investorgain&rsquo;s row carries the oldest stamp of the night "
+            "(<b>16:10</b> against 18:37 for everything else), which usually means the row was "
+            "created and not since touched. <b>Nothing here is judgeable yet.</b> It is listed so "
+            "that it is on the board before it opens rather than after &mdash; the failure mode "
+            "this review has had before is a mainboard issue opening while the page still says "
+            "nothing is upcoming. NO CALL."
+        ),
+        flags=(
+            ("dated 4 – 8 December on both boards", "pass"),
+            ("no price band on either board", "fail"),
+            ("no premium, no lot size, no fresh/OFS split", "fail"),
+            ("investorgain’s row is stamped 16:10 — stale against the 18:37 board", "warn"),
+        ),
+    )
+    siddhivinayak = replace(
+        siddhivinayak_m,
+        call="CLOSED 27 NOV — allotment was yesterday; it never earned a premium",
+        note=(
+            siddhivinayak_m.note
+            + " <strong>1 December: allotment was yesterday.</strong> Neither board publishes a "
+            "final subscription for it, so the 1.69x on the last reading stands as the last figure "
+            "this review has, and it is a closing-day snapshot rather than a confirmed final. It "
+            "is not a decision for this book."
+        ),
+    )
+    return [foodlink, matangi, monomark, swara, encube, integris, tmc, mahanadi_m, siddhivinayak]
+
+
+IPOS_2026_12_01 = _for_dec_01()
+
+LEAD_DEC_01 = (
+    "<strong>1 December, written on Monday evening&rsquo;s boards</strong> &mdash; investorgain "
+    "stamped <b>30-Nov 18:37</b> (TMC Transformers <b>16:10</b>), ipowatch dated "
+    "<b>30 November</b>. <strong>Two calls change.</strong> <strong>Encube Ethicals</strong> went "
+    "from <b>&#8377;0 at 09:30 to &#8377;161 by the evening</b> &mdash; 24.51% of the &#8377;657 "
+    "cap, ~+21.9% after the haircut, with ipowatch at &#8377;166 &mdash; so yesterday&rsquo;s LEAN "
+    "SKIP, which rested entirely on the absence of a premium, becomes a <b>PROVISIONAL BUY</b>. "
+    "<strong>Integris Medtech is priced at last</strong>: &#8377;450&ndash;473, &#8377;1,112.60 "
+    "Cr, lot 31, 4&ndash;8 December, anchors done, and a &#8377;53 premium (11.21%, ~+8.6%) "
+    "&mdash; the NO CALL ends, <b>PROVISIONAL BUY</b> on one board&rsquo;s opinion. "
+    "<strong>Matangi opens this morning</strong> at &#8377;30 &rarr; <b>&#8377;28</b> (~+13.7%), "
+    "the best risk-adjusted number here: <b>BUY, one retail lot</b>. <strong>Monomark</strong> "
+    "fell a fourth consecutive print, &#8377;19 &rarr; <b>&#8377;17</b>, and sits at the floor of "
+    "its own range. <strong>Swara</strong> did not move all day and stays LEAN SKIP. "
+    "<strong>Foodlink closed</strong> at <b>3.1x</b> with the premium down to &#8377;1 &mdash; the "
+    "SKIP is graded on 3 December. <strong>One new name:</strong> TMC Transformers, &#8377;550 Cr, "
+    "4&ndash;8 December, no band, no premium. The earlier cards&rsquo; bodies are kept; the last "
+    "bolded paragraph on each card is the 1 December reading."
+)
+
+FOOTNOTE_DEC_01 = (
+    "<strong>Sources and times.</strong> investorgain&rsquo;s live GMP board, rows stamped "
+    "<b>30-Nov 18:37</b> (TMC Transformers <b>16:10</b>, the only stale row). ipowatch&rsquo;s "
+    "board, dated <b>30 November</b>, no clock. "
+    "<strong>Where the boards differ:</strong> Encube &#8377;161 against &#8377;166, and Integris, "
+    "which ipowatch does not carry in its GMP table at all &mdash; its band and dates there come "
+    "from an unstamped sidebar. They agree to the rupee on Foodlink (&#8377;1), Matangi "
+    "(&#8377;28) and Monomark (&#8377;17), where they are one opinion and not two, and differ by "
+    "fifty paise on Swara. "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Matangi 16.28% &rarr; ~+13.7%; Monomark 26.15% &rarr; ~+23.6%; Encube "
+    "24.51% &rarr; ~+21.9%; Integris 11.21% &rarr; ~+8.6%; Swara 1.35% &rarr; ~&minus;1.3%; "
+    "Foodlink 0.52% &rarr; ~&minus;2.1%. The spread around that haircut is wider than the haircut "
+    "itself (Crystal missed by 4.04 points, Mahanadi by 0.6), so these are centres, not ranges. "
+    "<strong>Subscription, and what is final:</strong> Foodlink <b>3.1x</b> is investorgain&rsquo;s "
+    "post-close overall figure, with <b>no QIB/NII/retail split published on either board</b>. "
+    "Siddhivinayak 1.69x is a closing-day snapshot with no confirmed final. Mahanadi 1.52x is "
+    "final. Nothing else has a book open. "
+    "<strong>Scope.</strong> This review covers mainboard issues. Four SME issues sit in the same "
+    "window and are deliberately not graded here: A J Packaging (NSE SME, 1&ndash;3 Dec, &#8377;20 "
+    "/ 11.11%), Vishwas Refoils (BSE SME, 3&ndash;7 Dec, &#8377;3 / 3.33%), Airpro Technology "
+    "(NSE SME, closes 1 Dec, &#8377;3 / 3.03%, 1.04x) and Shreyas Fabtech (NSE Emerge, 7&ndash;9 "
+    "Dec, no premium quoted). "
+    "<strong>Odds are judgements, not measurements</strong>, except the zero-premium figure "
+    "(&minus;6.6% average, positive 29% of the time), which is measured."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -8871,6 +9225,8 @@ BY_DAY = {
     "2026-11-27": (IPOS_2026_11_27_0930, LEAD_NOV_27_0930, FOOTNOTE_NOV_27_0930),
     # 09:30 open-slot pass supersedes the Friday-evening page; IPOS_2026_11_30 / LEAD_NOV_30 stay above.
     "2026-11-30": (IPOS_2026_11_30_0930, LEAD_NOV_30_0930, FOOTNOTE_NOV_30_0930),
+    # Written on Monday 30 November's evening boards, for Tuesday 1 December.
+    "2026-12-01": (IPOS_2026_12_01, LEAD_DEC_01, FOOTNOTE_DEC_01),
 }
 
 
