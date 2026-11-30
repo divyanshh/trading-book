@@ -8624,6 +8624,186 @@ FOOTNOTE_NOV_30 = (
     "and the fit, not a hit rate at a given premium."
 )
 
+
+def _for_nov_30_0930() -> list[IPO]:
+    """30 November, 09:30 open-slot pass over the Friday-evening page. The
+    weekend's boards re-read: investorgain stamped 30-Nov 08:37 (Foodlink's own
+    page 09:02), ipowatch dated 30 November. The two boards no longer agree to
+    the rupee on Foodlink and Swara, so for the first time this week they are two
+    readings. Encube now has a band; Integris has dates and still no band.
+    Derived from the _for_nov_30 cards, which stay above."""
+    foodlink_s, matangi_s, monomark_s, swara_s, integris_s, encube_s, mahanadi_s, siddhivinayak_s = (
+        _for_nov_30()
+    )
+    foodlink = replace(
+        foodlink_s,
+        gmp="₹3.5 — 1.83% on ₹191 (investorgain 30-Nov 09:02) · ipowatch ₹3, 1.57%, dated 30 Nov",
+        gmp_pct=1.83,
+        expected="~−0.8%",
+        flags=(("premium ₹21 → ₹18 → ₹7 → ₹4 → ₹3.5 — it has fallen in every print", "fail"),
+               ("after the haircut the expected listing is negative on both boards", "fail"),
+               ("QIB ex-anchor exactly 1.00x after two of three days", "fail"),
+               ("NII 0.74x — the big-ticket book is not covered", "fail"),
+               ("day 3 bidding had not opened at 09:30 — no third-day number exists yet", "warn"),
+               ("anchor book filled at the cap — ₹162.34 Cr, 12 investors", "pass")),
+        note=(
+            foodlink_s.note
+            + " <strong>09:30, closing day: SKIP stands, and the premium fell again over the weekend.</strong> "
+            "investorgain&rsquo;s own Foodlink page reads <b>₹3.5</b> at 09:02 today (<b>1.83%</b> of the cap, "
+            "<b>~&minus;0.8%</b> after the 2.6-point haircut); ipowatch reads <b>₹3</b> (1.57%, ~&minus;1.0%). "
+            "The boards now differ by fifty paise, so this is two readings rather than one, and both are negative "
+            "after the haircut. <b>The subscription figure is still Friday&rsquo;s 1.49x</b> &mdash; bidding on the "
+            "last day opens at 10:00, so at 09:30 there is no day-3 number to read, and the 1.49x is a day-2 "
+            "snapshot, not a final. The midday pass reads the book before the 17:00 close. His call."
+        ),
+    )
+    matangi = replace(
+        matangi_s,
+        gmp="₹30 — 17.44% on ₹172 (investorgain 30-Nov 08:37; ipowatch ₹30, dated 30 Nov)",
+        gmp_pct=17.44,
+        expected="~+14.8%",
+        flags=(("premium ₹30, 17.44% — one rupee off Friday’s ₹31, still the board’s second-best", "pass"),
+               ("a small issue at ₹125 Cr, which is where premiums hold best", "pass"),
+               ("opens tomorrow — there is no book to read yet", "warn"),
+               ("both boards print ₹30 — one opinion on this row, not two", "warn")),
+        note=(
+            matangi_s.note
+            + " <strong>09:30: essentially unchanged.</strong> <b>₹31 &rarr; ₹30</b> over the weekend on both "
+            "boards, <b>17.44%</b> on the cap and <b>~+14.8%</b> after the haircut. It opens tomorrow; "
+            "PROVISIONAL BUY, retail one lot (87 shares &asymp; ₹14,964), firms on Tuesday&rsquo;s book. "
+            "Odds of listing above issue: <b>better than even, roughly two in three</b> at this premium &mdash; "
+            "a judgement, not a measured rate."
+        ),
+    )
+    monomark = replace(
+        monomark_s,
+        gmp="₹19 — 29.23% on ₹65 (investorgain 30-Nov 08:37; ipowatch ₹19, dated 30 Nov)",
+        gmp_pct=29.23,
+        expected="~+26.6%",
+        flags=(("premium ₹19, 29.23% — still the highest on either board", "pass"),
+               ("premium ₹24 → ₹20 → ₹19 — three prints lower in a row", "warn"),
+               ("opens 2 Dec — there is no book to read yet", "warn"),
+               ("both boards print ₹19 — one opinion on this row, not two", "warn")),
+        note=(
+            monomark_s.note
+            + " <strong>09:30: another rupee off.</strong> <b>₹20 &rarr; ₹19</b> on both boards, <b>29.23%</b> "
+            "of the ₹65 cap and <b>~+26.6%</b> after the haircut. Still the best expected listing on the board, "
+            "but the premium has now slipped in three prints running (₹24 &rarr; ₹20 &rarr; ₹19), and that is a "
+            "direction worth watching rather than a level worth celebrating. PROVISIONAL BUY, retail one lot "
+            "(225 shares &asymp; ₹14,625). Odds above issue: <b>well above even, roughly four in five</b> &mdash; "
+            "a judgement."
+        ),
+    )
+    swara = replace(
+        swara_s,
+        gmp="₹1.5 — 1.35% on ₹111 (investorgain 30-Nov 08:37) · ipowatch ₹1, 0.90%, dated 30 Nov",
+        gmp_pct=1.35,
+        expected="~−1.3%",
+        flags=(("the ₹3 premium halved over the weekend: ₹0 → ₹3 → ₹1.5", "fail"),
+               ("after the haircut it is negative on both boards", "fail"),
+               ("issue size cut ₹1,000 Cr → ₹799.88 Cr", "warn"),
+               ("half the DRHP issue was an exit — FirstCry’s parent selling ₹300 Cr", "warn")),
+        note=(
+            swara_s.note
+            + " <strong>09:30: the three did not last.</strong> investorgain reads <b>₹1.5</b> (1.35%, "
+            "<b>~&minus;1.3%</b> after the haircut) and ipowatch <b>₹1</b> (0.90%, ~&minus;1.7%). Friday&rsquo;s "
+            "point that it had climbed out of the zero-premium bucket no longer holds &mdash; it is back next to "
+            "it, where the record is <b>6.6% below issue on average and above issue only about 3 times in 10</b>. "
+            "LEAN SKIP, closer to SKIP than it was on Friday. Opens Wednesday."
+        ),
+    )
+    encube = replace(
+        encube_s,
+        call="LEAN SKIP — now priced, all of it an exit, and no premium yet",
+        tone="warn",
+        dates="anchor 2 Dec · opens 3 Dec · closes 7 Dec · listing ~10 Dec (BSE, NSE)",
+        band="₹625 – ₹657",
+        size="₹2,830 Cr",
+        split="100% offer for sale — the company receives nothing",
+        gmp="₹0 — ipowatch, dated 30 Nov · investorgain does not list it",
+        gmp_pct=0.0,
+        expected="~−2.6% on a ₹0 premium after the haircut; the zero-premium record averages −6.6%",
+        apply_as="nothing on a zero premium; re-read when the book opens",
+        horizon="listing only, if anything",
+        book="not open — opens 3 Dec",
+        stats=(("price band", "₹625 – ₹657 (AIR News, CNBC-TV18 via TheReader, Chanakya Nipothi)"),
+               ("lot size", "22 shares ≈ ₹14,454 at the cap"),
+               ("issue size", "₹2,830 Cr, all OFS — cut from ₹3,000 Cr in the DRHP"),
+               ("valuation", "~₹20,034 Cr post-issue; ~45.9x FY26 earnings on one reviewer’s figure"),
+               ("retail quota", "35%"),
+               ("grey market", "₹0 on ipowatch; not on investorgain"),
+               ("odds above issue", "below even — about 3 in 10 on the zero-premium record")),
+        flags=(("priced at last: ₹625–657, lot 22", "pass"),
+               ("100% OFS — Quadria Capital and holders selling, no money to the company", "warn"),
+               ("~45.9x FY26 earnings — not cheap", "warn"),
+               ("premium ₹0 on the one board that lists it", "fail"),
+               ("one tracker prints a different band, ₹629–658 — outvoted by three", "warn")),
+        note=(
+            encube_s.note
+            + " <strong>30 November, 09:30: it has a price.</strong> The band is <b>₹625&ndash;657</b>, the issue "
+            "<b>₹2,830 Cr and entirely an offer for sale</b>, the lot <b>22 shares &asymp; ₹14,454</b>, opening "
+            "3 December with the anchor book on the 2nd. The company (the Soframycin brand, backed by Quadria "
+            "Capital) receives none of it. <b>The premium is still ₹0</b> on ipowatch and investorgain does not "
+            "carry it, so the haircut puts the expected listing at <b>~&minus;2.6%</b>, and the zero-premium "
+            "record says <b>&minus;6.6% on average, positive about 3 times in 10</b>. One tracker prints a band of "
+            "₹629&ndash;658 and an unlisted-share price of ₹858; three others agree on ₹625&ndash;657, and the "
+            "₹858 is not a grey-market premium and is not used. <b>LEAN SKIP</b> until a premium or a book appears."
+        ),
+    )
+    integris = replace(
+        integris_s,
+        call="NO CALL — dated now, 4 to 8 December, and still no band",
+        dates="opens 4 Dec · closes 8 Dec · allotment 9 Dec · listing 11 Dec (investorgain; ipowatch agrees on 4–8 Dec)",
+        flags=(("both boards now date it 4 – 8 December", "pass"),
+               ("no price band on either board", "fail"),
+               ("premium ₹0 / blank — there is no market in it", "fail")),
+        note=(
+            integris_s.note
+            + " <strong>30 November, 09:30: it has dates.</strong> investorgain gives <b>4 Dec open, 8 Dec close, "
+            "9 Dec allotment, 11 Dec listing</b>; ipowatch agrees on 4&ndash;8 Dec. Neither has a band and neither "
+            "has a premium, so there is still nothing to judge. NO CALL."
+        ),
+    )
+    return [foodlink, matangi, monomark, swara, encube, integris, mahanadi_s, siddhivinayak_s]
+
+
+IPOS_2026_11_30_0930 = _for_nov_30_0930()
+
+LEAD_NOV_30_0930 = (
+    "<strong>30 November, 09:30 open-slot pass</strong> &mdash; the weekend&rsquo;s boards re-read: "
+    "investorgain stamped <b>30-Nov 08:37</b> (Foodlink&rsquo;s own page <b>09:02</b>), ipowatch dated "
+    "<b>30 November</b>. <strong>Foodlink closes today and stays SKIP</strong>: the premium fell again, "
+    "&#8377;4 &rarr; <b>&#8377;3.5</b> (ipowatch &#8377;3), negative after the haircut on both boards, and "
+    "the only book figure is still Friday&rsquo;s day-2 <b>1.49x</b> because last-day bidding opens at 10:00. "
+    "<strong>Matangi</strong> (opens tomorrow) &#8377;31 &rarr; <b>&#8377;30</b>, ~+14.8% after the haircut; "
+    "<strong>Monomark</strong> &#8377;20 &rarr; <b>&#8377;19</b>, ~+26.6%, its third lower print in a row; "
+    "<strong>Swara</strong> &#8377;3 &rarr; <b>&#8377;1.5</b>, back beside the zero bucket. "
+    "<strong>Encube Ethicals is now priced</strong> &mdash; &#8377;625&ndash;657, &#8377;2,830 Cr, all OFS, "
+    "3&ndash;7 Dec &mdash; on a &#8377;0 premium: LEAN SKIP. <strong>Integris</strong> has dates (4&ndash;8 Dec) "
+    "and still no band. The Friday-evening cards&rsquo; bodies are kept; the last bolded paragraph on each card is "
+    "today&rsquo;s. <strong>&#9888; The auto-generated board above still says no mainboard issue is open or "
+    "upcoming. It is wrong: Foodlink is open today.</strong>"
+)
+
+FOOTNOTE_NOV_30_0930 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped <b>30-Nov 08:37</b> "
+    "(Integris 05:55); its Foodlink page <b>30-Nov 09:02</b>. ipowatch&rsquo;s board, dated <b>30 November</b>, "
+    "no clock. <strong>The boards now differ on two rows</strong> &mdash; Foodlink &#8377;3.5 vs &#8377;3 and "
+    "Swara &#8377;1.5 vs &#8377;1 &mdash; and agree on Matangi (&#8377;30) and Monomark (&#8377;19), where they "
+    "remain one opinion, not two. Encube&rsquo;s band, size and lot come from AIR News, CNBC-TV18 (via TheReader) "
+    "and Chanakya Nipothi, which agree; Chittorgarh, IPOji and IPOIndex still show the band as unannounced and "
+    "IPOPremium prints &#8377;629&ndash;658. "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, r&nbsp;=&nbsp;0.87). "
+    "Foodlink 1.83% &rarr; ~&minus;0.8%; Matangi 17.44% &rarr; ~+14.8%; Monomark 29.23% &rarr; ~+26.6%; "
+    "Swara 1.35% &rarr; ~&minus;1.3%; Encube 0% &rarr; ~&minus;2.6%. The spread around that haircut is wider "
+    "than the haircut itself (Crystal missed by 4.04 points, Mahanadi by 0.6), so these are centres, not ranges. "
+    "<strong>Subscription, and what is final:</strong> Foodlink <b>1.49x</b> is Friday&rsquo;s day-2 snapshot, "
+    "<b>not final</b>; day 3 had not started at 09:30. Siddhivinayak 1.69x is a closing-day snapshot with no "
+    "confirmed final. Mahanadi 1.52x is final. Nothing else is open. "
+    "<strong>Odds are judgements, not measurements</strong>, except the zero-premium figure (&minus;6.6% average, "
+    "positive 29% of the time), which is measured."
+)
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -8689,7 +8869,8 @@ BY_DAY = {
     "2026-11-26": (IPOS_2026_11_26_0930, LEAD_NOV_26_0930, FOOTNOTE_NOV_26_0930),
     # 09:30 open-slot pass supersedes the overnight page; IPOS_2026_11_27 / LEAD_NOV_27 stay above.
     "2026-11-27": (IPOS_2026_11_27_0930, LEAD_NOV_27_0930, FOOTNOTE_NOV_27_0930),
-    "2026-11-30": (IPOS_2026_11_30, LEAD_NOV_30, FOOTNOTE_NOV_30),
+    # 09:30 open-slot pass supersedes the Friday-evening page; IPOS_2026_11_30 / LEAD_NOV_30 stay above.
+    "2026-11-30": (IPOS_2026_11_30_0930, LEAD_NOV_30_0930, FOOTNOTE_NOV_30_0930),
 }
 
 
