@@ -206,8 +206,13 @@ def write_market_trend(themed: str) -> None:
 AUDIT_INDEX = BASE.replace("/reports/", "/audits/")
 
 
-def write_audits() -> int:
+def write_audits() -> list[dict]:
     """Mirror every stored stock audit into `stocks/audits/<SYMBOL>.html`.
+
+    Returns the index rows that were actually published, because the hub has
+    to list them. A page nobody can reach from the site is a page that does
+    not exist: thirty-one audits sat published and unlinked until 1 December
+    2026, reachable only from a row in a daily report that mentioned the name.
 
     **Always refetched, never skipped on existence.** The report pages are
     keyed by date and a past day never changes, so the loop above skips any
@@ -224,9 +229,9 @@ def write_audits() -> int:
         rows = json.loads(fetch(AUDIT_INDEX))
     except Exception as exc:  # noqa: BLE001
         print(f"audits unavailable: {exc}", file=sys.stderr)
-        return 0
+        return []
     AUDITS.mkdir(parents=True, exist_ok=True)
-    written = 0
+    written: list[dict] = []
     for row in rows:
         symbol = str(row.get("symbol") or "").strip().upper()
         if not symbol or not symbol.isalnum():
@@ -243,7 +248,7 @@ def write_audits() -> int:
             print(f"skip audit {symbol}: not html", file=sys.stderr)
             continue
         (AUDITS / f"{symbol}.html").write_text(page, encoding="utf-8")
-        written += 1
+        written.append({**row, "symbol": symbol})
     return written
 
 def fetch_index() -> list[dict]:
@@ -603,6 +608,47 @@ def analysis_html(folder: Path) -> str:
     )
 
 
+def audits_html(published: list[dict]) -> str:
+    """The stored stock audits, or "" when none are published yet.
+
+    **Built from the files on disk, not from the index.** The index is fetched
+    from the service and the fetch is best-effort -- a service that cannot
+    answer must not cost the book its reports, and it must not quietly empty
+    this table either, because the pages are still sitting there. So disk says
+    which audits exist and the index, when it answered, says what is known
+    about them.
+
+    The `revised` column carries the one thing a reader must not miss: an audit
+    MarketSmith could not fully answer is marked incomplete here rather than
+    looking like every other row.
+    """
+    known = {str(r.get("symbol") or "").upper(): r for r in published}
+    found = sorted(AUDITS.glob("*.html")) if AUDITS.is_dir() else []
+    found = [p for p in found if p.stem != "index"]
+    if not found:
+        return ""
+    items = ""
+    for page in found:
+        symbol = page.stem
+        row = known.get(symbol, {})
+        captured = str(row.get("captured_at") or "")[:10]
+        incomplete = str(row.get("incomplete") or "")
+        items += (
+            f'<tr><td class="l"><a href="audits/{symbol}.html">{html.escape(symbol)}</a></td>'
+            f'<td class="l"><span class="badge">stock audit</span></td>'
+            f'<td class="l">{html.escape(captured)}</td>'
+            f'<td class="l">{f"<b>incomplete: {html.escape(incomplete)}</b>" if incomplete else ""}</td>'
+            f"<td>{page.stat().st_size // 1024} KB</td></tr>"
+        )
+    return (
+        '<h2>Stock audits</h2><div class="scroll"><table><thead><tr>'
+        '<th class="l">symbol</th><th class="l">kind</th><th class="l">audited</th>'
+        '<th class="l">gaps</th><th>size</th></tr></thead><tbody>'
+        + items
+        + "</tbody></table></div>"
+    )
+
+
 def crypto_rows() -> list[dict]:
     """The crypto days, read off disk.
 
@@ -667,7 +713,7 @@ def write_redirects() -> int:
     return len(moved) + len(list(REPORTS.glob("20*.html")))
 
 
-def build_site(rows: list[dict], style: str) -> None:
+def build_site(rows: list[dict], style: str, audits: list[dict] | None = None) -> None:
     """The hub and the two section pages."""
     themed = themed_style(style)
     crypto = crypto_rows()
@@ -684,6 +730,7 @@ def build_site(rows: list[dict], style: str) -> None:
                 + (f' <a href="reports/{newest}.html">Open the latest ({newest}) →</a>' if newest else "")
             ),
             body=analysis_html(ANALYSIS)
+            + audits_html(audits or [])
             + "".join(months_html(rows, prefix="reports", with_extras=True)),
             footer=(
                 "Each page is the report as equity-service rendered it that evening; "
@@ -1053,13 +1100,13 @@ def main() -> int:
     audited = write_audits()
     restyled = restyle(style) + restyle_analysis(style)
     redirects = write_redirects()
-    build_site(rows, style or STYLE_FALLBACK)
+    build_site(rows, style or STYLE_FALLBACK, audited)
     print(
         f"{len(rows)} equity reports indexed, {fetched} fetched, "
         f"{len(list(CRYPTO_REPORTS.glob('20*.html')))} crypto days, "
         f"{len(list(OVERRIDES.glob('20*.html')))} overridden, "
         f"{len(list(EXTRAS.glob('20*.html')))} extras, {restyled} restyled, "
-        f"{audited} audits, {redirects} redirects"
+        f"{len(audited)} audits, {redirects} redirects"
     )
     return 0
 
