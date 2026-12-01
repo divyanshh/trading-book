@@ -9380,11 +9380,13 @@ def _for_dec_02() -> list[IPO]:
     foodlink = replace(
         foodlink_e,
         gmp="₹1.25 — 0.65% on ₹191 (investorgain 1-Dec 20:37) · ipowatch ₹1, 0.52%, dated 1 Dec",
+        call="SKIP — ~−2.0% on the higher board, ~−2.1% on the lower, once the 2.6-point haircut comes off",
         note=(
             foodlink_e.note
             + " <strong>2 Dec pre-open: allotted, and it lists tomorrow.</strong> The premium "
             "closed the day at <b>₹1.25</b> on one board and <b>₹1</b> on the other &mdash; "
-            "<b>~&minus;2.0%</b> after the haircut either way. <b>The 3 December listing is what "
+            "<b>~&minus;2.0%</b> and <b>~&minus;2.1%</b> after the haircut, which is the same "
+            "answer twice. <b>The 3 December listing is what "
             "grades this SKIP</b>, and it is the only call on this page that gets a verdict "
             "rather than another opinion."
         ),
