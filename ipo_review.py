@@ -9158,6 +9158,213 @@ FOOTNOTE_DEC_01 = (
 )
 
 
+def _for_dec_01_0930() -> list[IPO]:
+    """1 December, 09:30 open-slot pass over the Monday-evening page. The
+    overnight boards re-read: investorgain rows stamped 1-Dec 07:02 (Shreyas
+    05:55), ipowatch dated 1 December with no clock, both read at 09:35 IST.
+    Matangi's premium rose for the first time in four prints on the morning it
+    opens; Integris fell on its second print; TMC Transformers now carries an
+    ₹80 premium with no band to set it against. Derived from the _for_dec_01
+    cards, which stay above."""
+    foodlink_e, matangi_e, monomark_e, swara_e, encube_e, integris_e, tmc_e, mahanadi_e, siddhivinayak_e = (
+        _for_dec_01()
+    )
+    foodlink = replace(
+        foodlink_e,
+        gmp="₹1 — 0.52% on ₹191 (investorgain 1-Dec 07:02) · ipowatch ₹1, 0.52%, dated 1 Dec",
+        note=(
+            foodlink_e.note
+            + " <strong>09:30: unchanged overnight.</strong> Both boards still read <b>₹1</b> "
+            "(<b>~&minus;2.1%</b> after the haircut) and the book still reads <b>3.1x</b> with no "
+            "category split. Allotment is today; the 3 December listing grades the SKIP."
+        ),
+    )
+    matangi = replace(
+        matangi_e,
+        gmp="₹34 — 19.77% on ₹172 (investorgain 1-Dec 07:02; ipowatch ₹34, 19.77%, dated 1 Dec)",
+        gmp_pct=19.77,
+        expected="~+17.2%",
+        book="opens 10:00 today — at 09:35 there is no subscription figure of any kind",
+        flags=(
+            ("premium ₹28 → ₹34 overnight — the first rise after three falls", "pass"),
+            ("19.77% is ~+17.2% after the 2.6-point haircut — best risk-adjusted on the board", "pass"),
+            ("a small issue at ₹125 Cr, which is where premiums hold best", "pass"),
+            ("it sits at the top of its own range, 21.5 low / 34 high", "warn"),
+            ("both boards print ₹34 to the rupee — one opinion, not two", "warn"),
+            ("no book yet — bidding opens at 10:00", "warn"),
+        ),
+        note=(
+            matangi_e.note
+            + " <strong>09:30, opening day: the premium turned up, and the BUY stands.</strong> "
+            "Overnight the row went <b>₹28 &rarr; ₹34</b> on both boards &mdash; <b>19.77%</b> of the "
+            "₹172 cap, <b>~+17.2%</b> after the haircut &mdash; which ends the three-print drift "
+            "(₹31 &rarr; ₹30 &rarr; ₹28) that last night&rsquo;s card called the honest caveat. "
+            "investorgain&rsquo;s own range column puts it at <b>34, the high of 21.5&ndash;34</b>, so "
+            "the move is a fresh bid, not a recovery to an old level. <b>Apply as retail, one lot "
+            "(87 shares &asymp; ₹14,964), for the listing.</b> Odds of listing above issue: "
+            "<b>roughly three in four</b> at this premium &mdash; a judgement, not a measured rate. "
+            "<b>There is no subscription number yet</b>: bidding opens at 10:00 and the first "
+            "reading the midday pass takes will be a <b>mid-session day-1 figure</b>, not a final. "
+            "Closes 3 December. His call."
+        ),
+    )
+    monomark = replace(
+        monomark_e,
+        gmp="₹17.5 — 26.92% on ₹65 (investorgain 1-Dec 07:02) · ipowatch ₹17, 26.15%, dated 1 Dec",
+        gmp_pct=26.92,
+        expected="~+24.3% on investorgain’s ₹17.5; ~+23.6% on ipowatch’s ₹17",
+        flags=(
+            ("premium ₹17.5, 26.92% — still the highest percentage on the board", "pass"),
+            ("the fall stopped: ₹17 → ₹17.5 on one board, flat at ₹17 on the other", "pass"),
+            ("₹24 → ₹20 → ₹19 → ₹17 → ₹17.5 — the week is still 27% below its high", "warn"),
+            ("opens tomorrow, 2 Dec — there is no book to read yet", "warn"),
+        ),
+        note=(
+            monomark_e.note
+            + " <strong>09:30: the condition set last night did not trip.</strong> The card said a "
+            "fifth lower print would make this a skip. The overnight print is <b>₹17.5</b> on "
+            "investorgain (<b>26.92%</b>, <b>~+24.3%</b> after the haircut) and <b>₹17</b> on ipowatch "
+            "(26.15%, ~+23.6%) &mdash; flat-to-up, not lower. So the PROVISIONAL BUY at one retail lot "
+            "(225 shares &asymp; ₹14,625) stands for tomorrow&rsquo;s open, with the same rule carried "
+            "forward: <b>a lower print before it opens outweighs the level</b>. Odds above issue: "
+            "<b>roughly four in five</b> &mdash; a judgement."
+        ),
+    )
+    swara = replace(
+        swara_e,
+        gmp="₹2 — 1.80% on ₹111 (investorgain 1-Dec 07:02; ipowatch ₹2, 1.8%, dated 1 Dec)",
+        gmp_pct=1.80,
+        expected="~−0.8%",
+        flags=(
+            ("₹1.5 → ₹2 overnight, and the boards now agree", "warn"),
+            ("still negative after the haircut", "fail"),
+            ("₹799.88 Cr is the largest of the three opening this week", "warn"),
+            ("half the DRHP issue was an exit", "warn"),
+        ),
+        note=(
+            swara_e.note
+            + " <strong>09:30: fifty paise firmer, still below zero once the haircut comes "
+            "off.</strong> Both boards read <b>₹2</b> (1.80%, <b>~&minus;0.8%</b>). That is the "
+            "zero-premium neighbourhood, where the measured record is <b>&minus;6.6% on average and "
+            "above issue about 3 times in 10</b>. LEAN SKIP. Opens tomorrow."
+        ),
+    )
+    encube = replace(
+        encube_e,
+        gmp="₹166 — 25.27% on ₹657 (investorgain 1-Dec 07:02; ipowatch ₹166, dated 1 Dec)",
+        gmp_pct=25.27,
+        expected="~+22.7%",
+        flags=(
+            ("premium ₹0 → ₹161 → ₹166 — held and firmed on its second print", "pass"),
+            ("~+22.7% after the haircut", "pass"),
+            ("the boards now agree to the rupee — one opinion, not the two of last night", "warn"),
+            ("100% offer for sale — the company receives nothing", "warn"),
+            ("~45.9x FY26 earnings — not cheap", "warn"),
+            ("₹2,830 Cr is the largest issue here by a factor of two and a half", "warn"),
+        ),
+        note=(
+            encube_e.note
+            + " <strong>09:30: the jump held.</strong> investorgain moved <b>₹161 &rarr; ₹166</b> and "
+            "now matches ipowatch exactly &mdash; <b>25.27%</b> of the cap, <b>~+22.7%</b> after the "
+            "haircut. That answers last night&rsquo;s worry that a one-day premium might not survive "
+            "its second print. It also means the two boards have converged, so this is <b>one "
+            "opinion now, not two</b>. PROVISIONAL BUY at one retail lot (22 shares &asymp; ₹14,454), "
+            "listing only; anchor book tomorrow, opens 3 December."
+        ),
+    )
+    integris = replace(
+        integris_e,
+        call="PROVISIONAL BUY, weakening — the premium fell on its second print",
+        gmp="₹45 — 9.51% on ₹473 (investorgain 1-Dec 07:02) · ipowatch does not carry it",
+        gmp_pct=9.51,
+        expected="~+6.9%",
+        stats=integris_e.stats[:5]
+        + (("grey market", "₹45 on investorgain only; ₹53 last night"),
+           ("odds above issue", "about even to a little better — a judgement, not a measurement")),
+        flags=(
+            ("priced: ₹450–473, lot 31, anchors done", "pass"),
+            ("premium ₹53 → ₹45 overnight — down 15% on its second print", "fail"),
+            ("~+6.9% after the haircut, and the spread is wider than that", "warn"),
+            ("one board only — ipowatch’s GMP table has no Integris row", "warn"),
+            ("₹80 sat on this row at 15:40 yesterday and now sits on TMC’s", "warn"),
+        ),
+        note=(
+            integris_e.note
+            + " <strong>09:30: lower, and one detail that needs saying.</strong> investorgain now "
+            "reads <b>₹45</b> (<b>9.51%</b>, <b>~+6.9%</b> after the haircut), down from ₹53 last "
+            "night. ipowatch still has no Integris row. <b>The midday pass yesterday recorded ₹80 "
+            "(16.91%) on this row at 15:40</b>; this morning both boards print <b>₹80 on TMC "
+            "Transformers</b>, which has no band. Whether that was a row mix-up on the board or "
+            "two premiums that happen to match cannot be told from here, so the ₹80 is not used. "
+            "On ₹45 the expected listing is single digits on one board, inside the haircut&rsquo;s "
+            "own spread. The call stays <b>PROVISIONAL BUY, retail one lot (31 shares &asymp; "
+            "₹14,663)</b>, but weaker, and it turns to LEAN SKIP if Thursday&rsquo;s print is lower "
+            "again. Opens Friday."
+        ),
+    )
+    tmc = replace(
+        tmc_e,
+        gmp="₹80 quoted on both boards (investorgain 1-Dec 07:02; ipowatch dated 1 Dec) — with no band",
+        expected="n/a — ₹80 against no price band cannot be read as a percentage",
+        flags=(
+            ("dated 4 – 8 December on both boards", "pass"),
+            ("no price band and no lot size on either board", "fail"),
+            ("an ₹80 premium appeared overnight — against nothing", "warn"),
+            ("₹80 was the figure on Integris’s row at 15:40 yesterday", "warn"),
+        ),
+        note=(
+            tmc_e.note
+            + " <strong>09:30: a premium arrived before a price did.</strong> Both boards now print "
+            "<b>₹80</b> on TMC Transformers and both still show the band as blank (investorgain "
+            "&ldquo;0&rdquo;, ipowatch TBA). <b>A premium with no band to divide it by is not a "
+            "number this review can use</b>, and it is the same ₹80 the midday pass saw on "
+            "Integris&rsquo;s row yesterday afternoon. NO CALL until the RHP gives a band."
+        ),
+    )
+    return [foodlink, matangi, monomark, swara, encube, integris, tmc, mahanadi_e, siddhivinayak_e]
+
+
+IPOS_2026_12_01_0930 = _for_dec_01_0930()
+
+LEAD_DEC_01_0930 = (
+    "<strong>1 December, 09:30 open-slot pass</strong> &mdash; the overnight boards re-read at "
+    "09:35 IST: investorgain rows stamped <b>1-Dec 07:02</b>, ipowatch dated <b>1 December</b>. "
+    "<strong>Matangi opens at 10:00 and the BUY stands, firmer</strong>: &#8377;28 &rarr; "
+    "<b>&#8377;34</b> on both boards, 19.77%, <b>~+17.2%</b> after the haircut &mdash; the first "
+    "rise after three falls. Retail, one lot, listing only. There is <b>no subscription figure "
+    "yet</b>; anything read today is mid-session. <strong>Monomark</strong> (opens tomorrow) "
+    "stopped falling, &#8377;17 &rarr; <b>&#8377;17.5</b> / &#8377;17, so last night&rsquo;s "
+    "skip condition did not trip. <strong>Encube</strong>&rsquo;s jump held, &#8377;161 &rarr; "
+    "<b>&#8377;166</b>, and the boards now agree to the rupee. <strong>Integris</strong> fell "
+    "&#8377;53 &rarr; <b>&#8377;45</b> (~+6.9%) on its one board: still a provisional buy, weaker. "
+    "<strong>TMC Transformers</strong> now shows &#8377;80 on both boards with no band. That is "
+    "the same &#8377;80 the midday pass saw on Integris&rsquo;s row yesterday, so it is not used. "
+    "<strong>Swara</strong> &#8377;2, LEAN SKIP. <strong>Foodlink</strong> allots today. "
+    "<strong>&#9888; The auto-generated board above still says no mainboard issue is open or "
+    "upcoming. It is wrong: Matangi opens today.</strong>"
+)
+
+FOOTNOTE_DEC_01_0930 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped "
+    "<b>1-Dec 07:02</b>; ipowatch&rsquo;s board dated <b>1 December</b>, no clock; both read at "
+    "<b>09:35 IST</b>. The boards agree to the rupee on every row they share except Monomark "
+    "(&#8377;17.5 against &#8377;17), so on those rows they are one opinion, not two. ipowatch "
+    "still has no Integris row in its GMP table. "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Matangi 19.77% &rarr; ~+17.2%; Monomark 26.92% &rarr; ~+24.3% "
+    "(26.15% &rarr; ~+23.6% on ipowatch); Encube 25.27% &rarr; ~+22.7%; Integris 9.51% &rarr; "
+    "~+6.9%; Swara 1.80% &rarr; ~&minus;0.8%; Foodlink 0.52% &rarr; ~&minus;2.1%. The spread "
+    "around the haircut is wider than the haircut itself (Crystal missed by 4.04 points, Mahanadi "
+    "by 0.6), so these are centres, not ranges. "
+    "<strong>Subscription, and what is final:</strong> Matangi&rsquo;s book opens at 10:00, so "
+    "<b>no figure exists at 09:30</b>; any number taken today is a mid-session snapshot. Foodlink "
+    "<b>3.1x</b> is investorgain&rsquo;s post-close overall figure, with no category split. "
+    "Mahanadi 1.52x is final. "
+    "<strong>Odds are judgements, not measurements</strong>, except the zero-premium figure "
+    "(&minus;6.6% average, positive 29% of the time), which is measured."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -9226,7 +9433,8 @@ BY_DAY = {
     # 09:30 open-slot pass supersedes the Friday-evening page; IPOS_2026_11_30 / LEAD_NOV_30 stay above.
     "2026-11-30": (IPOS_2026_11_30_0930, LEAD_NOV_30_0930, FOOTNOTE_NOV_30_0930),
     # Written on Monday 30 November's evening boards, for Tuesday 1 December.
-    "2026-12-01": (IPOS_2026_12_01, LEAD_DEC_01, FOOTNOTE_DEC_01),
+    # 09:30 open-slot pass supersedes it; IPOS_2026_12_01 / LEAD_DEC_01 stay above.
+    "2026-12-01": (IPOS_2026_12_01_0930, LEAD_DEC_01_0930, FOOTNOTE_DEC_01_0930),
 }
 
 
