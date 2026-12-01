@@ -2046,6 +2046,73 @@ PREMARKET_2026_12_01 = """<h2 id="pre-session-read">Pre-session read</h2>
 """
 
 
+PREMARKET_2026_12_02 = """<h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Wednesday 2 December, written in the small hours off Tuesday&rsquo;s close. <strong>The Nifty 50 fell 0.98% to 25,893.25, giving back rather less than half of Monday&rsquo;s 2.12% gain</strong> &mdash; and it did so on <b>402.18 million shares against 527.81 million on Monday, volume down 23.8%</b>. <strong>A fall on lower volume is not a distribution day, and it has not been counted as one.</strong> The count stays at <b>one</b>.</p>
+<p class="sub"><strong>Entries are armed, three buys rest at the broker, and nothing further will be placed without a full audit first.</strong> LAURUSLABS, ICICIBANK and ETERNAL were worked up and placed on Tuesday evening and sit as resting triggers into this morning. They are set out two sections down. <b>Everything on this page is stamped Tuesday 1 December</b>; it will be refreshed once the exchange opens and MarketSmith&rsquo;s pre-open mail lands.</p>
+
+<h3 class="sub" id="pre-distribution">Why Tuesday&rsquo;s fall was not a distribution day &mdash; two volume series, same answer</h3>
+<p class="note"><strong>This is the one reading on the page worth doing twice, so it was.</strong> A distribution day is a fall of consequence on <em>heavier</em> trade &mdash; institutions leaving. Tuesday was a fall on much lighter trade. <b>Measured directly from the exchange&rsquo;s own index archive, Nifty 50 turnover was 402.18 million against Monday&rsquo;s 527.81 million, a fall of 23.8%.</b> MarketSmith, reading a different volume series entirely, puts the same decline at <b>23.63%</b> and also leaves its count at one. <b>Two independent sources, two numbers a fifth of a point apart, one conclusion.</b> It is set out at this length because the distribution count is the thing the index gate reads, and a miscounted day there is a gate that shuts for a reason that was never real.</p>
+<p class="note"><strong>Inside the index, 16 rose and 33 fell</strong>, and the Nifty finished <b>2.90% above its 21-day average</b> &mdash; still well clear of it after a one-percent down day. <b>India VIX fell 2.37% to 15.77</b>, which is not what fear looks like.</p>
+
+<h3 class="sub" id="pre-rotation">What actually happened on Tuesday: the large caps fell and the small caps did not</h3>
+<p class="sub">Measured from the exchange&rsquo;s index archive rather than from any renderer.</p>
+<div class="scroll"><table><thead><tr><th class="l">index</th><th>1 Dec move</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>Nifty Auto</b></td><td class="bad">&minus;1.96%</td><td class="l">the day&rsquo;s worst, after +1.92% on Monday</td></tr>
+<tr><td class="l">Nifty Realty &middot; PSU Bank</td><td class="bad">&minus;1.67% &middot; &minus;1.26%</td><td class="l">both gave back the whole of Monday&rsquo;s advance</td></tr>
+<tr><td class="l"><b>Nifty 50</b> &middot; Nifty Bank</td><td class="bad"><b>&minus;0.98%</b> &middot; &minus;0.96%</td><td class="l">Monday&rsquo;s leader was Tuesday&rsquo;s drag, exactly as the 09:31 live read called it</td></tr>
+<tr><td class="l">Nifty Midcap 150</td><td class="bad">&minus;0.40%</td><td class="l">the hinge &mdash; down, but by less than half the large-cap fall</td></tr>
+<tr><td class="l"><b>Nifty Consumer Durables</b></td><td class="pass"><b>+1.10%</b></td><td class="l"><b>the best index of the day, and one of only two that fell on Monday</b></td></tr>
+<tr><td class="l"><b>Nifty Smallcap 250</b> &middot; Microcap 250</td><td class="pass"><b>+0.87%</b> &middot; +0.55%</td><td class="l">green against a red large-cap board</td></tr>
+<tr><td class="l">Nifty Media</td><td class="pass">+0.70%</td><td class="l">the other index that fell on Monday, also up</td></tr>
+</tbody></table></div>
+<p class="note"><strong>The call written live on yesterday&rsquo;s page at 09:31 held for the whole session, which is worth recording because most intraday calls do not.</strong> It read <em>&ldquo;this is Monday in reverse &mdash; the broader market carrying on without the index&rdquo;</em>, with the smallcaps already green while the Nifty was red. <b>Six hours later the board closed in precisely that shape</b>, and the two sectors that had been Monday&rsquo;s only losers were Tuesday&rsquo;s two best. <b>That is rotation rather than retreat</b>, and it is the reason a one-percent fall in the headline index is not being read here as a turn.</p>
+
+<h3 class="sub" id="pre-gates">The two gates &mdash; both open, and wider than on Tuesday</h3>
+<div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">verdict</th></tr></thead><tbody>
+<tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>54.22%</b> above their own 20-day average, against a five-session mean of <b>46.39%</b>, on <b>889</b> names &mdash; a <b>7.83-point</b> margin</td><td class="l pass"><span>OPEN</span></td></tr>
+<tr><td class="l"><b>The index trend</b></td><td class="l">Nifty 50 <b>+3.12% over its 20-day average</b> and <b>+6.73% over its 50-day exponential</b>, in a <b>Confirmed Uptrend</b> with <b>one</b> distribution day</td><td class="l pass"><span>OPEN</span></td></tr>
+</tbody></table></div>
+<p class="note"><strong>The margin nearly doubled on a day the index fell, and that is the whole story of Tuesday in one line.</strong> On Tuesday morning the breadth margin was <b>4.10 points</b>; it is now <b>7.83</b>. The level rose from 50.96% to <b>54.22%</b> while the index lost a percent. <b>More of the market was above its own average at Tuesday&rsquo;s close than at Monday&rsquo;s, on a day the Nifty fell.</b> Smallcaps sit <b>+1.69%</b> over their own 20-day average. The derived regime reads <b>bull</b> on prices.</p>
+<p class="note"><strong>&#9888; The regime printer&rsquo;s staleness misread is unchanged, and is now a day older.</strong> It reports MarketSmith&rsquo;s status as &ldquo;<em>CONFIRMED_UPTREND, 47d stale &mdash; ignored</em>&rdquo; by reading the interval&rsquo;s <b>start</b> date as its as-of date. <b>MarketSmith&rsquo;s own 1 December mail reads CONFIRMED UPTREND and so do we.</b> It is cosmetic today only because the price regime carries the decision on its own; the follow-through gate refuses to buy on &ldquo;unknown or stale&rdquo;, so a display fault sits one step from a real refusal. On the fix list, not fixed.</p>
+<p class="note"><strong>&#9888; And the follow-through date is still disputed.</strong> We count the Confirmed Uptrend from <b>2 November</b>; MarketSmith&rsquo;s 1 December mail counts it from <b>15 October</b>. <b>Status and distribution count are the same either way</b>, so nothing on this page turns on it &mdash; but it is the date the gate reads, and it has now been carried unresolved for three sessions.</p>
+
+<h3 class="sub" id="pre-entries">Three buys resting into the open</h3>
+<p class="sub">Placed on Tuesday evening after a full audit of each, and verified at the broker. <b>They are triggers, not positions</b> &mdash; nothing is owned until one fires, and a trigger that never fires is the correct outcome, not a miss.</p>
+<div class="scroll"><table><thead><tr><th class="l">symbol</th><th>trigger</th><th>stop</th><th>stop width</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>LAURUSLABS</b></td><td>&#8377;2,578.85</td><td>&#8377;2,445.00</td><td class="l">5.19%</td><td class="l">All three accounts. <b>MarketSmith has its industry group, Medical&ndash;Diversified, at rank 27 of 56</b> &mdash; inside O&rsquo;Neil&rsquo;s ceiling of 40, and improving</td></tr>
+<tr><td class="l"><b>ICICIBANK</b></td><td>&#8377;1,688.47</td><td>&#8377;1,553.40</td><td class="l">8.00%</td><td class="l">All three accounts. A large cap, and the wider stop is what that costs</td></tr>
+<tr><td class="l"><b>ETERNAL</b></td><td>&#8377;382.56</td><td>&#8377;351.96</td><td class="l">8.00%</td><td class="l"><b>akul and t-ramprasad only</b> &mdash; t-default already had a resting entry on the name and a second was refused, correctly. <b>Its group, Retail&ndash;Internet, is rank 16 of 32</b></td></tr>
+</tbody></table></div>
+<p class="note"><strong>Two of the three sit in industry groups MarketSmith marks as improving and inside the rank-40 ceiling, which is independent confirmation and not our own scan agreeing with itself.</strong> The third, ICICIBANK, carries the opposite flag and it is on its own stored audit: <b>foreign ownership fell from 43.87% to 34.68% over four quarters</b>, with domestic institutions reducing alongside. <b>That was known before it was placed and it was placed anyway</b>, on a deliberate decision rather than an oversight, because the setup and the gates passed. It is repeated here so that nobody reads a fill as an endorsement of the ownership trend.</p>
+<p class="note"><strong>A fill arrives unprotected and the recovery is manual.</strong> If any of the three fires this morning, the position must be adopted and reconciled against the broker before the stop can be relied on. <b>A stop check that reads our own records is not a check</b>, and it has ticked green over naked positions before.</p>
+
+<h3 class="sub" id="pre-book">The open book at Tuesday&rsquo;s close</h3>
+<p class="note"><strong>t-default reconciles clean.</strong> A dry run late on Tuesday reads <b>13 open trades against 13 holdings and 16 live triggers at the broker, with no naked position</b> &mdash; the three extra triggers being the entries above. That is the broker&rsquo;s own answer, not ours.</p>
+<p class="note"><strong>The two other accounts hold shares that are not ours and are left alone.</strong> <b>akul</b> shows one untracked holding, <b>SILVERBEES</b>; <b>t-ramprasad</b> shows five &mdash; ADANIPORTS, ETERNAL, PAYTM, TMCV and VAML. <b>These are pre-existing and belong to the account holders.</b> Nothing is reconciled, adjusted or acted on there, and they are listed only so that a reconciliation report showing six untracked rows is not mistaken for six faults.</p>
+<p class="note"><strong>&#9888; t-ramprasad already holds ETERNAL, and a buy trigger for ETERNAL now rests in that same account.</strong> The two are unrelated &mdash; theirs is a pre-existing holding we do not touch, ours would be a new tracked position with its own stop &mdash; but they will sit side by side in the same holdings list, and the distinction is only obvious to someone who already knows it.</p>
+
+<h3 class="sub" id="pre-faults">&#9888; What is broken in the machinery behind this page</h3>
+<p class="note"><strong>Six scheduled jobs are failing or have never run, and two of them matter today.</strong> Read at 01:00 IST.</p>
+<ol class="note">
+<li><strong>The morning report build has been dead since 27 November</strong> &mdash; <b>63 hours silent, two consecutive failures, last error <code>SystemExit</code></b>. The identical 18:00 build succeeds every evening. <b>This is why there was no page for this morning until it was built by hand</b>, and the cause is still not found.</li>
+<li><strong><code>settle-exits</code> &mdash; 128 hours silent, four consecutive failures.</strong> Trades that were stopped out stay marked open. This is the one with a real consequence for the numbers on this site.</li>
+<li><strong><code>evening-scan</code> &mdash; 199 hours silent.</strong> The scans have been run by hand instead, which is why setups keep appearing on these pages; a dead scheduler is not missing data.</li>
+<li><strong><code>sync-universe</code> &mdash; failed again at 17:00 on Monday</strong>, two consecutive failures, last success 27 November. It had been reported fixed; it is not.</li>
+<li><strong><code>refresh-ratings</code> and <code>sync-parking</code> have never run at all</strong>, on any day since they were defined.</li>
+<li><strong>The hand-written sections of this page are the ones that were checked.</strong> Where the generated sections below disagree with anything above &mdash; the IPO board in particular, and &ldquo;how the market opened&rdquo; &mdash; the hand-written reading is the one to use.</li>
+</ol>
+
+<h3>MarketSmith, 1 December &mdash; read in full</h3>
+<p><strong>Market Pulse: CONFIRMED UPTREND, one distribution day &mdash; both unchanged.</strong> The Nifty fell <b>0.98% to 25,893.25</b> with <b>16 of the fifty advancing</b>, on volume <b>23.63% lower</b> than Monday&rsquo;s. <b>They do not count it as a distribution day, and for the same reason we do not.</b> The index sits <b>2.90% above its 21-day average</b>.</p>
+<p>Sectors on their board: <b>Auto &minus;1.96</b>, Realty &minus;1.67, PSU Bank &minus;1.26, Nifty 50 &minus;0.98, Bank &minus;0.96, Midcap 150 &minus;0.40; against <b>Consumer Durables +1.10</b>, <b>Smallcap 250 +0.87</b>, Media +0.70 and Microcap 250 +0.55. <b>India VIX &minus;2.37% to 15.77.</b></p>
+<p class="note"><strong>Two industry-group ranks that bear directly on what rests at the broker this morning.</strong> <b>Retail&ndash;Internet is rank 16 of 32</b>, which is <b>ETERNAL</b>; <b>Medical&ndash;Diversified is rank 27 of 56</b>, which is <b>LAURUSLABS</b>. <b>Both are inside O&rsquo;Neil&rsquo;s rank-40 ceiling</b> and both are names we have a resting entry on &mdash; the overlap was checked before the orders went in, not found afterwards.</p>
+<p class="note"><strong>Their model portfolio fell 0.18% with no changes made</strong>, and two of the names it holds are also ours: <b>SONACOMS +2.57%</b> and <b>NAVINFLUOR +2.10%</b> on the day. <b>Nothing is bought from their list</b>; the overlap is recorded because a position two independent processes arrived at is worth more than one either found alone.</p>
+<p class="note"><strong>Their buy watchlist is unchanged at the same ten names.</strong> An unchanged watchlist after a one-percent down day is itself a reading &mdash; they did not take anything off it.</p>
+<p class="note"><strong>One corporate action worth knowing.</strong> <b>Emcure&rsquo;s promoter group is selling up to 2.87%</b> to meet minimum public shareholding norms. <b>EMCURE was looked at and skipped on 1 December on its RS rating</b>, so this changes nothing for us; it is recorded because promoter selling and a compliance sale are different things and the headline will not distinguish them.</p>
+<p class="note"><strong>And the standing disagreement.</strong> They date the Confirmed Uptrend from 15 October; we date it from 2 November. <b>Same status, same distribution count, different age.</b> It is written down rather than reconciled, for the third session running.</p>
+"""
+
+
 BY_DAY: dict[str, str] = {
     "2026-11-12": PREMARKET_2026_11_12,
     "2026-11-16": PREMARKET_2026_11_16,
@@ -2060,6 +2127,7 @@ BY_DAY: dict[str, str] = {
     "2026-11-27": PREMARKET_2026_11_27,
     "2026-11-30": PREMARKET_2026_11_30,
     "2026-12-01": PREMARKET_2026_12_01,
+    "2026-12-02": PREMARKET_2026_12_02,
 }
 
 
