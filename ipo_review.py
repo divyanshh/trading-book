@@ -9862,6 +9862,349 @@ FOOTNOTE_DEC_02_0930 = (
 )
 
 
+def _for_dec_03() -> list[IPO]:
+    """3 December, written on the evening of the 2nd off boards stamped
+    2-Dec 17:02 (investorgain GMP), 2-Dec 17:55 (subscription) and 2 December
+    (ipowatch). Four things moved and three of them are decisions. Matangi's
+    book went 9.68x to 31.38x on its second day and the whole jump is NII,
+    with QIB barely moving — the BUY stands into its last day but the shape
+    changed. Monomark's premium turned back up, which is exactly the
+    reversion yesterday's card allowed for, and its day-1 QIB of 0.77x
+    replaces the rule it reverted. Swara opened at 0.18x. Integris and TMC
+    both halved again. Derived from the _for_dec_02_0930 cards, which stay above."""
+    (
+        foodlink_e,
+        matangi_e,
+        monomark_e,
+        swara_e,
+        encube_e,
+        integris_e,
+        tmc_e,
+        travelstack_e,
+        mahanadi_e,
+        siddhivinayak_e,
+    ) = _for_dec_02_0930()
+    foodlink = replace(
+        foodlink_e,
+        call="SKIP — graded today. ~−2.1% is what the premium implies; the tape decides by noon",
+        gmp="₹1 — 0.52% on ₹191 (investorgain 2-Dec 17:02; ipowatch ₹1, 0.52%, dated 2 Dec)",
+        gmp_pct=0.52,
+        expected="~−2.1%",
+        note=(
+            foodlink_e.note
+            + " <strong>3 Dec: it lists today, and this is the one call on the page that stops "
+            "being an opinion.</strong> The premium came off its last rupee and a quarter to a "
+            "flat <b>&#8377;1</b> on both boards &mdash; 0.52%, <b>~&minus;2.1%</b> after the "
+            "haircut. <b>The SKIP was written on 30 November and has never moved</b>; the final "
+            "book was <b>3.1x</b> with retail at 7.31x carrying a QIB of 1.77x, which is the "
+            "wrong way round. <b>Whatever it opens at today is the grade, and it will be written "
+            "here either way</b> &mdash; a review that only records the calls it got right is "
+            "not a record."
+        ),
+    )
+    matangi = replace(
+        matangi_e,
+        call="BUY stands — retail, one lot, for the listing. Final day, closes today.",
+        gmp="₹35 — 20.35% on ₹172, up from ₹34 (investorgain 2-Dec 17:02; ipowatch ₹35, 20.35%, dated 2 Dec)",
+        gmp_pct=20.35,
+        expected="~+17.8%",
+        book="day 2 closed 31.38x overall — QIB 10.61x · bNII 57.58x · sNII 66.23x · retail 30.78x (investorgain, 2 Dec 17:55)",
+        stats=matangi_e.stats[:5]
+        + (("day-2 book", "31.38x overall; QIB 10.61x, NII 60.46x, retail 30.78x"),
+           ("odds above issue", "roughly three in four — a judgement, not a measured rate")),
+        flags=(
+            ("the book more than tripled on day 2, 9.68x → 31.38x", "pass"),
+            ("retail 8.47x → 30.78x and NII 11.42x → 60.46x — real demand, not one category", "pass"),
+            ("⚠ QIB went 10.52x → 10.61x — institutions added almost nothing on day 2", "warn"),
+            ("the premium rose with the book, ₹34 → ₹35, instead of fading", "pass"),
+            ("20.35% is ~+17.8% after the haircut — still the best risk-adjusted here", "pass"),
+            ("a small issue at ₹125 Cr, which is where premiums hold best", "pass"),
+            ("FY24 is standalone, so FY25’s +316% PAT is not a like-for-like jump", "warn"),
+            ("both boards print ₹35 to the rupee — one opinion, not two", "warn"),
+        ),
+        note=(
+            matangi_e.note
+            + " <strong>3 Dec, final day: the book tripled and the premium went with it, but the "
+            "shape of the demand changed and that is worth saying.</strong> Day 2 closed "
+            "<b>31.38x</b> against day 1&rsquo;s 9.68x. <b>Retail went 8.47x &rarr; 30.78x and "
+            "NII 11.42x &rarr; 60.46x</b> (sNII 66.23x, bNII 57.58x) &mdash; but <b>QIB moved "
+            "10.52x &rarr; 10.61x, which is to say it did not move at all</b>. Yesterday this "
+            "card praised the book for having no category carrying the others; today one "
+            "category has stopped subscribing while two ran. <b>That is a change in the "
+            "evidence and it is recorded rather than smoothed over.</b> It does not reverse the "
+            "call: the premium <b>rose</b> into the second day, <b>&#8377;34 &rarr; &#8377;35</b> "
+            "(20.35%, <b>~+17.8%</b>), which is the opposite of what a book running out of "
+            "genuine demand does, and both boards agree to the rupee. <b>BUY stands</b> &mdash; "
+            "retail, one lot (87 shares &asymp; &#8377;14,964), listing only. <b>Today is the "
+            "last day to apply; it lists on 8 December.</b> His call."
+        ),
+    )
+    monomark = replace(
+        monomark_e,
+        call="SKIP — the premium reverted, so the rule is gone; the June quarter and a 0.77x QIB are not",
+        gmp="₹18 — 27.69% on ₹65, up from ₹15 (investorgain 2-Dec 17:02; ipowatch ₹18, 27.69%, dated 2 Dec)",
+        gmp_pct=27.69,
+        expected="~+25.1% — the highest on this page, and still not taken",
+        book="day 1 closed 8.12x overall — QIB 0.77x · sNII 17.43x · bNII 10.90x · retail 10.18x (investorgain, 2 Dec 17:55)",
+        flags=(
+            ("⚠ day-1 QIB 0.77x — the institutional book is not covered", "fail"),
+            ("June-2026 quarter ROE 2.56% against 27.27% for FY26", "fail"),
+            ("June-2026 PAT margin 2.12% against 4.61%; EBITDA margin 5.41% against 8.67%", "fail"),
+            ("no June revenue or PAT figure is published — only the ratios", "fail"),
+            ("working capital is ₹120.00 Cr of a ₹175.50 Cr issue — 68%", "warn"),
+            ("the premium turned back up, ₹15 → ₹18 — yesterday’s skip rule has reverted", "pass"),
+            ("27.69% is ~+25.1%, the highest expected listing on the page", "pass"),
+            ("day-1 retail 10.18x and NII 13.08x — the non-institutional book is fine", "pass"),
+            ("FY26 income +18.3% and PAT +42.2% on the full year", "pass"),
+        ),
+        note=(
+            monomark_e.note
+            + " <strong>3 Dec: the condition that produced yesterday&rsquo;s skip has reverted, "
+            "and the skip survives it on different evidence.</strong> Yesterday&rsquo;s card said "
+            "plainly: <i>if the premium turns back up tomorrow this reverts to a judgement call "
+            "on the level, but the June quarter does not revert.</i> <b>It turned back up</b> "
+            "&mdash; <b>&#8377;15 &rarr; &#8377;18</b>, 27.69%, <b>~+25.1%</b> after the haircut, "
+            "and both boards now agree at &#8377;18 where yesterday they disagreed. <b>So the "
+            "price rule is gone and is not being quietly re-used.</b> On the level alone this is "
+            "the <b>highest expected listing on the page</b> and a buy would be defensible. "
+            "<strong>It is still a skip, and day 1 supplied the reason the price rule used to "
+            "carry.</strong> The book opened at <b>8.12x</b> &mdash; but <b>QIB came in at "
+            "0.77x</b>, which is <b>not covered</b>, against retail 10.18x and NII 13.08x. "
+            "<b>Every rupee of that 8.12x is non-institutional.</b> Set that beside a June-2026 "
+            "quarter whose ROE is 2.56% against a full-year 27.27%, whose PAT margin is 2.12% "
+            "against 4.61%, and for which <b>no revenue or PAT figure is published at all</b>, "
+            "and the picture is a grey market enthusiastic about an issue the institutions have "
+            "so far declined. <b>SKIP.</b> Two days left; if QIB covers on the final day this is "
+            "worth re-reading, and that is said now rather than after the fact."
+        ),
+    )
+    swara = replace(
+        swara_e,
+        call="SKIP — day 1 closed at 0.18x. Not one category reached half its book.",
+        gmp="₹0.50 — 0.45% on ₹111 (investorgain 2-Dec 17:02; ipowatch prints ₹0, dated 2 Dec)",
+        gmp_pct=0.45,
+        expected="~−2.2% on investorgain’s ₹0.50; the zero-premium record is −6.6%",
+        book="day 1 closed 0.18x overall — QIB 0.44x · sNII 0.05x · bNII 0.02x · retail 0.10x (investorgain, 2 Dec 17:55)",
+        flags=(
+            ("⚠ day 1 closed 0.18x — the issue is 82% unsubscribed after a full day", "fail"),
+            ("retail 0.10x and NII 0.02–0.05x — the book has essentially no takers", "fail"),
+            ("the premium is ₹0.50 on one board and ₹0 on the other", "fail"),
+            ("FY25 PAT fell 14.1%; FY26’s +18.5% leaves PAT only 1.7% above FY24", "fail"),
+            ("post-issue P/E 48.26x — struck on annualised June-quarter earnings", "fail"),
+            ("₹300 Cr of the ₹799.88 Cr issue is promoters selling", "fail"),
+            ("largest Indian contract manufacturer of disposable hygiene by value, FY2025", "pass"),
+        ),
+        note=(
+            swara_e.note
+            + " <strong>3 Dec: day 1 settled it.</strong> The book closed its first day at "
+            "<b>0.18x</b> &mdash; <b>QIB 0.44x, retail 0.10x, sNII 0.05x, bNII 0.02x</b>. <b>Not "
+            "one category reached half of its own allocation</b>, and the issue as a whole is "
+            "<b>82% unsubscribed</b> with two days to run. The premium matches: <b>&#8377;0.50 on "
+            "investorgain and a flat &#8377;0 on ipowatch</b>, which is <b>~&minus;2.2%</b> and "
+            "the zero-premium neighbourhood respectively &mdash; and that neighbourhood is the "
+            "one place on this page where the odds are <b>measured and not judged</b>: "
+            "<b>&minus;6.6% on average, above issue about 3 times in 10, over 295 listings</b>. "
+            "<b>SKIP, and it is now the least arguable call here.</b> A &#8377;799.88 Cr issue at "
+            "0.18x on day 1 is also worth watching for its own sake &mdash; an undersubscribed "
+            "mainboard book of that size either gets rescued on the last day or it does not go "
+            "through, and both outcomes are informative about the window. Closes 4 December."
+        ),
+    )
+    encube = replace(
+        encube_e,
+        call="PROVISIONAL BUY stands — retail, one lot, listing only. Opens today.",
+        gmp="₹170 — 25.88% on ₹657, down from ₹186 (investorgain 2-Dec 17:02) · ipowatch ₹167, 25.42%, dated 2 Dec",
+        gmp_pct=25.88,
+        expected="~+23.3% on investorgain’s ₹170; ~+22.8% on ipowatch’s ₹167",
+        flags=(
+            ("the two boards re-converged: ₹170 against ₹167, 1.8% apart", "pass"),
+            ("~+23.3% after the haircut, and the two readings agree to half a point", "pass"),
+            ("⚠ investorgain came off its high, ₹186 → ₹170", "warn"),
+            ("100% offer for sale — the company receives nothing", "warn"),
+            ("~45.9x FY26 earnings — not cheap", "warn"),
+            ("₹2,830.79 Cr is the largest issue on this page by a factor of three", "warn"),
+        ),
+        note=(
+            encube_e.note
+            + " <strong>3 Dec, opening day: the boards came back together, which is the more "
+            "useful fact than either number.</strong> Yesterday they were <b>12.7% apart</b> "
+            "(&#8377;186 against &#8377;165) and this review said a disagreement is worth more "
+            "than one figure. Today investorgain reads <b>&#8377;170</b> and ipowatch "
+            "<b>&#8377;167</b> &mdash; <b>1.8% apart</b>, <b>~+23.3%</b> and <b>~+22.8%</b> after "
+            "the haircut. <b>Two boards arriving independently within half a point of each other "
+            "is the strongest form this page&rsquo;s evidence takes.</b> The honest half of it: "
+            "<b>the convergence happened by the higher board falling</b>, &#8377;186 &rarr; "
+            "&#8377;170, not by the lower one rising. <b>PROVISIONAL BUY stands</b> at one retail "
+            "lot (22 shares &asymp; &#8377;14,454), listing only. <b>Opens today and runs to 7 "
+            "December</b>, so the book is readable before the last day. The structural objection "
+            "has not moved and is not meant to: <b>every rupee of &#8377;2,830.79 Cr goes to "
+            "selling shareholders</b>, at ~45.9x FY26. <b>That is why this is a listing trade "
+            "with a lot cap and not a position.</b>"
+        ),
+    )
+    integris = replace(
+        integris_e,
+        call="SKIP — ₹53 → ₹45 → ₹24 → ₹15. Three prints, 72% gone.",
+        gmp="₹15 — 3.17% on ₹473, down from ₹24 (investorgain 2-Dec 17:02; ipowatch still does not carry it)",
+        gmp_pct=3.17,
+        expected="~+0.6% — which is zero, written honestly",
+        stats=integris_e.stats[:5]
+        + (("grey market", "₹15 on investorgain only; ₹24 yesterday, ₹45 before that, ₹53 before that"),
+           ("odds above issue", "no better than a coin toss — a judgement, not a measurement")),
+        flags=(
+            ("₹53 → ₹45 → ₹24 → ₹15 — 72% gone in three consecutive prints", "fail"),
+            ("~+0.6% after the haircut, which is inside the haircut’s own error", "fail"),
+            ("one board only — ipowatch’s GMP table still has no Integris row", "warn"),
+            ("₹80 sat on this row at 15:40 on 30 Nov and has never been explained", "warn"),
+            ("priced ₹450–473, lot 31, anchors done, opens tomorrow", "pass"),
+        ),
+        note=(
+            integris_e.note
+            + " <strong>3 Dec: a third consecutive fall, and the LEAN comes off the skip.</strong> "
+            "investorgain now reads <b>&#8377;15</b>, down from &#8377;24 &mdash; the full run is "
+            "<b>&#8377;53 &rarr; &#8377;45 &rarr; &#8377;24 &rarr; &#8377;15</b>, <b>72% gone in "
+            "three prints</b>, with not one up-print anywhere in it. At 3.17% the expected "
+            "listing is <b>~+0.6%</b>, which this page will not dress up as a small gain: the "
+            "spread around the 2.6-point haircut is several times that number, so <b>+0.6% "
+            "carries no information at all</b>. Still <b>one board</b> &mdash; ipowatch has never "
+            "carried an Integris row, so there is no second opinion to check it against. "
+            "<b>SKIP.</b> It opens tomorrow at &#8377;450&ndash;473 against a &#8377;1,112.60 Cr "
+            "issue; the day-1 book will be worth reading even though the call is made."
+        ),
+    )
+    tmc = replace(
+        tmc_e,
+        name="TMC Transformers (India)",
+        call="SKIP — the premium halved the day after the band arrived",
+        tone="fail",
+        gmp="₹27.25 — 4.24% on ₹642, down from ₹56 (investorgain 2-Dec 17:02; ipowatch ₹27.25, dated 2 Dec)",
+        gmp_pct=4.24,
+        expected="~+1.6% — inside the haircut’s own error",
+        flags=(
+            ("₹56 → ₹27.25 — the premium halved in one print", "fail"),
+            ("~+1.6% after the haircut, which is no information", "fail"),
+            ("the ₹80 that sat here two days ago is gone and was never explained", "warn"),
+            ("both boards now carry the band ₹611–642 and agree on the premium", "pass"),
+            ("dated 4 – 8 December, ₹550.00 Cr, lot 23", "pass"),
+        ),
+        note=(
+            tmc_e.note
+            + " <strong>3 Dec: the first full day of having a real price, and the premium halved "
+            "against it.</strong> <b>&#8377;56 &rarr; &#8377;27.25</b> &mdash; <b>4.24%</b> of "
+            "the &#8377;642 cap, <b>~+1.6%</b> after the haircut. The sequence on this row now "
+            "reads <b>&#8377;80 against no band &rarr; &#8377;56 against a band &rarr; "
+            "&#8377;27.25</b>, and it is the oldest pattern on this page: <b>a premium quoted "
+            "before an issue is priced is not a quote, and it does not survive being measured "
+            "against a real number.</b> Yesterday this card said NO CALL until the second board "
+            "priced it. <b>Both boards now carry &#8377;611&ndash;642 and they agree on the "
+            "premium, so the call can be made: SKIP.</b> Opens tomorrow, 4 December."
+        ),
+    )
+    travelstack = replace(
+        travelstack_e,
+        note=(
+            travelstack_e.note
+            + " <strong>2 Dec evening: still &#8377;0, a second day running.</strong> The board "
+            "has carried it at <b>no premium at all</b> since it appeared, and bidding opens "
+            "tomorrow, 4 December, on a <b>&#8377;662.65 crore</b> issue. <b>A zero premium is a "
+            "measurement here, not an absence of one</b>: across 295 listings a zero-GMP issue "
+            "has averaged <b>&minus;6.6%</b> and closed above issue <b>29%</b> of the time. "
+            "SKIP, and it would take a premium appearing on both boards to change that."
+        ),
+    )
+    return [
+        foodlink,
+        matangi,
+        monomark,
+        swara,
+        encube,
+        integris,
+        tmc,
+        travelstack,
+        mahanadi_e,
+        siddhivinayak_e,
+    ]
+
+
+IPOS_2026_12_03 = _for_dec_03()
+
+LEAD_DEC_03 = (
+    "<strong>3 December, pre-open</strong> &mdash; written on the evening of the 2nd off boards "
+    "stamped <b>investorgain 2-Dec 17:02</b> (premiums), <b>2-Dec 17:55</b> (subscription) and "
+    "<b>ipowatch, 2 December</b>. <b>Every figure here is a 2 December figure</b> and none of it "
+    "has been refreshed for this morning. "
+    "<strong>Matangi closes today and the BUY stands, but the book changed shape.</strong> Day 2 "
+    "took it from <b>9.68x to 31.38x</b> &mdash; retail 8.47x &rarr; <b>30.78x</b>, NII 11.42x "
+    "&rarr; <b>60.46x</b> &mdash; while <b>QIB went 10.52x to 10.61x, which is to say it stopped "
+    "subscribing</b>. The premium rose with the book, <b>&#8377;34 &rarr; &#8377;35</b> (20.35%, "
+    "<b>~+17.8%</b>), which is the opposite of a fading issue. Retail, one lot, listing only, "
+    "<b>last day</b>. "
+    "<strong>Monomark&rsquo;s premium turned back up and the skip survives it on better "
+    "evidence.</strong> <b>&#8377;15 &rarr; &#8377;18</b> (27.69%, <b>~+25.1%</b>, the highest "
+    "expected listing on this page) &mdash; so the price rule that produced yesterday&rsquo;s "
+    "skip has reverted, and it is not being quietly re-used. <b>Day 1 replaced it: the book "
+    "closed 8.12x with QIB at 0.77x</b>, uncovered, against retail 10.18x. Every rupee of that "
+    "book is non-institutional, behind a June-2026 quarter with a 2.56% ROE and no published "
+    "revenue. <b>SKIP.</b> "
+    "<strong>Swara opened at 0.18x.</strong> QIB 0.44x, retail 0.10x, NII 0.02&ndash;0.05x &mdash; "
+    "<b>not one category reached half its book</b>, on a &#8377;799.88 Cr issue, with the premium "
+    "at <b>&#8377;0.50 on one board and &#8377;0 on the other</b>. <b>SKIP</b>, and it is now the "
+    "least arguable call here. "
+    "<strong>Encube opens today and the two boards re-converged</strong> &mdash; "
+    "&#8377;170 against &#8377;167, <b>1.8% apart</b> after being 12.7% apart yesterday "
+    "(<b>~+23.3%</b> and ~+22.8%). <b>Provisional buy stands</b>, one retail lot, listing only; "
+    "the convergence came from the higher board falling and that is said rather than glossed. "
+    "<strong>Integris fell a third time</strong>, &#8377;24 &rarr; <b>&#8377;15</b> &mdash; "
+    "&#8377;53 &rarr; &#8377;45 &rarr; &#8377;24 &rarr; &#8377;15, <b>72% gone in three prints</b>, "
+    "no up-print anywhere. <b>SKIP.</b> "
+    "<strong>TMC halved</strong>, &#8377;56 &rarr; <b>&#8377;27.25</b> (4.24%, ~+1.6%) &mdash; the "
+    "first full day of having a real band, and the premium did not survive it. <b>SKIP.</b> "
+    "<strong>Foodlink lists today and grades its own SKIP</strong> at <b>&#8377;1</b>, "
+    "<b>~&minus;2.1%</b>; the verdict goes on this page whichever way it falls. "
+    "<strong>One new mainboard issue appeared and it is already answered:</strong> "
+    "<b>Travelstack Tech</b>, &#8377;166&ndash;175, 4&ndash;8 December, &#8377;662.65 Cr, "
+    "<b>premium &#8377;0</b> &mdash; the measured record for a zero premium is <b>&minus;6.6%</b>."
+)
+
+FOOTNOTE_DEC_03 = (
+    "<strong>Sources and times.</strong> investorgain&rsquo;s live GMP board, rows stamped "
+    "<b>2-Dec 17:02</b>; investorgain&rsquo;s subscription board, rows stamped <b>2-Dec 17:55</b>; "
+    "ipowatch&rsquo;s GMP board, every row dated <b>2 December 2026</b> with no time given. All "
+    "read between <b>19:00 and 20:00 IST on 2 December</b>. <b>Nothing here is a 3 December "
+    "figure.</b> "
+    "<strong>Where the boards disagree, both are printed:</strong> Encube &#8377;170 against "
+    "&#8377;167 and Swara &#8377;0.50 against &#8377;0. They agree to the rupee on Matangi "
+    "(&#8377;35), Monomark (&#8377;18), TMC (&#8377;27.25) and Foodlink (&#8377;1), so on those "
+    "four they are <b>one opinion, not two</b>. ipowatch&rsquo;s table still carries <b>no row</b> "
+    "for Integris Medtech or Travelstack Tech. "
+    "<strong>Four names were corrected against our own stored list</strong> and the corrections "
+    "are the boards&rsquo;, not ours: it is Matangi <b>Rubber</b>, Integris <b>Medtech</b>, "
+    "<b>TMC Transformers (India)</b>, Mahanadi <b>Coalfields</b> and Shree Siddhivinayak "
+    "<b>Greentech Industries</b>. "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Monomark 27.69% &rarr; ~+25.1%; Encube 25.88% &rarr; ~+23.3% (25.42% "
+    "&rarr; ~+22.8% on ipowatch); Matangi 20.35% &rarr; ~+17.8%; TMC 4.24% &rarr; ~+1.6%; Integris "
+    "3.17% &rarr; ~+0.6%; Swara 0.45% &rarr; ~&minus;2.2%; Foodlink 0.52% &rarr; ~&minus;2.1%. "
+    "<b>The spread around the haircut is wider than the haircut itself</b>, which is why Integris "
+    "at ~+0.6% and TMC at ~+1.6% are written here as <b>no information</b> rather than as small "
+    "gains. "
+    "<strong>What is final and what is not.</strong> Matangi&rsquo;s <b>31.38x is a day-2 close "
+    "and the book runs to today</b>; Monomark&rsquo;s 8.12x and Swara&rsquo;s 0.18x are day-1 "
+    "closes with two days left, and <b>a last-day QIB is exactly where both of those could "
+    "change</b>. Foodlink&rsquo;s 3.1x is final and Mahanadi&rsquo;s 1.52x is final. "
+    "<strong>Beyond the mainboard</strong>, read but not carded: <b>A J Packaging</b> (NSE SME, "
+    "&#8377;175&ndash;180, closes today) is <b>8.33x</b> with QIB 11.65x and a &#8377;21 premium "
+    "(11.67%, ~+9.1%); <b>Vishwas Refoils</b> (BSE SME, opens today) reads &#8377;3, 3.33%; "
+    "<b>Shree Balajee Tapes</b> (NSE SME, 4&ndash;8 December) has no premium quoted. "
+    "<b>Airpro Technology</b> closed at 1.80x with a &#8377;0 premium and lists tomorrow. "
+    "<b>Shree Siddhivinayak Greentech</b> was dated to list on 2 December by investorgain and "
+    "<b>neither board confirms that it did</b>, so it is left open here rather than graded. "
+    "<strong>Odds are judgements, not measurements</strong>, except the zero-premium figure "
+    "(&minus;6.6% average, above issue 29% of the time over 295 listings), which is measured and "
+    "is the whole of the Swara and Travelstack readings."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -9933,7 +10276,8 @@ BY_DAY = {
     # 09:30 open-slot pass supersedes it; IPOS_2026_12_01 / LEAD_DEC_01 stay above.
     "2026-12-01": (IPOS_2026_12_01_0930, LEAD_DEC_01_0930, FOOTNOTE_DEC_01_0930),
     # 09:30 open-slot pass supersedes the 00:50 pre-open page; IPOS_2026_12_02 / LEAD_DEC_02 stay above.
-    "2026-12-02": (IPOS_2026_12_02_0930, LEAD_DEC_02_0930, FOOTNOTE_DEC_02_0930),
+    "2026-12-02": (IPOS_2026_12_02_0930, LEAD_DEC_02_0930, FOOTNOTE_DEC_02_0930),    # Written on Wednesday 2 December's evening boards, for Thursday 3 December.
+    "2026-12-03": (IPOS_2026_12_03, LEAD_DEC_03, FOOTNOTE_DEC_03),
 }
 
 
