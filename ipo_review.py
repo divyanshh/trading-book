@@ -8234,7 +8234,7 @@ def _for_nov_27_0930() -> list[IPO]:
             + " <strong>09:30: the second board caught up, and it caught up downwards.</strong> "
             "ipowatch&rsquo;s board is now dated <b>27 November</b> and prints <b>+₹7</b> with a "
             "falling arrow, the same as investorgain&rsquo;s <b>09:02</b> print. The +₹12 the "
-            "overnight card set aside as stale is gone, so both boards now say ~+1.1% after the "
+            "overnight card set aside as stale is gone, so on that morning&rsquo;s boards both say ~+1.1% after the "
             "2.6-point haircut. <b>The 1.1x is still day 1&rsquo;s close</b>; day 2 bidding starts at "
             "10:00, after this pass, and the midday pass carries the first day-2 number and must say it "
             "is mid-session. The call stays <b>LEAN SKIP</b>, decided on day 3 (Mon 30 Nov). His call."
@@ -9688,7 +9688,7 @@ def _for_dec_02_0930() -> list[IPO]:
         note=(
             monomark_e.note
             + " <strong>09:30, opening day: the second board followed the first down.</strong> "
-            "ipowatch moved <b>₹17 &rarr; ₹15</b> overnight, so both boards now print ₹15 "
+            "ipowatch moved <b>₹17 &rarr; ₹15</b> overnight, so on Wednesday morning both boards printed ₹15 "
             "(23.08%, <b>~+20.5%</b> after the haircut). Last night the drop was on one board and "
             "this card said so. It is on both now. <b>SKIP stands.</b> The level is still the "
             "highest percentage on the page. The June quarter has not changed and the trend is "
@@ -9757,7 +9757,7 @@ def _for_dec_02_0930() -> list[IPO]:
         gmp="₹25 — 3.89% on ₹642 (investorgain 2-Dec 06:37) · ipowatch’s first page has no TMC row; its second was not read",
         gmp_pct=3.89,
         expected="~+1.3%",
-        band="₹611 – ₹642, lot 23 (investorgain now prints ₹642 and lot 23; ipowatch ticker ₹611–642)",
+        band="₹611 – ₹642, lot 23 (investorgain printed ₹642 and lot 23 on Wednesday morning; ipowatch ticker ₹611–642)",
         apply_as="nothing — retail one lot would be 23 shares ≈ ₹14,766 if the premium rebuilds",
         horizon="listing only, and only if the premium recovers before 4 Dec",
         flags=(
