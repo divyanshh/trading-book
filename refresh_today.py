@@ -144,9 +144,33 @@ def refresh(day: str) -> int:
 
     before = len(target.read_text(encoding="utf-8")) if target.exists() else 0
     target.write_text(page, encoding="utf-8")
+
+    # **The override is the page that gets served, so it is the page that has
+    # to be refreshed.** `mirror.py` copies `overrides/<day>.html` over
+    # `reports/<day>.html` on every run, which means a fresh report written
+    # here is overwritten by yesterday's override a moment later and this
+    # whole module is a no-op on exactly the days it exists for. On
+    # 2026-12-03 that is what happened: the flow chart's index line was
+    # rebuilt with all thirty sessions, the refresh fetched it, and the
+    # published page went on showing the nine-point line for hours because
+    # the override still held the pre-rebuild bytes.
+    #
+    # Seeding the override with the fresh report rather than patching it is
+    # the same reasoning as the no-staleness-check above: the splicers that
+    # run after this rebuild their own sections from scratch, so the override
+    # is fully reconstructible from the report plus those splices. Anything
+    # hand-written straight into an override would be lost here — there is no
+    # such thing today, and the day there is, it belongs in a splicer.
+    override = mirror.OVERRIDES / f"{day}.html"
+    reseeded = ""
+    if override.exists():
+        override.write_text(page, encoding="utf-8")
+        reseeded = "; reseeded the override, which the splice rebuilds"
+
     print(
         f"refresh {day}: re-fetched {len(page):,} bytes from the service "
         f"over a published copy of {before:,}; the splice rebuilds the review"
+        f"{reseeded}"
     )
     return 0
 
