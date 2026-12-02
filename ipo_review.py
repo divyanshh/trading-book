@@ -9647,6 +9647,221 @@ FOOTNOTE_DEC_02 = (
 )
 
 
+def _for_dec_02_0930() -> list[IPO]:
+    """2 December, 09:30 open-slot pass over the 00:50 pre-open page. The
+    boards refreshed overnight: investorgain rows stamped 2-Dec 06:34–06:37,
+    ipowatch dated 2 December, both read at 09:35 IST. The two boards that
+    disagreed last night now agree on every row they share. TMC's premium
+    more than halved once both boards priced it; Travelstack Tech is new on
+    the board at ₹0. Derived from the _for_dec_02 cards, which stay above."""
+    foodlink_e, matangi_e, monomark_e, swara_e, encube_e, integris_e, tmc_e, mahanadi_e, siddhivinayak_e = (
+        _for_dec_02()
+    )
+    foodlink = replace(
+        foodlink_e,
+        gmp="₹1.25 — 0.65% on ₹191 (investorgain 2-Dec 06:37) · ipowatch ₹1, 0.52%, dated 2 Dec",
+        note=(
+            foodlink_e.note
+            + " <strong>09:30: unchanged.</strong> ₹1.25 / ₹1, the same as last night. Lists "
+            "tomorrow, 3 December."
+        ),
+    )
+    matangi = replace(
+        matangi_e,
+        gmp="₹34 — 19.77% on ₹172 (investorgain 2-Dec 06:37; ipowatch ₹34, 19.77%, dated 2 Dec)",
+        book="day 1 closed 9.68x overall — QIB 10.52x · NII 11.42x · retail 8.47x (investorgain, 1 Dec 17:54); day 2 bidding opens 10:00",
+        note=(
+            matangi_e.note
+            + " <strong>09:30, day 2: the premium held overnight.</strong> Both boards still read "
+            "<b>₹34</b> (19.77%, <b>~+17.2%</b> after the haircut). Day-2 bidding opens at 10:00, so "
+            "<b>the 9.68x is still the latest figure and it is a day-1 close, not a final</b>. "
+            "BUY stands: retail, one lot (87 shares &asymp; ₹14,964), for the listing. Odds of "
+            "listing above issue: <b>roughly three in four</b>, a judgement. Closes tomorrow. His call."
+        ),
+    )
+    monomark = replace(
+        monomark_e,
+        gmp="₹15 — 23.08% on ₹65 (investorgain 2-Dec 06:37; ipowatch ₹15, 23.08%, dated 2 Dec)",
+        expected="~+20.5%",
+        flags=tuple(f for f in monomark_e.flags if not f[0].startswith("the boards disagree"))
+        + (("ipowatch came down ₹17 → ₹15 overnight — the boards now agree on the lower print", "fail"),),
+        note=(
+            monomark_e.note
+            + " <strong>09:30, opening day: the second board followed the first down.</strong> "
+            "ipowatch moved <b>₹17 &rarr; ₹15</b> overnight, so both boards now print ₹15 "
+            "(23.08%, <b>~+20.5%</b> after the haircut). Last night the drop was on one board and "
+            "this card said so. It is on both now. <b>SKIP stands.</b> The level is still the "
+            "highest percentage on the page. The June quarter has not changed and the trend is "
+            "down. Closes 4 December."
+        ),
+    )
+    swara = replace(
+        swara_e,
+        gmp="₹1 — 0.90% on ₹111 (investorgain 2-Dec 06:37; ipowatch ₹1, 0.9%, dated 2 Dec)",
+        gmp_pct=0.90,
+        expected="~−1.7%",
+        note=(
+            swara_e.note
+            + " <strong>09:30, opening day: lower again.</strong> ₹2 &rarr; <b>₹1</b> on both "
+            "boards, 0.90%, <b>~&minus;1.7%</b> after the haircut. <b>SKIP.</b>"
+        ),
+    )
+    encube = replace(
+        encube_e,
+        gmp="₹181 — 27.55% on ₹657 (investorgain 2-Dec 06:37; ipowatch ₹181, 27.55%, dated 2 Dec)",
+        gmp_pct=27.55,
+        expected="~+25.0%",
+        flags=(
+            ("₹0 → ₹161 → ₹166 → ₹186 → ₹181 — four prints, one small step back", "pass"),
+            ("~+25.0% after the haircut — the highest on the page", "pass"),
+            ("the boards agree again at ₹181: ipowatch rose ₹165 → ₹181, investorgain eased ₹186 → ₹181", "warn"),
+            ("100% offer for sale — the company receives nothing", "warn"),
+            ("~45.9x FY26 earnings — not cheap", "warn"),
+            ("₹2,830.79 Cr is the largest issue on this page by a factor of three", "warn"),
+        ),
+        note=(
+            encube_e.note
+            + " <strong>09:30: the 12.7% gap closed, at ₹181.</strong> Last night investorgain "
+            "printed ₹186 and ipowatch ₹165. This morning both print <b>₹181</b> (27.55%, "
+            "<b>~+25.0%</b> after the haircut). The boards met near the top, so this is one "
+            "opinion again and it is a strong one. <b>PROVISIONAL BUY stands</b>, one retail lot "
+            "(22 shares &asymp; ₹14,454), listing only. Anchor book today. Opens tomorrow, 3 "
+            "December. Odds above issue: <b>roughly four in five</b>, a judgement."
+        ),
+    )
+    integris = replace(
+        integris_e,
+        gmp="₹22 — 4.65% on ₹473 (investorgain 2-Dec 06:37; ipowatch ₹22, 4.65%, dated 2 Dec)",
+        gmp_pct=4.65,
+        expected="~+2.0%",
+        stats=integris_e.stats[:5]
+        + (("grey market", "₹22 on both boards; ₹24 last night, ₹45 and ₹53 before that"),
+           ("odds above issue", "a coin toss at best — a judgement, not a measurement")),
+        flags=(
+            ("₹53 → ₹45 → ₹24 → ₹22 — a third lower print", "fail"),
+            ("~+2.0% after the haircut — inside the haircut’s own error", "fail"),
+            ("ipowatch now carries it, at the same ₹22 — one opinion, not two", "warn"),
+            ("priced: ₹450–473, lot 31, anchors done", "pass"),
+        ),
+        note=(
+            integris_e.note
+            + " <strong>09:30: a third lower print, and the second board finally carries it.</strong> "
+            "Both boards read <b>₹22</b> (4.65%, <b>~+2.0%</b> after the haircut). <b>LEAN SKIP "
+            "stands.</b> Opens 4 December."
+        ),
+    )
+    tmc = replace(
+        tmc_e,
+        call="LEAN SKIP — priced now, and the premium halved the moment it could be measured",
+        tone="fail",
+        gmp="₹25 — 3.89% on ₹642 (investorgain 2-Dec 06:37) · ipowatch’s first page has no TMC row; its second was not read",
+        gmp_pct=3.89,
+        expected="~+1.3%",
+        band="₹611 – ₹642, lot 23 (investorgain now prints ₹642 and lot 23; ipowatch ticker ₹611–642)",
+        apply_as="nothing — retail one lot would be 23 shares ≈ ₹14,766 if the premium rebuilds",
+        horizon="listing only, and only if the premium recovers before 4 Dec",
+        flags=(
+            ("₹80 (unexplained) → ₹56 → ₹25 — down 55% overnight", "fail"),
+            ("~+1.3% after the haircut — no information, not a small gain", "fail"),
+            ("investorgain now prints the band and a lot of 23 — two sources for the price", "pass"),
+            ("dated 4 – 8 December on both boards", "pass"),
+        ),
+        note=(
+            tmc_e.note
+            + " <strong>09:30: the price is confirmed and the premium halved.</strong> investorgain "
+            "now prints the band top <b>₹642</b> and a lot of <b>23</b>, so the price has two "
+            "sources. It also prints the premium at <b>₹25</b>, down from ₹56 last night: "
+            "<b>3.89%</b>, <b>~+1.3%</b> after the haircut. That is inside the haircut&rsquo;s own "
+            "error, so it carries no information either way. <b>LEAN SKIP.</b> Opens 4 December."
+        ),
+    )
+    travelstack = IPO(
+        name="Travelstack Tech (FabHotels / TravelPlus / Via)",
+        call="LEAN SKIP — zero premium, 70% exit, ~64x FY26 earnings",
+        tone="fail",
+        dates="opens 4 Dec · closes 8 Dec · anchor 3 Dec · allotment 9 Dec · listing 11 Dec",
+        band="₹166 – ₹175, lot 85",
+        size="₹662.65 Cr",
+        split="fresh ₹200.00 Cr · OFS ₹462.65 Cr (2.64 Cr shares) — 70% is selling shareholders",
+        gmp="₹0 — 0% on ₹175 (investorgain 2-Dec 06:34 prints “--”; ipowatch ₹0, dated 2 Dec)",
+        gmp_pct=0.0,
+        expected="~−2.6%",
+        apply_as="nothing — retail one lot would be 85 shares ≈ ₹14,875",
+        horizon="none at this premium; re-read after the 3 Dec anchor book",
+        book="not open — opens 4 Dec; QIB 75% · NII 15% · retail 10%",
+        stats=(
+            ("price band", "₹166 – ₹175, lot 85 (₹14,875 at the top)"),
+            ("issue size", "₹662.65 Cr: ₹200 Cr fresh, ₹462.65 Cr OFS"),
+            ("valuation", "≈ ₹2,755 Cr at the top of the band"),
+            ("FY26", "revenue ₹968.1 Cr (+35.1%), PAT ₹43.1 Cr against a ₹6.2 Cr FY25 loss"),
+            ("P/E on FY26", "≈ 64x"),
+            ("grey market", "₹0 on both boards"),
+            ("odds above issue", "about 3 in 10 — the measured zero-premium rate"),
+        ),
+        flags=(
+            ("new on the board this morning", "warn"),
+            ("no premium on either board", "fail"),
+            ("70% of the issue is an exit (Accel, Goldman, Anupam Mittal among sellers)", "fail"),
+            ("one profitable year after a loss, at ≈ 64x it", "warn"),
+            ("revenue +35.1% to ₹968.1 Cr", "pass"),
+            ("only 10% reserved for retail", "warn"),
+        ),
+        note=(
+            "<strong>New this morning.</strong> Travelstack Tech runs TravelPlus, FabHotels and Via. "
+            "It prices <b>₹662.65 Cr</b> at <b>₹166&ndash;175</b>, lot 85. "
+            "<b>₹462.65 Cr of that is offer for sale</b>, and the ₹200 Cr fresh portion goes mainly "
+            "to working capital and debt. FY26 revenue was ₹968.1 Cr (+35.1%) and PAT ₹43.1 Cr, "
+            "against a ₹6.2 Cr loss the year before. At the top of the band (≈ ₹2,755 Cr) that is "
+            "<b>about 64x the first profitable year</b>. Both boards quote <b>₹0</b>, which is "
+            "<b>~&minus;2.6%</b> after the haircut. That is the zero-premium neighbourhood, where the "
+            "measured record is <b>&minus;6.6% on average and above issue about 3 times in 10</b>. "
+            "<b>LEAN SKIP.</b> Re-read it after tomorrow&rsquo;s anchor book. "
+            "Details from BusinessToday and inc42, 1 Dec; the GMP is from the boards."
+        ),
+    )
+    return [foodlink, matangi, monomark, swara, encube, integris, tmc, travelstack, mahanadi_e, siddhivinayak_e]
+
+
+IPOS_2026_12_02_0930 = _for_dec_02_0930()
+
+LEAD_DEC_02_0930 = (
+    "<strong>2 December, 09:30 open-slot pass</strong> &mdash; the boards refreshed overnight: "
+    "investorgain rows <b>2-Dec 06:34&ndash;06:37</b>, ipowatch dated <b>2 December</b>, both read "
+    "at <b>09:35 IST</b>. <strong>The boards now agree on every row they share</strong>, so last "
+    "night&rsquo;s splits closed. <strong>Matangi is still the one BUY</strong>: &#8377;34 held, "
+    "<b>~+17.2%</b> after the haircut. Day 2 bids from 10:00, so the <b>9.68x</b> is still the day-1 "
+    "close and not a final. Retail, one lot, closes tomorrow. "
+    "<strong>Encube</strong> settled at <b>&#8377;181</b> on both boards (~+25.0%). Provisional buy, "
+    "opens tomorrow. "
+    "<strong>Monomark</strong>: ipowatch followed investorgain down to &#8377;15. SKIP stands, opens "
+    "today. <strong>Swara</strong> &#8377;1, SKIP, opens today. "
+    "<strong>TMC Transformers halved</strong> to &#8377;25 (3.89%, ~+1.3%) once both boards priced "
+    "it. LEAN SKIP. <strong>Integris</strong> &#8377;22, LEAN SKIP. "
+    "<strong>New: Travelstack Tech</strong> (FabHotels), &#8377;662.65 Cr at &#8377;166&ndash;175, "
+    "4&ndash;8 Dec, premium <b>&#8377;0</b>, 70% OFS. LEAN SKIP. "
+    "<strong>&#9888; The auto-generated board above still says no mainboard issue is open or "
+    "upcoming. It is wrong: Matangi, Monomark and Swara are open today.</strong>"
+)
+
+FOOTNOTE_DEC_02_0930 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped "
+    "<b>2-Dec 06:34&ndash;06:37</b>; ipowatch&rsquo;s board, LAST UPDATED <b>2 Dec 2026</b>, no "
+    "clock; both read at <b>09:35 IST</b>. ipowatch&rsquo;s first page carries no TMC row and its "
+    "second page was not read, so TMC&rsquo;s &#8377;25 is one board. Travelstack&rsquo;s size, split "
+    "and financials are from BusinessToday and inc42 (1 Dec). "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Encube 27.55% &rarr; ~+25.0%; Monomark 23.08% &rarr; ~+20.5%; Matangi "
+    "19.77% &rarr; ~+17.2%; Integris 4.65% &rarr; ~+2.0%; TMC 3.89% &rarr; ~+1.3%; Swara 0.90% "
+    "&rarr; ~&minus;1.7%; Travelstack 0% &rarr; ~&minus;2.6%; Foodlink 0.65% &rarr; ~&minus;2.0%. "
+    "The spread around the haircut is wider than the haircut itself (Crystal missed by 4.04 "
+    "points, Mahanadi by 0.6), so these are centres, not ranges. "
+    "<strong>What is final:</strong> Matangi 9.68x is a <b>day-1 close</b>. Day-2 bidding opens "
+    "at 10:00, so any figure read later today is mid-session. Foodlink 3.1x and Mahanadi 1.52x "
+    "are final. <strong>Odds are judgements</strong>, except the zero-premium rate (&minus;6.6% "
+    "average, positive 29% of the time), which is measured."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -9717,7 +9932,8 @@ BY_DAY = {
     # Written on Monday 30 November's evening boards, for Tuesday 1 December.
     # 09:30 open-slot pass supersedes it; IPOS_2026_12_01 / LEAD_DEC_01 stay above.
     "2026-12-01": (IPOS_2026_12_01_0930, LEAD_DEC_01_0930, FOOTNOTE_DEC_01_0930),
-    "2026-12-02": (IPOS_2026_12_02, LEAD_DEC_02, FOOTNOTE_DEC_02),
+    # 09:30 open-slot pass supersedes the 00:50 pre-open page; IPOS_2026_12_02 / LEAD_DEC_02 stay above.
+    "2026-12-02": (IPOS_2026_12_02_0930, LEAD_DEC_02_0930, FOOTNOTE_DEC_02_0930),
 }
 
 
