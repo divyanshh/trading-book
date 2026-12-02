@@ -9964,7 +9964,8 @@ def _for_dec_03() -> list[IPO]:
             "plainly: <i>if the premium turns back up tomorrow this reverts to a judgement call "
             "on the level, but the June quarter does not revert.</i> <b>It turned back up</b> "
             "&mdash; <b>&#8377;15 &rarr; &#8377;18</b>, 27.69%, <b>~+25.1%</b> after the haircut, "
-            "and both boards now agree at &#8377;18 where yesterday they disagreed. <b>So the "
+            "and on Wednesday evening&rsquo;s boards both agree at &#8377;18 where a day earlier "
+            "they disagreed. <b>So the "
             "price rule is gone and is not being quietly re-used.</b> On the level alone this is "
             "the <b>highest expected listing on the page</b> and a buy would be defensible. "
             "<strong>It is still a skip, and day 1 supplied the reason the price rule used to "
@@ -10061,7 +10062,7 @@ def _for_dec_03() -> list[IPO]:
         note=(
             integris_e.note
             + " <strong>3 Dec: a third consecutive fall, and the LEAN comes off the skip.</strong> "
-            "investorgain now reads <b>&#8377;15</b>, down from &#8377;24 &mdash; the full run is "
+            "investorgain read <b>&#8377;15</b> on Wednesday evening, down from &#8377;24 &mdash; the full run is "
             "<b>&#8377;53 &rarr; &#8377;45 &rarr; &#8377;24 &rarr; &#8377;15</b>, <b>72% gone in "
             "three prints</b>, with not one up-print anywhere in it. At 3.17% the expected "
             "listing is <b>~+0.6%</b>, which this page will not dress up as a small gain: the "
@@ -10084,7 +10085,7 @@ def _for_dec_03() -> list[IPO]:
             ("₹56 → ₹27.25 — the premium halved in one print", "fail"),
             ("~+1.6% after the haircut, which is no information", "fail"),
             ("the ₹80 that sat here two days ago is gone and was never explained", "warn"),
-            ("both boards now carry the band ₹611–642 and agree on the premium", "pass"),
+            ("both boards carried the band ₹611–642 on Wednesday evening and agree on the premium", "pass"),
             ("dated 4 – 8 December, ₹550.00 Cr, lot 23", "pass"),
         ),
         note=(
@@ -10096,7 +10097,7 @@ def _for_dec_03() -> list[IPO]:
             "&#8377;27.25</b>, and it is the oldest pattern on this page: <b>a premium quoted "
             "before an issue is priced is not a quote, and it does not survive being measured "
             "against a real number.</b> Yesterday this card said NO CALL until the second board "
-            "priced it. <b>Both boards now carry &#8377;611&ndash;642 and they agree on the "
+            "priced it. <b>On Wednesday evening&rsquo;s boards both carry &#8377;611&ndash;642 and they agree on the "
             "premium, so the call can be made: SKIP.</b> Opens tomorrow, 4 December."
         ),
     )
