@@ -65,24 +65,36 @@ jobs:
         continue-on-error: true
         run: python3 refresh_today.py
 
+      # **Today AND tomorrow, because the report is built the night before.**
+      # The evening run fetches the NEXT session's report, and this step used
+      # to splice only into `date +%F` — so on 3 December the 4 December
+      # review sat written, published as its own extras page, and missing from
+      # the page the site actually links to. It would have appeared at the
+      # 09:40 mirror the next morning, which is after the open and after the
+      # one moment the pre-session sections are for.
+      #
+      # Both days every run. The guards below already skip a day with no
+      # BY_DAY entry and a report that is not there yet, which is what the
+      # second day is on every morning run.
       - name: splice the hand-written IPO review
         continue-on-error: true
         run: |
-          DAY=$(TZ=Asia/Kolkata date +%F)
+          for DAY in $(TZ=Asia/Kolkata date +%F) $(TZ=Asia/Kolkata date -d tomorrow +%F); do
           REPORT="stocks/reports/$DAY.html"
           if ! grep -q "\"$DAY\":" ipo_review.py; then
-            echo "no hand-written review for $DAY"; exit 0
+            echo "no hand-written review for $DAY"; continue
           fi
           if [ ! -f "$REPORT" ]; then
-            echo "no report at $REPORT yet"; exit 0
+            echo "no report at $REPORT yet"; continue
           fi
           SIZE=$(wc -c < "$REPORT")
           if [ "$SIZE" -lt 50000 ]; then
-            echo "$REPORT is $SIZE bytes — a stub, not splicing"; exit 0
+            echo "$REPORT is $SIZE bytes — a stub, not splicing"; continue
           fi
           cp "$REPORT" "overrides/$DAY.html"
           python3 ipo_review.py "$DAY"
           python3 mirror.py
+          done
       # The hand-written pre-session read, spliced the same way and for the same
       # reason. It is written the evening before, so on most mornings the day's
       # report does not exist yet when it is composed and this is the step that
@@ -98,21 +110,22 @@ jobs:
       - name: splice the hand-written pre-session read
         continue-on-error: true
         run: |
-          DAY=$(TZ=Asia/Kolkata date +%F)
+          for DAY in $(TZ=Asia/Kolkata date +%F) $(TZ=Asia/Kolkata date -d tomorrow +%F); do
           REPORT="stocks/reports/$DAY.html"
           if ! grep -q "\"$DAY\":" premarket.py; then
-            echo "no pre-session read for $DAY"; exit 0
+            echo "no pre-session read for $DAY"; continue
           fi
           if [ ! -f "$REPORT" ]; then
-            echo "no report at $REPORT yet"; exit 0
+            echo "no report at $REPORT yet"; continue
           fi
           SIZE=$(wc -c < "$REPORT")
           if [ "$SIZE" -lt 50000 ]; then
-            echo "$REPORT is $SIZE bytes — a stub, not splicing"; exit 0
+            echo "$REPORT is $SIZE bytes — a stub, not splicing"; continue
           fi
           cp "$REPORT" "overrides/$DAY.html"
           python3 premarket.py "$DAY"
           python3 mirror.py
+          done
       # **After the splice, not before it.** The step above ends with a second
       # `mirror.py`, and for two days nothing restored the hub after that one:
       # the guard had been attached to the first call site rather than to the
