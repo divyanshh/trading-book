@@ -10826,6 +10826,307 @@ FOOTNOTE_DEC_04 = (
 )
 
 
+def _for_dec_04_0930() -> list[IPO]:
+    """4 December, 09:30 open-slot pass over the overnight page. The boards
+    refreshed: investorgain rows stamped 4-Dec 05:55–06:37, ipowatch rows
+    dated 4 December, both read at about 09:45 IST. The two agree to the
+    rupee on every shared row again (Swara aside), so they are one opinion.
+    Integris and TMC came down hard overnight, Gujarat Victory Forging nearly
+    doubled, Mehta Hitech's band is now confirmed, and Milestone Gears is new.
+    Derived from the _for_dec_04 cards, which stay above."""
+    (
+        foodlink_e,
+        matangi_e,
+        monomark_e,
+        swara_e,
+        encube_e,
+        integris_e,
+        tmc_e,
+        travelstack_e,
+        balajee_e,
+        gvf_e,
+        mehta_e,
+        mahanadi_e,
+        siddhivinayak_e,
+    ) = _for_dec_04()
+    matangi = replace(
+        matangi_e,
+        gmp="₹30 — 17.44% on ₹172, down from ₹38 at the open of day 3 and ₹34 at its close (investorgain 4-Dec 06:37; ipowatch ₹30, dated 4 Dec)",
+        gmp_pct=17.44,
+        expected="~+14.8%",
+        note=(
+            matangi_e.note
+            + " <strong>09:30, allotment day: the premium is sliding into the listing.</strong> "
+            "<b>&#8377;38 &rarr; &#8377;34 &rarr; &#8377;30</b> across the last day and the night "
+            "(17.44%, <b>~+14.8%</b> after the haircut). Still comfortably positive, so the "
+            "<b>BUY as made stands</b> and there is nothing to decide &mdash; the application is in. "
+            "Odds of listing above issue: <b>roughly four in five</b>, a judgement, unchanged. "
+            "Listing about 8 December. The final book is still contested between the two sources "
+            "(93.86x intraday against 218.26x post-close) and is not settled here."
+        ),
+    )
+    monomark = replace(
+        monomark_e,
+        gmp="₹18 — 27.69% on ₹65, unchanged for a fourth read (investorgain 4-Dec 06:37; ipowatch ₹18, dated 4 Dec)",
+        book="31.21x overall at the day-2 close; day-3 bidding opens 10:00, so any figure read today before 17:00 is mid-session",
+        note=(
+            monomark_e.note
+            + " <strong>09:30, last day.</strong> Premium <b>&#8377;18</b> again on both boards "
+            "(~+25.1%). The category split is still not published this morning, so the QIB "
+            "condition still cannot be checked. <b>SKIP stands by default.</b> If he wants it on "
+            "the overall 31.21x and the steadiest premium on the page, it is retail, one lot "
+            "(225 shares &asymp; &#8377;14,625), listing only, odds of listing above issue "
+            "<b>roughly four in five</b> &mdash; and it must be done <b>before 17:00 today</b>. "
+            "His call."
+        ),
+    )
+    swara = replace(
+        swara_e,
+        gmp="₹0.50 — 0.45% on ₹111 (investorgain 4-Dec 06:37) · ipowatch ₹0, dated 4 Dec",
+        note=(
+            swara_e.note
+            + " <strong>09:30, last day:</strong> &#8377;0.50 on one board, &#8377;0 on the other, "
+            "0.23x after two days. <b>SKIP.</b> Odds of listing above issue: about <b>three in "
+            "ten</b>, which is the measured zero-premium rate."
+        ),
+    )
+    encube = replace(
+        encube_e,
+        gmp="₹204 — 31.05% on ₹657 (investorgain 4-Dec 06:37; ipowatch ₹204, 31.05%, dated 4 Dec)",
+        gmp_pct=31.05,
+        expected="~+28.5%",
+        book="0.77x overall at the day-1 close; day-2 bidding opens 10:00, so any figure read today is mid-session; closes 7 December",
+        flags=(
+            ("₹203 / ₹189 last night → ₹204 on both boards — one opinion again", "warn"),
+            ("~+28.5% after the haircut — still the highest on the page", "pass"),
+            ("day-1 book only 0.77x — the issue is not covered", "fail"),
+            ("100% offer for sale — the company receives nothing", "warn"),
+            ("~45.9x FY26 earnings — not cheap", "warn"),
+            ("₹2,830.79 Cr is the largest issue on this page by a factor of three", "warn"),
+        ),
+        note=(
+            encube_e.note
+            + " <strong>09:30, day 2:</strong> the boards came back together at <b>&#8377;204</b> "
+            "(31.05%, <b>~+28.5%</b>). That makes them <b>one opinion again</b>, so last "
+            "night&rsquo;s split was ipowatch catching up rather than a second view. The book is still "
+            "the <b>day-1 0.77x</b>. <b>PROVISIONAL BUY stands</b>, retail, one lot (22 shares "
+            "&asymp; &#8377;14,454), listing only. Odds of listing above issue: <b>roughly four in "
+            "five</b>, a judgement. The rule from last night holds: <b>under 1x on Monday morning "
+            "and the call is dropped</b>."
+        ),
+    )
+    integris = replace(
+        integris_e,
+        gmp="₹26 — 5.50% on ₹473, down from ₹34 (investorgain 4-Dec 06:37; ipowatch ₹26, 5.5%, dated 4 Dec)",
+        gmp_pct=5.50,
+        expected="~+2.9%",
+        flags=(
+            ("₹34 / ₹24 last night → ₹26 on both boards", "warn"),
+            ("~+2.9% after the haircut — inside the haircut’s own error", "fail"),
+            ("₹1,112.60 Cr, lot 31 (₹14,663 at the top)", "warn"),
+            ("no book until this evening", "warn"),
+        ),
+        note=(
+            integris_e.note
+            + " <strong>09:30, opening day: &#8377;34 &rarr; &#8377;26</strong> on investorgain, "
+            "and ipowatch moved up to meet it. 5.50%, <b>~+2.9%</b> after the haircut. "
+            "<b>SKIP stands.</b> Odds of listing above issue: about <b>three in five</b>, a "
+            "judgement. Apply-as: nothing. Closes 8 December; the day-1 book is the next read."
+        ),
+    )
+    tmc = replace(
+        tmc_e,
+        call="SKIP — opens today; ₹80 → ₹25 → ₹40 → ₹51 → ₹35 in six days is still not a price",
+        gmp="₹35 — 5.45% on ₹642, down from ₹51 (investorgain 4-Dec 06:37; ipowatch ₹35, dated 4 Dec)",
+        gmp_pct=5.45,
+        expected="~+2.9%",
+        note=(
+            tmc_e.note
+            + " <strong>09:30, opening day: &#8377;51 &rarr; &#8377;35</strong> overnight, a "
+            "31% fall, on both boards (5.45%, <b>~+2.9%</b>). The sixth print in six days and "
+            "the fourth change of direction. <b>SKIP stands.</b> Odds of listing above issue: "
+            "about <b>three in five</b>, a judgement. Apply-as: nothing."
+        ),
+    )
+    travelstack = replace(
+        travelstack_e,
+        gmp="₹2 — 1.14% on ₹175, unchanged (investorgain 4-Dec 06:37; ipowatch ₹2, dated 4 Dec)",
+        note=(
+            travelstack_e.note
+            + " <strong>09:30: unchanged at &#8377;2.</strong> <b>SKIP.</b> Odds of listing above "
+            "issue: about <b>three in ten</b>, the measured zero-premium rate."
+        ),
+    )
+    gvf = replace(
+        gvf_e,
+        call="WATCH — premium nearly doubled overnight to ₹19 (~+9.9%); anchor book today, opens Monday",
+        gmp="₹19 — 12.50% on ₹152, up from ₹10 (investorgain 4-Dec 06:37; ipowatch lists it with no premium)",
+        gmp_pct=12.50,
+        expected="~+9.9%",
+        flags=(
+            ("₹10 → ₹19 overnight on one board — a 90% jump before any book", "warn"),
+            ("~+9.9% after the haircut", "pass"),
+            ("65% of the issue is an exit by the promoter", "fail"),
+            ("≈ 22.5x FY26 — not stretched for the group", "pass"),
+            ("copper processor: margins follow the metal price", "warn"),
+        ),
+        note=(
+            gvf_e.note
+            + " <strong>09:30: &#8377;10 &rarr; &#8377;19</strong> on investorgain (12.50%, "
+            "<b>~+9.9%</b> after the haircut); ipowatch carries the row but no premium. A "
+            "premium that nearly doubles overnight on the anchor day is enthusiasm, not "
+            "evidence. <b>WATCH stands.</b> If it opens Monday with the anchor book filled and "
+            "the premium holding near &#8377;19, the case is <b>retail, one lot</b> (98 shares "
+            "&asymp; &#8377;14,896), listing only. Odds of listing above issue today: "
+            "<b>roughly two in three</b>, a judgement."
+        ),
+    )
+    mehta = replace(
+        mehta_e,
+        call="WATCH — band now confirmed at ₹225–240; ₹28 premium (~+9.1%) on a 45–48x FY26 issue",
+        tone="warn",
+        band="₹225 – ₹240, lot 60 — now on Chittorgarh, Groww, Upstox, investorgain and ipowatch (from the RHP)",
+        size="₹153.50 Cr (63.96 lakh fresh shares, no OFS)",
+        gmp="₹28 — 11.67% on ₹240, up from ₹24 (investorgain 4-Dec 06:37)",
+        gmp_pct=11.67,
+        expected="~+9.1%",
+        apply_as="nothing yet — retail one lot would be 60 shares ≈ ₹14,400",
+        horizon="listing only, if anything; decide on the day-1/day-2 book",
+        stats=(
+            ("band", "₹225 – ₹240, lot 60 (₹14,400 at the top)"),
+            ("issue", "₹153.50 Cr, 63.96 lakh fresh shares, no OFS"),
+            ("market cap at the top", "≈ ₹423.74 Cr"),
+            ("P/E", "≈ 45.2–48.2x FY26 (chanakyanipothi)"),
+            ("business", "laser equipment, CNC routers, digital printers (Ahmedabad)"),
+            ("FY26", "revenue rose, PAT fell (multibagg RHP read)"),
+            ("dates", "anchor 7 Dec · 8–10 Dec · allotment 11 Dec · listing 15 Dec"),
+        ),
+        flags=(
+            ("band confirmed by five sources this morning", "pass"),
+            ("~+9.1% after the haircut", "warn"),
+            ("all fresh issue — no one is exiting", "pass"),
+            ("45–48x FY26 for a company whose FY26 PAT fell", "fail"),
+        ),
+        note=(
+            mehta_e.note
+            + " <strong>09:30: the band is now settled.</strong> &#8377;225&ndash;240, lot 60, "
+            "&#8377;153.50 Cr, all fresh &mdash; Groww, Upstox, Chittorgarh, investorgain and "
+            "ipowatch all carry it from the RHP; IPOGuru and multibagg are simply out of date. "
+            "So the premium is now a real quote: <b>&#8377;28</b> (11.67%, <b>~+9.1%</b> after the "
+            "haircut). Against that, <b>45&ndash;48x FY26 earnings for a year in which profit "
+            "fell</b>. NO CALL becomes <b>WATCH</b>. Odds of listing above issue: <b>roughly two "
+            "in three</b>, a judgement. Apply-as: nothing yet; the day-1 book decides."
+        ),
+    )
+    milestone = IPO(
+        name="Milestone Gears",
+        call="LEAN SKIP — ₹20 premium (~+6.4%) on 60–84x FY26 earnings; decide on the book",
+        tone="warn",
+        dates="anchor 7 Dec · opens 8 Dec · closes 10 Dec · allotment 11 Dec · listing 15 Dec (NSE/BSE)",
+        band="₹211 – ₹222, lot 67",
+        size="₹975.00 Cr",
+        split="fresh ₹800 Cr (3.60 Cr shares) · OFS ₹175 Cr (78.83 lakh shares, promoters included)",
+        gmp="₹20 — 9.01% on ₹222 (investorgain 4-Dec 06:37; ipowatch lists it with no premium)",
+        gmp_pct=9.01,
+        expected="~+6.4%",
+        apply_as="nothing yet — retail one lot would be 67 shares ≈ ₹14,874",
+        horizon="listing only, if anything",
+        book="not open — opens 8 Dec",
+        stats=(
+            ("price band", "₹211 – ₹222, lot 67 (₹14,874 at the top)"),
+            ("issue size", "₹975 Cr: ₹800 Cr fresh, ₹175 Cr OFS"),
+            ("post-issue market cap", "≈ ₹2,798 Cr at the top"),
+            ("P/E", "≈ 59.7x on pre-issue shares; ≈ 83.5x FY26 post-issue (chanakyanipothi)"),
+            ("FY26 PAT", "≈ ₹33.5 Cr (inferred from EPS ₹3.72 × 9 Cr shares — not confirmed)"),
+            ("business", "transmission gears for tractors, construction equipment, EVs, locomotives, windmills"),
+            ("use of proceeds", "debt repayment and capex; ₹282.19 Cr of a ₹326.42 Cr machinery package not yet contracted"),
+        ),
+        flags=(
+            ("new on the board this morning", "warn"),
+            ("~+6.4% after the haircut — thin", "warn"),
+            ("≈ 60–84x FY26 earnings — expensive", "fail"),
+            ("82% of the issue is fresh money", "pass"),
+            ("most of the capex machinery is not yet contracted", "warn"),
+        ),
+        note=(
+            "<strong>New this morning.</strong> Milestone Gears makes transmission gears for "
+            "tractors, construction equipment, EVs, locomotives and windmills. <b>&#8377;975 Cr "
+            "at &#8377;211&ndash;222</b>, lot 67, 8&ndash;10 December. <b>&#8377;800 Cr is fresh</b> "
+            "(debt and capex) and &#8377;175 Cr is OFS. At the top of the band it is about "
+            "<b>&#8377;2,798 Cr</b> post-issue, roughly <b>60x pre-issue / 84x post-issue FY26 "
+            "earnings</b>. The FY26 profit of about &#8377;33.5 Cr is inferred from the EPS and "
+            "not confirmed, and no revenue figure was found this morning, so none is quoted. "
+            "The premium is <b>&#8377;20</b> (9.01%, <b>~+6.4%</b> after the haircut), on one "
+            "board read. <b>LEAN SKIP</b>: a thin premium on a rich multiple. Odds of listing "
+            "above issue: <b>roughly three in five</b>, a judgement. Re-read on the day-1 book. "
+            "Details from Chittorgarh, chanakyanipothi, multibagg, IPOGuru and mediabrief, "
+            "3&ndash;4 Dec."
+        ),
+    )
+    return [
+        foodlink_e,
+        matangi,
+        monomark,
+        swara,
+        encube,
+        integris,
+        tmc,
+        travelstack,
+        balajee_e,
+        gvf,
+        mehta,
+        milestone,
+        mahanadi_e,
+        siddhivinayak_e,
+    ]
+
+
+IPOS_2026_12_04_0930 = _for_dec_04_0930()
+
+LEAD_DEC_04_0930 = (
+    "<strong>4 December, 09:30 open-slot pass</strong> &mdash; the boards refreshed overnight: "
+    "investorgain rows <b>4-Dec 05:55&ndash;06:37</b>, ipowatch rows dated <b>4 December</b>, both "
+    "read at about <b>09:45 IST</b>. <strong>They agree to the rupee again on every shared row</strong> "
+    "(Swara aside), so last night&rsquo;s disagreements were one board lagging, and this morning they "
+    "are <b>one opinion</b>. "
+    "<strong>Integris and TMC open today and both premiums fell overnight</strong>: Integris "
+    "&#8377;34 &rarr; &#8377;26 (~+2.9%), TMC &#8377;51 &rarr; &#8377;35 (~+2.9%). Both are SKIP, and "
+    "so is Travelstack at &#8377;2. "
+    "<strong>Monomark and Swara close at 17:00 today.</strong> Monomark holds at &#8377;18 (~+25.1%) "
+    "on 31.21x, and the SKIP stands by default because the QIB split is still unpublished. "
+    "<b>That is his call to make before 17:00.</b> Swara is SKIP. "
+    "<strong>Encube day 2:</strong> &#8377;204 (~+28.5%) on a 0.77x day-1 book. The provisional buy "
+    "stands; it is dropped if the book is still under 1x on Monday morning. "
+    "<strong>Matangi allots today</strong>, premium sliding &#8377;38 &rarr; &#8377;30 (~+14.8%), "
+    "and the BUY stands as made. "
+    "<strong>Gujarat Victory Forging &#8377;10 &rarr; &#8377;19</strong> (~+9.9%) on its anchor day. "
+    "WATCH. <strong>Mehta Hitech&rsquo;s band is now confirmed</strong> at &#8377;225&ndash;240, "
+    "premium &#8377;28 (~+9.1%), WATCH. <strong>New: Milestone Gears</strong> (&#8377;211&ndash;222, "
+    "&#8377;975 Cr, 8&ndash;10 Dec), &#8377;20 (~+6.4%) on 60&ndash;84x earnings, LEAN SKIP. "
+    "<strong>&#9888; The auto-generated board above again says no mainboard issue is open or "
+    "upcoming. It is wrong: Monomark, Swara, Encube, Integris, TMC and Travelstack are open today.</strong>"
+)
+
+FOOTNOTE_DEC_04_0930 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped <b>4-Dec "
+    "05:55&ndash;06:37</b>; ipowatch&rsquo;s GMP table, rows dated <b>4 Dec 2026</b>, no clock; both "
+    "read at about <b>09:45 IST</b>. Milestone Gears details are from Chittorgarh, chanakyanipothi, "
+    "multibagg, IPOGuru and mediabrief (3&ndash;4 Dec). The Mehta Hitech band is from Groww, Upstox, "
+    "Chittorgarh and investorgain, quoting the RHP. "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Encube 31.05% &rarr; ~+28.5%; Monomark 27.69% &rarr; ~+25.1%; Matangi "
+    "17.44% &rarr; ~+14.8%; GVF 12.50% &rarr; ~+9.9%; Mehta 11.67% &rarr; ~+9.1%; Milestone 9.01% "
+    "&rarr; ~+6.4%; Integris 5.50% &rarr; ~+2.9%; TMC 5.45% &rarr; ~+2.9%; Travelstack 1.14% &rarr; "
+    "~&minus;1.5%; Swara 0.45% &rarr; ~&minus;2.2%. The spread around the haircut is wider than the "
+    "haircut itself, so these are centres, not ranges. "
+    "<strong>What is final:</strong> nothing on today&rsquo;s open books. Monomark&rsquo;s 31.21x and "
+    "Swara&rsquo;s 0.23x are day-2 closes, and Encube&rsquo;s 0.77x is a day-1 close. Bidding resumes "
+    "at 10:00, so <b>any figure read after 10:00 today is mid-session</b>, and none is quoted here. "
+    "<strong>Odds are judgements</strong>, except the zero-premium rate (&minus;6.6% average, above "
+    "issue 29% of the time), which is measured."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -10901,7 +11202,8 @@ BY_DAY = {
     # 09:30 open-slot pass supersedes the overnight page; IPOS_2026_12_03 / LEAD_DEC_03 stay above.
     "2026-12-03": (IPOS_2026_12_03_0930, LEAD_DEC_03_0930, FOOTNOTE_DEC_03_0930),
     # Written on Thursday 3 December's evening boards, for Friday 4 December.
-    "2026-12-04": (IPOS_2026_12_04, LEAD_DEC_04, FOOTNOTE_DEC_04),
+    # 09:30 open-slot pass supersedes the overnight page; IPOS_2026_12_04 / LEAD_DEC_04 stay above.
+    "2026-12-04": (IPOS_2026_12_04_0930, LEAD_DEC_04_0930, FOOTNOTE_DEC_04_0930),
 }
 
 
