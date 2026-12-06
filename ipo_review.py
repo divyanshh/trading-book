@@ -11127,6 +11127,258 @@ FOOTNOTE_DEC_04_0930 = (
 )
 
 
+def _for_dec_07() -> list[IPO]:
+    """7 December, built on Sunday evening from Friday's 09:30 cards.
+
+    The boards were NOT re-read: investorgain and ipowatch both quote a grey
+    market that has not traded since Friday, so a Sunday read would hand back
+    Friday's numbers with a Sunday timestamp on them, which is worse than no
+    read at all. Every premium below is therefore Friday 4-Dec 06:37, and says
+    so on its own card. What changes here is the calendar -- who opens, who
+    closes, who has already closed -- and the decisions those dates force.
+    Derived from the _for_dec_04_0930 cards, which stay above."""
+    (
+        foodlink_e,
+        matangi_e,
+        monomark_e,
+        swara_e,
+        encube_e,
+        integris_e,
+        tmc_e,
+        travelstack_e,
+        balajee_e,
+        gvf_e,
+        mehta_e,
+        milestone_e,
+        mahanadi_e,
+        siddhivinayak_e,
+    ) = _for_dec_04_0930()
+    _stale = (
+        " <strong>7 December, written Sunday evening: this premium has not been "
+        "re-read.</strong> It is Friday&rsquo;s <b>4-Dec 06:37</b> figure, carried forward "
+        "because the grey market does not trade over a weekend and a Sunday read would "
+        "only hand Friday&rsquo;s number back with a fresher timestamp on it."
+    )
+    matangi = replace(
+        matangi_e,
+        call="BUY as made — allotted, listing about 8 December; nothing left to decide",
+        note=(
+            matangi_e.note
+            + _stale
+            + " <strong>Allotment was Friday and the listing is about 8 December.</strong> "
+            "The application is in, the <b>BUY as made stands</b>, and there is no decision "
+            "left on this one &mdash; only a listing to read. The contested final book "
+            "(93.86x intraday against 218.26x post-close) is still not settled and is not "
+            "settled here either."
+        ),
+    )
+    monomark = replace(
+        monomark_e,
+        call="CLOSED — bidding ended 17:00 on 4 December; the SKIP stood",
+        book="31.21x at the day-2 close; the final figure was not read before the book shut",
+        note=(
+            monomark_e.note
+            + " <strong>7 December: the book closed at 17:00 on Friday and the SKIP "
+            "stood.</strong> The QIB split was never published in time, so the condition that "
+            "would have made this a buy was never checkable &mdash; which is the reason it was "
+            "skipped, and it is worth saying that the reason held rather than that the outcome "
+            "was lucky. <b>The final subscription figure was not read before the book shut, so "
+            "none is quoted.</b> Allotment and listing follow this week and will be graded when "
+            "the listing prints."
+        ),
+    )
+    swara = replace(
+        swara_e,
+        call="CLOSED — bidding ended 4 December at 0.23x; the SKIP stood",
+        note=(
+            swara_e.note
+            + " <strong>7 December: closed on Friday, undersubscribed at the last read.</strong> "
+            "<b>0.23x</b> with a premium of &#8377;0.50 on one board and nothing on the other. "
+            "The <b>SKIP stood</b>, and an issue that does not fill its own book is the clearest "
+            "case on the page for the measured zero-premium rate rather than a judgement."
+        ),
+    )
+    encube = replace(
+        encube_e,
+        call="PROVISIONAL BUY — final day; DROPPED if the book is still under 1x this morning",
+        book="0.77x at the day-1 close; the day-2 close was not read, and today is the last day — bidding shuts at 17:00",
+        flags=(
+            ("premium is Friday’s ₹204 — not re-read over the weekend", "warn"),
+            ("~+28.5% after the haircut — still the highest on the page", "pass"),
+            ("last read book 0.77x — the issue was not covered after day 1", "fail"),
+            ("⚠ the day-2 book was never read — the decision rule needs it", "fail"),
+            ("100% offer for sale — the company receives nothing", "warn"),
+            ("~45.9x FY26 earnings — not cheap", "warn"),
+            ("₹2,830.79 Cr is the largest issue on this page by a factor of three", "warn"),
+        ),
+        note=(
+            encube_e.note
+            + _stale
+            + " <strong>&#9888; 7 December is the last day, and this is the one live decision "
+            "on the page.</strong> The rule written on Thursday night was explicit: <b>under 1x "
+            "on Monday morning and the call is dropped</b>. <b>The number that rule needs &mdash; "
+            "the day-2 close &mdash; was never read</b>, so the rule cannot be applied from this "
+            "page. The last figure in hand is the <b>day-1 0.77x</b>, which is under 1x, and on "
+            "the figure in hand <b>the call is dropped</b>. It is only revived by reading the "
+            "live book this morning and finding it over 1x &mdash; and bidding shuts at "
+            "<b>17:00 today</b>, so that read has to happen before then or the decision makes "
+            "itself. If it is revived: retail, one lot (22 shares &asymp; &#8377;14,454), listing "
+            "only. <b>The missing read is recorded as a fault, not smoothed over.</b>"
+        ),
+    )
+    integris = replace(
+        integris_e,
+        call="SKIP — day 2 of 3; ~+2.9% is inside the haircut’s own error",
+        book="no figure read — the day-1 book was not pulled",
+        note=(
+            integris_e.note
+            + _stale
+            + " <strong>7 December is day 2 of 3; it closes on the 8th.</strong> <b>The day-1 "
+            "book was not read</b>, so there is no subscription figure on this card at all and "
+            "none is invented. <b>SKIP stands</b> on the premium alone: ~+2.9% after the haircut "
+            "is smaller than the spread around the haircut, which means the honest reading is "
+            "that this issue has no expected listing gain rather than a small one. Apply-as: "
+            "nothing."
+        ),
+    )
+    tmc = replace(
+        tmc_e,
+        call="SKIP — ₹80 → ₹25 → ₹40 → ₹51 → ₹35 in six days is still not a price",
+        note=(
+            tmc_e.note
+            + _stale
+            + " <strong>7 December: open, and the SKIP stands unchanged.</strong> Nothing has "
+            "happened over the weekend that would make a premium which has changed direction "
+            "four times in six days into evidence. Apply-as: nothing."
+        ),
+    )
+    travelstack = replace(
+        travelstack_e,
+        note=(
+            travelstack_e.note
+            + _stale
+            + " <strong>7 December: SKIP, unchanged.</strong> Odds of listing above issue about "
+            "<b>three in ten</b> &mdash; the measured zero-premium rate, which is the one number "
+            "on this page that is not a judgement."
+        ),
+    )
+    gvf = replace(
+        gvf_e,
+        call="WATCH — opens today; decide on the day-1 book, not on the premium",
+        book="opens today — the first real figure is this evening's day-1 close",
+        note=(
+            gvf_e.note
+            + _stale
+            + " <strong>&#9888; 7 December: it opens today.</strong> The anchor book was placed "
+            "on Friday. <b>WATCH stands, and it is deliberately not upgraded on the premium</b> "
+            "&mdash; a number that nearly doubled overnight before any book existed is "
+            "enthusiasm, and the weekend has added nothing to it. The case to decide on is the "
+            "<b>day-1 close this evening</b>: if the book fills and the premium is still near "
+            "&#8377;19 when it is next read, this is retail, one lot (98 shares &asymp; "
+            "&#8377;14,896), listing only. Against it, unchanged: <b>65% of the issue is the "
+            "promoter selling</b>."
+        ),
+    )
+    mehta = replace(
+        mehta_e,
+        call="WATCH — anchor book today, opens 8 December; 45–48x FY26 on a year when profit fell",
+        book="not open — anchor today, bidding 8–10 December",
+        note=(
+            mehta_e.note
+            + _stale
+            + " <strong>7 December: the anchor book is placed today and bidding opens "
+            "tomorrow.</strong> The band is settled at <b>&#8377;225&ndash;240, lot 60</b> and "
+            "nothing about the issue has changed. <b>WATCH stands.</b> The anchor allocation, "
+            "when it is published, is the next real piece of evidence &mdash; who took it and at "
+            "what size says more than the premium does. Apply-as: nothing yet; the day-1 book "
+            "decides."
+        ),
+    )
+    milestone = replace(
+        milestone_e,
+        call="LEAN SKIP — anchor book today, opens 8 December; ~+6.4% on 60–84x earnings",
+        book="not open — anchor today, bidding 8–10 December",
+        note=(
+            milestone_e.note
+            + _stale
+            + " <strong>7 December: anchor today, bidding 8&ndash;10 December.</strong> "
+            "<b>LEAN SKIP stands</b> &mdash; a thin premium on a rich multiple, and the FY26 "
+            "profit behind that multiple is still inferred from the EPS rather than confirmed, "
+            "which is stated again rather than quietly dropped. <b>&#8377;282.19 Cr of the "
+            "&#8377;326.42 Cr machinery package is still not contracted</b>, so most of what the "
+            "fresh money is being raised for has not been committed to anything. Re-read on the "
+            "day-1 book."
+        ),
+    )
+    return [
+        foodlink_e,
+        matangi,
+        monomark,
+        swara,
+        encube,
+        integris,
+        tmc,
+        travelstack,
+        balajee_e,
+        gvf,
+        mehta,
+        milestone,
+        mahanadi_e,
+        siddhivinayak_e,
+    ]
+
+
+IPOS_2026_12_07 = _for_dec_07()
+
+LEAD_DEC_07 = (
+    "<strong>7 December &mdash; written on Sunday evening, from Friday&rsquo;s cards.</strong> "
+    "<b>&#9888; No premium on this page has been re-read since 4-Dec 06:37.</b> The grey market "
+    "does not trade over a weekend, so a Sunday read would hand Friday&rsquo;s numbers back with a "
+    "fresher timestamp on them &mdash; which would be worse than no read at all, because it would "
+    "look like confirmation. <b>Every figure here is stamped Friday and every card says so.</b> "
+    "What has changed is the calendar. "
+    "<strong>&#9888; Encube closes today at 17:00, and it is the only live decision on the "
+    "page.</strong> The rule set on Thursday was <b>under 1x on Monday morning and the call is "
+    "dropped</b>. The day-2 book was never read, so the rule cannot be applied from here; on the "
+    "last figure in hand &mdash; the <b>day-1 0.77x</b> &mdash; <b>the call is dropped</b>, and it "
+    "is revived only by a live read before 17:00 that shows the book over 1x. "
+    "<strong>Gujarat Victory Forging opens today</strong> (WATCH &mdash; decide on this "
+    "evening&rsquo;s day-1 close, not on a premium that doubled before any book existed). "
+    "<strong>Mehta Hitech and Milestone Gears place their anchor books today</strong> and open on "
+    "the 8th: WATCH and LEAN SKIP, both unchanged. <strong>Integris is on day 2 of 3</strong>, "
+    "SKIP, with <b>no day-1 book read</b> and none invented. <strong>TMC and Travelstack: SKIP, "
+    "unchanged.</strong> "
+    "<strong>Monomark and Swara closed on Friday and both SKIPs stood</strong> &mdash; Swara "
+    "undersubscribed at 0.23x, Monomark on a QIB split that was never published. "
+    "<strong>Matangi was allotted on Friday and lists about the 8th</strong>; the BUY stands as "
+    "made and there is nothing left to decide on it. "
+    "<strong>&#9888; The auto-generated board above says no mainboard issue is open or upcoming. "
+    "It is wrong, for the second session running, and for the same reason: its source refused the "
+    "request during the build. Encube, Integris, TMC, Travelstack and Gujarat Victory Forging are "
+    "open or opening today.</strong>"
+)
+
+FOOTNOTE_DEC_07 = (
+    "<strong>Sources and times &mdash; read this before any figure on the page.</strong> "
+    "<b>Nothing here was read on 6 or 7 December.</b> Every premium is investorgain&rsquo;s board "
+    "stamped <b>4-Dec 05:55&ndash;06:37</b> and ipowatch&rsquo;s table dated <b>4 Dec 2026</b>, both "
+    "read at about <b>09:45 IST on Friday</b> and carried forward unchanged. The dates, the "
+    "statuses and the calls are this page&rsquo;s own work; the numbers are Friday&rsquo;s. "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Encube 31.05% &rarr; ~+28.5%; Matangi 17.44% &rarr; ~+14.8%; GVF 12.50% "
+    "&rarr; ~+9.9%; Mehta 11.67% &rarr; ~+9.1%; Milestone 9.01% &rarr; ~+6.4%; Integris 5.50% "
+    "&rarr; ~+2.9%; TMC 5.45% &rarr; ~+2.9%; Travelstack 1.14% &rarr; ~&minus;1.5%. The spread "
+    "around the haircut is wider than the haircut itself, so these are centres, not ranges, and "
+    "the two at ~+2.9% are inside that spread &mdash; which is the reason both are SKIP. "
+    "<strong>What is not here:</strong> no book figure was pulled for Encube day 2, Integris day 1 "
+    "or anything that traded on Friday afternoon. <b>Those gaps are stated rather than filled with "
+    "the last number that was available</b>, because a stale figure presented as current is the "
+    "one error on a page like this that cannot be caught by reading it. "
+    "<strong>Odds are judgements</strong>, except the zero-premium rate (&minus;6.6% average, "
+    "above issue 29% of the time), which is measured over 295 listings."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -11204,6 +11456,7 @@ BY_DAY = {
     # Written on Thursday 3 December's evening boards, for Friday 4 December.
     # 09:30 open-slot pass supersedes the overnight page; IPOS_2026_12_04 / LEAD_DEC_04 stay above.
     "2026-12-04": (IPOS_2026_12_04_0930, LEAD_DEC_04_0930, FOOTNOTE_DEC_04_0930),
+    "2026-12-07": (IPOS_2026_12_07, LEAD_DEC_07, FOOTNOTE_DEC_07),
 }
 
 
