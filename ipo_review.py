@@ -11162,6 +11162,15 @@ def _for_dec_07() -> list[IPO]:
     matangi = replace(
         matangi_e,
         call="BUY as made — allotted, listing about 8 December; nothing left to decide",
+        dates="opened 1 Dec · closed 3 Dec · allotted 4 Dec · listing 8 Dec",
+        stats=tuple(
+            ("grey market", "₹30 on both boards, stamped 4 Dec 06:37 — not re-read since")
+            if k == "grey market"
+            else ("final book", "contested — 93.86x intraday against 218.26x post-close")
+            if k == "day-2 book"
+            else (k, v)
+            for k, v in matangi_e.stats
+        ),
         note=(
             matangi_e.note
             + _stale
@@ -11200,7 +11209,7 @@ def _for_dec_07() -> list[IPO]:
     )
     encube = replace(
         encube_e,
-        call="PROVISIONAL BUY — final day; DROPPED if the book is still under 1x this morning",
+        call="DROPPED on the figure in hand — last read book 0.77x, under 1x; revived only by a live read over 1x before bidding shuts at 17:00 today",
         book="0.77x at the day-1 close; the day-2 close was not read, and today is the last day — bidding shuts at 17:00",
         flags=(
             ("premium is Friday’s ₹204 — not re-read over the weekend", "warn"),
@@ -11244,6 +11253,8 @@ def _for_dec_07() -> list[IPO]:
     tmc = replace(
         tmc_e,
         call="SKIP — ₹80 → ₹25 → ₹40 → ₹51 → ₹35 in six days is still not a price",
+        book="day 2 of 3 — the day-1 book was not read, and none is invented here",
+        horizon="listing only, and nothing on this premium",
         note=(
             tmc_e.note
             + _stale
@@ -11254,6 +11265,9 @@ def _for_dec_07() -> list[IPO]:
     )
     travelstack = replace(
         travelstack_e,
+        call="SKIP — a ₹2 premium is zero with extra steps; day 2 of 3",
+        book="day 2 of 3 — the day-1 book was not read, and none is invented here",
+        horizon="none at this premium",
         note=(
             travelstack_e.note
             + _stale
@@ -11310,8 +11324,27 @@ def _for_dec_07() -> list[IPO]:
             "day-1 book."
         ),
     )
-    return [
+    foodlink = replace(
         foodlink_e,
+        dates="opened 26 Nov · closed 30 Nov · allotted 1 Dec · listed 3 Dec",
+    )
+    siddhivinayak = replace(
+        siddhivinayak_e,
+        dates="closed 27 Nov · allotted 30 Nov · listed 2 Dec (NSE SME)",
+    )
+    balajee = replace(
+        balajee_e,
+        book="day 2 of 3 — the day-1 book was not read, and none is invented here",
+        note=(
+            balajee_e.note
+            + " <strong>7 December: day 2 of 3, and the SKIP stands.</strong> There is still "
+            "no grey market on either board, the minimum application is still &#8377;2.73 lakh, "
+            "and a company incorporated in March 2025 is still showing FY24 accounts. <b>No book "
+            "figure was read</b>, and none is invented. Apply-as: nothing."
+        ),
+    )
+    return [
+        foodlink,
         matangi,
         monomark,
         swara,
@@ -11319,12 +11352,12 @@ def _for_dec_07() -> list[IPO]:
         integris,
         tmc,
         travelstack,
-        balajee_e,
+        balajee,
         gvf,
         mehta,
         milestone,
         mahanadi_e,
-        siddhivinayak_e,
+        siddhivinayak,
     ]
 
 
@@ -11346,16 +11379,16 @@ LEAD_DEC_07 = (
     "evening&rsquo;s day-1 close, not on a premium that doubled before any book existed). "
     "<strong>Mehta Hitech and Milestone Gears place their anchor books today</strong> and open on "
     "the 8th: WATCH and LEAN SKIP, both unchanged. <strong>Integris is on day 2 of 3</strong>, "
-    "SKIP, with <b>no day-1 book read</b> and none invented. <strong>TMC and Travelstack: SKIP, "
-    "unchanged.</strong> "
+    "SKIP, with <b>no day-1 book read</b> and none invented. <strong>TMC, Travelstack and Shree Balajee are all on day 2 of 3</strong> &mdash; SKIP "
+    "on each, unchanged, and <b>no day-1 book was read for any of them</b>. "
     "<strong>Monomark and Swara closed on Friday and both SKIPs stood</strong> &mdash; Swara "
     "undersubscribed at 0.23x, Monomark on a QIB split that was never published. "
     "<strong>Matangi was allotted on Friday and lists about the 8th</strong>; the BUY stands as "
     "made and there is nothing left to decide on it. "
     "<strong>&#9888; The auto-generated board above says no mainboard issue is open or upcoming. "
     "It is wrong, for the second session running, and for the same reason: its source refused the "
-    "request during the build. Encube, Integris, TMC, Travelstack and Gujarat Victory Forging are "
-    "open or opening today.</strong>"
+    "request during the build. Encube, Integris, TMC, Travelstack, Shree Balajee and Gujarat "
+    "Victory Forging are open or opening today.</strong>"
 )
 
 FOOTNOTE_DEC_07 = (
