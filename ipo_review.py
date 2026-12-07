@@ -11412,6 +11412,376 @@ FOOTNOTE_DEC_07 = (
 )
 
 
+def _for_dec_07_0930() -> list[IPO]:
+    """7 December, 09:30 open-slot pass over the Sunday-evening page. The boards
+    WERE re-read this time: investorgain rows stamped 7-Dec 08:35-08:37 and
+    ipowatch rows dated 7 Dec, both read at about 09:45 IST, and investorgain's
+    subscription JSON-LD for the Friday closes. The number the Encube rule
+    needed -- the day-2 close -- is 2.35x, so the drop is reversed. Milestone
+    Gears' premium collapsed from Rs 20 to Rs 4. InCred Holdings, Veritas
+    Finance, Lalbaba Engineering and Social Worth are new. Derived from the
+    _for_dec_07 cards, which stay above."""
+    (
+        foodlink_e,
+        matangi_e,
+        monomark_e,
+        swara_e,
+        encube_e,
+        integris_e,
+        tmc_e,
+        travelstack_e,
+        balajee_e,
+        gvf_e,
+        mehta_e,
+        milestone_e,
+        mahanadi_e,
+        siddhivinayak_e,
+    ) = _for_dec_07()
+    _read = (
+        " <strong>09:30 Monday, re-read:</strong> investorgain row stamped "
+        "<b>7-Dec 08:37</b>, ipowatch row dated <b>7 Dec</b>."
+    )
+    encube = replace(
+        encube_e,
+        call="BUY revived — day-2 close 2.35x clears the 1x rule; retail, one lot, before 17:00 TODAY",
+        tone="pass",
+        gmp="₹220 — 33.49% on ₹657, up from ₹204 (investorgain 7-Dec 08:37; ipowatch ₹220, dated 7 Dec)",
+        gmp_pct=33.49,
+        expected="~+30.9%",
+        apply_as="retail, one lot — 22 shares ≈ ₹14,454 at the top; HIS call, before 17:00 today",
+        horizon="listing only",
+        book="2.35x overall at the day-2 close (4 Dec 17:10): QIB 1.48x · NII 5.68x (sNII 5.86x, bNII 5.59x) · retail 1.42x — a day-2 close, NOT the final; day-3 bidding opens 10:00 and closes 17:00",
+        flags=(
+            ("day-2 close 2.35x — the 1x rule is met", "pass"),
+            ("QIB 1.48x — covered, but not heavily", "warn"),
+            ("₹204 → ₹220 over the weekend, both boards agree", "pass"),
+            ("~+30.9% after the haircut — highest on the page", "pass"),
+            ("100% offer for sale — the company receives nothing", "warn"),
+            ("~45.9x FY26 earnings — not cheap", "warn"),
+        ),
+        note=(
+            encube_e.note
+            + _read
+            + " <strong>&#9888; The Sunday page dropped this call because the day-2 book had "
+            "not been read. It has now been read, and it reverses the drop.</strong> "
+            "investorgain&rsquo;s subscription page stamps the <b>day-2 close at 4 Dec 17:10: "
+            "2.35x overall</b> &mdash; QIB 1.48x, NII 5.68x (sNII 5.86x, bNII 5.59x), retail "
+            "1.42x. That is <b>a day-2 close and not the final</b>: day-3 bidding opens at 10:00 "
+            "and any figure after that is mid-session. The rule was <b>under 1x on Monday "
+            "morning and the call is dropped</b>; at 2.35x it is not under 1x, so the "
+            "<b>provisional BUY is revived</b>. The premium firmed over the weekend, "
+            "<b>&#8377;204 &rarr; &#8377;220</b> on both boards (33.49%, <b>~+30.9%</b> after "
+            "the 2.6-point haircut). <b>Retail, one lot (22 shares &asymp; &#8377;14,454), "
+            "listing only.</b> Odds of listing above issue: <b>roughly four in five</b>, a "
+            "judgement. <b>It must be applied before 17:00 today, and applying is his call</b> "
+            "&mdash; this run places nothing."
+        ),
+    )
+    matangi = replace(
+        matangi_e,
+        call="BUY as made — lists 8 December; premium slid ₹30 → ₹12 into the listing",
+        tone="warn",
+        gmp="₹12 — 6.98% on ₹172, down from ₹30 on Friday (investorgain 7-Dec 08:37; ipowatch ₹12, dated 7 Dec)",
+        gmp_pct=6.98,
+        expected="~+4.4%",
+        book="218.26x final (investorgain); the 93.86x intraday figure is superseded",
+        note=(
+            matangi_e.note
+            + _read
+            + " <strong>The premium fell &#8377;30 &rarr; &#8377;12 over the weekend</strong> "
+            "(6.98%, <b>~+4.4%</b> after the haircut) &mdash; &#8377;38 at its peak, so it has "
+            "lost two-thirds into the listing. The application is in and there is nothing to "
+            "decide; the <b>BUY as made stands</b>. Odds of listing above issue, revised down: "
+            "<b>roughly two in three</b>, a judgement. Listing tomorrow, 8 December."
+        ),
+    )
+    monomark = replace(
+        monomark_e,
+        book="139.82x FINAL (4 Dec 17:56): QIB 133.27x · NII 270.71x · retail 87.35x",
+        gmp="₹18 — 27.69% on ₹65, unchanged (investorgain 7-Dec 08:37; ipowatch ₹18, dated 7 Dec)",
+        note=(
+            monomark_e.note
+            + _read
+            + " <strong>The final book is now read: 139.82x, with QIB 133.27x.</strong> The "
+            "condition the SKIP waited on &mdash; QIB comfortably subscribed &mdash; was in "
+            "fact met by a wide margin; it was simply not published before the book shut. "
+            "<b>That is a miss to grade honestly at listing (about 9 December)</b>: the rule "
+            "held, but the rule cost the trade. Premium still &#8377;18 (~+25.1%)."
+        ),
+    )
+    swara = replace(
+        swara_e,
+        book="0.7x final (investorgain 7-Dec board) — undersubscribed",
+        note=(
+            swara_e.note
+            + _read
+            + " Final book <b>0.7x</b>, premium &#8377;1 (0.90%). The SKIP stood."
+        ),
+    )
+    integris = replace(
+        integris_e,
+        gmp="₹14 — 2.96% on ₹473, down from ₹26 (investorgain 7-Dec 08:37; ipowatch ₹14, dated 7 Dec)",
+        gmp_pct=2.96,
+        expected="~+0.4%",
+        book="0.08x at the day-1 close (4 Dec 17:09): NII 0.07x · retail 0.32x — closes 8 Dec",
+        note=(
+            integris_e.note
+            + _read
+            + " Day-1 close <b>0.08x</b> (retail 0.32x, NII 0.07x) and the premium nearly "
+            "halved, <b>&#8377;26 &rarr; &#8377;14</b> (~+0.4% after the haircut). <b>SKIP, "
+            "firmer.</b> Odds of listing above issue: about <b>one in two</b>, a judgement. "
+            "Apply-as: nothing."
+        ),
+    )
+    tmc = replace(
+        tmc_e,
+        gmp="₹32 — 4.98% on ₹642, down from ₹35 (investorgain 7-Dec 08:37; ipowatch ₹32, dated 7 Dec)",
+        gmp_pct=4.98,
+        expected="~+2.4%",
+        book="0.15x at the day-1 close (4 Dec 17:10): NII 0.11x · retail 0.62x — closes 8 Dec",
+        note=(
+            tmc_e.note
+            + _read
+            + " Day-1 close <b>0.15x</b> (retail 0.62x). Premium &#8377;32 (~+2.4%), the "
+            "seventh print and inside the haircut&rsquo;s error. <b>SKIP.</b> Odds of listing "
+            "above issue: about <b>three in five</b>, a judgement. Apply-as: nothing."
+        ),
+    )
+    travelstack = replace(
+        travelstack_e,
+        gmp="₹2.5 on investorgain (1.43%) · ₹2 on ipowatch (1.14%) on ₹175 (7-Dec 08:37 / 7 Dec)",
+        gmp_pct=1.43,
+        expected="~−1.2%",
+        book="0.15x at the day-1 close — closes 8 Dec",
+        note=(
+            travelstack_e.note
+            + _read
+            + " Day-1 close <b>0.15x</b>; premium &#8377;2&ndash;2.5. <b>SKIP.</b> Odds about "
+            "<b>three in ten</b>, the measured zero-premium rate."
+        ),
+    )
+    balajee = replace(
+        balajee_e,
+        book="0.25x at the day-1 close (investorgain board) — closes 8 Dec",
+        note=balajee_e.note + _read + " Day-1 <b>0.25x</b>, no premium on either board. SKIP.",
+    )
+    gvf = replace(
+        gvf_e,
+        gmp="₹17 — 11.18% on ₹152, down from ₹19 (investorgain 7-Dec 08:37; ipowatch carries no row)",
+        gmp_pct=11.18,
+        expected="~+8.6%",
+        book="opens 10:00 today — no figure exists yet; anything read before 17:00 is mid-session",
+        note=(
+            gvf_e.note
+            + _read
+            + " Premium eased <b>&#8377;19 &rarr; &#8377;17</b> (11.18%, <b>~+8.6%</b>). "
+            "<b>WATCH stands</b>; the day-1 close this evening decides. Odds of listing above "
+            "issue: <b>roughly two in three</b>, a judgement."
+        ),
+    )
+    mehta = replace(
+        mehta_e,
+        gmp="₹29 — 12.08% on ₹240, up from ₹28 (investorgain 7-Dec 08:37)",
+        gmp_pct=12.08,
+        expected="~+9.5%",
+        note=(
+            mehta_e.note
+            + _read
+            + " Premium <b>&#8377;29</b> (~+9.5%). WATCH; anchor today, opens tomorrow."
+        ),
+    )
+    milestone = replace(
+        milestone_e,
+        call="SKIP — premium collapsed ₹20 → ₹4 before the book opened; ~−0.8% after the haircut",
+        tone="fail",
+        gmp="₹4 — 1.80% on ₹222, down from ₹20 (investorgain 7-Dec 08:37; ipowatch no premium)",
+        gmp_pct=1.80,
+        expected="~−0.8%",
+        horizon="none at this premium",
+        note=(
+            milestone_e.note
+            + _read
+            + " <strong>The premium fell 80% over the weekend, &#8377;20 &rarr; &#8377;4</strong> "
+            "(1.80%, <b>~&minus;0.8%</b> after the haircut), on the anchor day. No story was "
+            "found for the fall. LEAN SKIP becomes <b>SKIP</b>. Odds of listing above issue: "
+            "about <b>three in ten</b> &mdash; at a near-zero premium the measured rate applies."
+        ),
+    )
+    incred = IPO(
+        name="InCred Holdings",
+        call="SKIP for now — ₹2.5 premium (~−0.7%) on a ₹1,494 Cr NBFC with half the issue an exit",
+        tone="warn",
+        dates="anchor 8 Dec · opens 9 Dec · closes 11 Dec · allotment 14 Dec · listing 16 Dec (NSE/BSE)",
+        band="₹123 – ₹130, lot 115",
+        size="₹1,494.05 Cr",
+        split="fresh ₹750 Cr (5.77 Cr shares) · OFS ₹744.05 Cr (5.72 Cr shares — KKR 4 Cr, Moore Strategic 1.26 Cr)",
+        gmp="₹2.5 — 1.92% on ₹130 (investorgain 7-Dec 08:37)",
+        gmp_pct=1.92,
+        expected="~−0.7%",
+        apply_as="nothing — retail one lot would be 115 shares ≈ ₹14,950",
+        horizon="none at this premium",
+        book="not open — opens 9 Dec",
+        stats=(
+            ("post-issue market cap", "≈ ₹9,474.81 Cr at the top"),
+            ("P/E · P/B", "≈ 20.9x FY26 diluted EPS · 1.82x Sep-2026 pre-issue book"),
+            ("H1 FY27", "operating revenue ₹1,607.4 Cr, +33.4% YoY"),
+            ("use of fresh money", "Tier-I capital for InCred Financial Services"),
+            ("unlisted price", "₹146 on 3 Dec (one tracker, IPOGuru) — not official"),
+        ),
+        flags=(
+            ("new on the board", "warn"),
+            ("~−0.7% after the haircut", "fail"),
+            ("half the issue is KKR and Moore selling", "warn"),
+            ("1.82x book for a retail NBFC — not stretched", "pass"),
+        ),
+        note=(
+            "<strong>New this morning.</strong> Retail-focused NBFC. <b>&#8377;1,494.05 Cr at "
+            "&#8377;123&ndash;130</b>, lot 115, 9&ndash;11 December. &#8377;750 Cr fresh (Tier-I "
+            "capital for the lending subsidiary), &#8377;744.05 Cr OFS by KKR and Moore Strategic. "
+            "About 20.9x FY26 and 1.82x book. The premium is <b>&#8377;2.5</b> (1.92%, "
+            "<b>~&minus;0.7%</b> after the haircut) on one board. <b>SKIP for now</b>; re-read on "
+            "the day-1 book. Odds of listing above issue: about <b>three in ten</b>, the measured "
+            "zero-premium rate. Details from Upstox, BusinessToday, BW Disrupt and Chittorgarh, "
+            "4&ndash;7 Dec."
+        ),
+    )
+    veritas = IPO(
+        name="Veritas Finance",
+        call="SKIP for now — ₹5 premium (~−1.2%); decide on the book",
+        tone="warn",
+        dates="opens 9 Dec · closes 11 Dec · listing about 16 Dec (NSE/BSE)",
+        band="₹333 – ₹351, lot 42",
+        size="₹1,183.57 Cr",
+        split="fresh ₹900 Cr (2.56 Cr shares) · OFS ₹283.57 Cr (80.79 lakh shares — Lok Capital, BII, Growth Catalyst, Vidya Arulmany)",
+        gmp="₹5 — 1.42% on ₹351 (investorgain 7-Dec 08:37)",
+        gmp_pct=1.42,
+        expected="~−1.2%",
+        apply_as="nothing — retail one lot would be 42 shares ≈ ₹14,742",
+        horizon="none at this premium",
+        book="not open — opens 9 Dec",
+        stats=(
+            ("market cap at the top", "≈ ₹4,608.08 Cr"),
+            ("business", "Chennai non-deposit NBFC, small-business loans"),
+            ("use of fresh money", "capital base for onward lending"),
+            ("vs the DRHP", "cut from ₹2,800 Cr (₹2,200 Cr OFS) to ₹1,183.57 Cr"),
+        ),
+        flags=(
+            ("new on the board", "warn"),
+            ("~−1.2% after the haircut", "fail"),
+            ("76% fresh money", "pass"),
+            ("issue cut by more than half since the DRHP", "warn"),
+        ),
+        note=(
+            "<strong>New this morning.</strong> Chennai NBFC. <b>&#8377;1,183.57 Cr at "
+            "&#8377;333&ndash;351</b>, lot 42, 9&ndash;11 December; &#8377;900 Cr fresh, "
+            "&#8377;283.57 Cr OFS. The issue was cut from &#8377;2,800 Cr in the DRHP. Premium "
+            "<b>&#8377;5</b> (1.42%, <b>~&minus;1.2%</b>). No financials were confirmed this "
+            "morning, so none is quoted. <b>SKIP for now.</b> Odds about <b>three in ten</b>, "
+            "the measured zero-premium rate. Details from Upstox, Chittorgarh and multibagg."
+        ),
+    )
+    lalbaba = IPO(
+        name="Lalbaba Engineering",
+        call="NO CALL — band not published",
+        tone="warn",
+        dates="10 – 14 Dec (ipowatch); band TBA",
+        band="not published",
+        size="not published",
+        split="not published",
+        gmp="none on either board (7 Dec)",
+        gmp_pct=0.0,
+        expected="—",
+        apply_as="nothing",
+        horizon="—",
+        book="not open",
+        note="<strong>New on the board this morning</strong> with dates only. Nothing to judge until a band and a premium exist.",
+    )
+    socialworth = IPO(
+        name="Social Worth Technologies",
+        call="NO CALL — band not published",
+        tone="warn",
+        dates="10 – 14 Dec (ipowatch); band TBA",
+        band="not published",
+        size="not published",
+        split="not published",
+        gmp="none on either board (7 Dec)",
+        gmp_pct=0.0,
+        expected="—",
+        apply_as="nothing",
+        horizon="—",
+        book="not open",
+        note="<strong>New on the board this morning</strong> with dates only. Nothing to judge until a band and a premium exist.",
+    )
+    return [
+        encube,
+        matangi,
+        gvf,
+        mehta,
+        milestone,
+        incred,
+        veritas,
+        lalbaba,
+        socialworth,
+        integris,
+        tmc,
+        travelstack,
+        balajee,
+        monomark,
+        swara,
+        foodlink_e,
+        mahanadi_e,
+        siddhivinayak_e,
+    ]
+
+
+IPOS_2026_12_07_0930 = _for_dec_07_0930()
+
+LEAD_DEC_07_0930 = (
+    "<strong>7 December, 09:30 open-slot pass</strong> &mdash; the boards <b>were</b> re-read: "
+    "investorgain rows <b>7-Dec 08:35&ndash;08:37</b>, ipowatch rows dated <b>7 December</b>, both "
+    "read at about <b>09:45 IST</b>. <strong>&#9888; Encube: the Sunday page&rsquo;s DROP is "
+    "reversed.</strong> The day-2 close it lacked is <b>2.35x</b> (4 Dec 17:10; QIB 1.48x, NII "
+    "5.68x, retail 1.42x), so the 1x rule is met and the <b>BUY is revived</b>: retail, one lot "
+    "(22 shares &asymp; &#8377;14,454), listing only, premium &#8377;204 &rarr; &#8377;220 "
+    "(~+30.9%). <b>Bidding closes 17:00 today, and applying is his call.</b> "
+    "<strong>Matangi lists tomorrow on a premium that fell &#8377;30 &rarr; &#8377;12</strong> "
+    "(~+4.4%); BUY as made, nothing to decide. "
+    "<strong>Milestone Gears collapsed &#8377;20 &rarr; &#8377;4</strong> (~&minus;0.8%): LEAN SKIP "
+    "becomes SKIP. <strong>Integris day-1 0.08x</strong>, premium &#8377;26 &rarr; &#8377;14 "
+    "(~+0.4%): SKIP. TMC 0.15x (~+2.4%), Travelstack 0.15x, Balajee 0.25x: all SKIP, closing "
+    "tomorrow. <strong>Gujarat Victory Forging opens today</strong> at &#8377;17 (~+8.6%): WATCH. "
+    "Mehta Hitech &#8377;29 (~+9.5%): WATCH. <strong>New: InCred Holdings</strong> "
+    "(&#8377;123&ndash;130, &#8377;1,494 Cr, 9&ndash;11 Dec, ~&minus;0.7%) and <strong>Veritas "
+    "Finance</strong> (&#8377;333&ndash;351, &#8377;1,184 Cr, 9&ndash;11 Dec, ~&minus;1.2%): both "
+    "SKIP for now. Lalbaba Engineering and Social Worth (10&ndash;14 Dec) have no band yet. "
+    "<strong>Monomark&rsquo;s final book was 139.82x with QIB 133.27x</strong> &mdash; the condition "
+    "its SKIP waited on was met; the split was just published too late. That gets graded at "
+    "listing. <strong>&#9888; The auto-generated board above says no mainboard issue is open or "
+    "upcoming. It is wrong for the third session running.</strong>"
+)
+
+FOOTNOTE_DEC_07_0930 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped <b>7-Dec "
+    "08:35&ndash;08:37</b>; ipowatch GMP table, rows dated <b>7 Dec 2026</b>, no clock; both read at "
+    "about <b>09:45 IST</b>. Subscription figures are investorgain&rsquo;s /subscription/ JSON-LD: "
+    "Encube day-2 close <b>4 Dec 17:10</b>, Integris day-1 close 4 Dec 17:09, TMC day-1 close 4 Dec "
+    "17:10, Monomark final 4 Dec 17:56. InCred and Veritas details from Upstox, BusinessToday, BW "
+    "Disrupt, Chittorgarh and multibagg (4&ndash;7 Dec). "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Encube 33.49% &rarr; ~+30.9%; Monomark 27.69% &rarr; ~+25.1%; Mehta 12.08% "
+    "&rarr; ~+9.5%; GVF 11.18% &rarr; ~+8.6%; Matangi 6.98% &rarr; ~+4.4%; TMC 4.98% &rarr; ~+2.4%; "
+    "Integris 2.96% &rarr; ~+0.4%; InCred 1.92% &rarr; ~&minus;0.7%; Milestone 1.80% &rarr; "
+    "~&minus;0.8%; Travelstack 1.43% &rarr; ~&minus;1.2%; Veritas 1.42% &rarr; ~&minus;1.2%. The "
+    "spread around the haircut is wider than the haircut itself, so these are centres, not ranges. "
+    "<strong>What is final and what is not:</strong> Monomark 139.82x, Matangi 218.26x and Swara "
+    "0.7x are final. Encube&rsquo;s 2.35x is a <b>day-2 close, not the final</b>; Integris, TMC, "
+    "Travelstack and Balajee figures are <b>day-1 closes</b>. Bidding resumes at 10:00, so <b>any "
+    "figure read after 10:00 today is mid-session</b>, and none is quoted here. "
+    "<strong>Odds are judgements</strong>, except the zero-premium rate (&minus;6.6% average, above "
+    "issue 29% of the time), which is measured."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -11489,7 +11859,8 @@ BY_DAY = {
     # Written on Thursday 3 December's evening boards, for Friday 4 December.
     # 09:30 open-slot pass supersedes the overnight page; IPOS_2026_12_04 / LEAD_DEC_04 stay above.
     "2026-12-04": (IPOS_2026_12_04_0930, LEAD_DEC_04_0930, FOOTNOTE_DEC_04_0930),
-    "2026-12-07": (IPOS_2026_12_07, LEAD_DEC_07, FOOTNOTE_DEC_07),
+    # 09:30 open-slot pass supersedes the Sunday-evening page; IPOS_2026_12_07 / LEAD_DEC_07 stay above.
+    "2026-12-07": (IPOS_2026_12_07_0930, LEAD_DEC_07_0930, FOOTNOTE_DEC_07_0930),
 }
 
 
