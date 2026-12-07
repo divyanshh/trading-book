@@ -1,0 +1,309 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pre-session read — 2026-12-08</title><style>/* Morning Book — dark fintech dashboard theme.
+   Palette: Tailwind CSS colour scales (MIT). Type: Inter where installed, system sans otherwise.
+
+   Dark since 2026-09-26, and light before that. The light theme's reasoning was
+   that the pages are read beside Trendlyne, Screener and Kite, all of which are
+   light — a fair argument that the owner has now overruled, which is the end of
+   it.
+
+   Every colour is a variable here and a reference everywhere else, so a future
+   swap is this block again and nothing else. That was already nearly true and
+   is now enforced by `tests/scanning/test_theme.py`: the eleven literals
+   that had leaked into rules below — a hardcoded #f8fafc table head, the light
+   rgba in the sticky nav's fade, the pale badge borders — were the reason the
+   first dark build had white strips across it. */
+:root{
+  /* Surfaces climb: canvas is the page, card sits on it, line divides them. */
+  --canvas:#0b1220;--card:#131c2e;--line:#22304a;--line-strong:#33425e;
+  --ink:#e8edf7;--ink-2:#b9c4d6;--muted:#8695ad;--faint:#64748b;
+  /* Accents are the 400-series rather than the 600s: on a dark ground the
+     darker shades stop reading as colour and start reading as grey. */
+  --blue:#60a5fa;--blue-ink:#93c5fd;--blue-50:#16233c;--blue-100:#1d3358;
+  --green:#4ade80;--green-50:#10241a;--green-100:#17351f;
+  --red:#f87171;--red-50:#2a1416;--red-100:#3d1a1d;
+  --amber:#fbbf24;--amber-50:#291d09;--amber-100:#3a2a0c;
+  /* Borders for the tinted chips, which used pale literals on the light theme. */
+  --green-line:#1f5133;--red-line:#6b2b2b;--amber-line:#5c4312;
+  /* Chart series. Categorical slots, deliberately separate from the semantic
+     accents: a chart that paints its series with --blue and --amber inherits
+     whatever those two mean in the current theme, and the public book's own
+     theme maps --blue onto its gold -- which put two near-identical golds on a
+     two-series chart (dE 4.4, against a floor of 15). A series colour's only
+     job is to be told apart from the next one, so it gets its own token.
+     Validated on this canvas: dE 33.0 normal, 29.9 protan. */
+  --series-1:#60a5fa;--series-2:#fbbf24;--series-neutral:#b9c4d6;
+  --head:#18233a;          /* table heads, one step off the card */
+  --canvas-fade:rgba(11,18,32,0);   /* must match --canvas, alpha 0 */
+  --pass:var(--green);--pass-bg:var(--green-100);--fail:var(--red);--fail-bg:var(--red-100);--warn:var(--amber);--warn-bg:var(--amber-100);
+  --sans:"Inter",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.25);--radius:12px;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-ink)}
+.wrap{max-width:1560px;margin:0 auto;padding:28px 24px 80px}
+/* masthead */
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 6px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:0 0 2px;color:var(--ink)}
+.stamp{color:var(--muted);font-size:13px;margin:0 0 20px}
+/* verdict */
+.plate{background:var(--red-50);border:1px solid var(--red-100);border-left:5px solid var(--red);border-radius:var(--radius);padding:16px 20px;margin:0 0 18px}
+.plate.open{background:var(--green-50);border-color:var(--green-100);border-left-color:var(--green)}
+.plate .state{font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--red)}
+.plate.open .state{color:var(--green)}
+.plate p{margin:6px 0 0;color:var(--ink-2);font-size:13px;line-height:1.6;max-width:110ch}
+/* KPI cards */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 20px}
+.glance > div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px 12px;position:relative;overflow:hidden}
+.glance > div::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--blue)}
+.glance > div:first-child::before{background:var(--green)}
+.glance .n{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.glance .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:600}
+/* section chips */
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;position:sticky;top:0;z-index:5;padding:10px 0;
+  background:linear-gradient(var(--canvas) 85%,var(--canvas-fade))}
+nav.toc a{font-size:12.5px;font-weight:600;color:var(--ink-2);text-decoration:none;background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow)}
+nav.toc a:hover{border-color:var(--blue);color:var(--blue-ink);background:var(--blue-50)}
+/* sections */
+h2{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:34px 0 6px;padding-left:12px;border-left:4px solid var(--blue);line-height:1.2;scroll-margin-top:64px}
+.lead{color:var(--muted);font-size:13px;margin:6px 0 4px;max-width:110ch;line-height:1.6}
+.sub{color:var(--ink-2);font-size:12.5px;margin:16px 0 8px;font-weight:600}
+/* folded sections: reference material, open on demand */
+/* The heading's margin moves onto the <details> so the summary is a single
+   flex line: left on the h2 it pushes the row down and the count pill floats
+   above the title it belongs to. */
+details.folded{scroll-margin-top:64px;margin:34px 0 6px}
+details.folded>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+details.folded>summary::-webkit-details-marker{display:none}
+details.folded>summary h2{margin:0}
+details.folded>summary h2::after{content:"\25B8";display:inline-block;margin-left:10px;font-size:14px;
+  color:var(--muted);transition:transform .15s ease;transform-origin:center}
+details.folded[open]>summary h2::after{transform:rotate(90deg)}
+.folded-hint{color:var(--muted);font-size:11px;text-transform:uppercase;
+  letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+details.folded>summary:hover h2{color:var(--blue-ink)}
+details.folded>summary:hover h2::after{color:var(--blue)}
+details.folded>summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+/* Printing and find-on-page must not depend on somebody having clicked. An
+   archived page that hides rows the reader cannot reach is a page that lost
+   them. */
+@media print{details.folded>summary h2::after{display:none}
+  details.folded:not([open])>*{display:block}}
+/* a folded table inside an open section: the caption is the control */
+details.folded-table{margin:16px 0 8px}
+details.folded-table>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+details.folded-table>summary::-webkit-details-marker{display:none}
+details.folded-table>summary .sub{margin:0}
+details.folded-table>summary .sub::after{content:"\25B8";display:inline-block;margin-left:8px;
+  font-size:12px;color:var(--muted);transition:transform .15s ease}
+details.folded-table[open]>summary .sub::after{transform:rotate(90deg)}
+details.folded-table>summary:hover .sub{color:var(--blue-ink)}
+details.folded-table>summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+details.folded-table>.scroll,details.folded-table>.cards{margin-top:8px}
+@media print{details.folded-table>summary .sub::after{display:none}
+  details.folded-table:not([open])>*{display:block}}
+/* tables */
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 8px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;z-index:1;background:var(--head);text-align:right;padding:10px 12px;border-bottom:1px solid var(--line-strong);
+  color:var(--muted);font-weight:600;white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink-2)}
+tbody tr:hover td{background:var(--blue-50)}
+tbody tr:last-child td{border-bottom:none}
+th.l,td.l{text-align:left}
+td.l:first-child{font-weight:700;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+td.l a{color:var(--blue-ink);text-decoration:none;font-weight:600}
+td.l a:hover{text-decoration:underline}
+.pass{color:var(--pass);font-weight:700}.fail{color:var(--fail);font-weight:600}.warn{color:var(--warn);font-weight:600}
+td.pass.l span,td.fail.l span,td.warn.l span{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:11px;letter-spacing:.02em;border:1px solid transparent}
+td.pass.l span{background:var(--pass-bg);color:var(--green);border-color:var(--green-line)}
+td.fail.l span{background:var(--fail-bg);color:var(--red);border-color:var(--red-line)}
+td.warn.l span{background:var(--warn-bg);color:var(--amber);border-color:var(--amber-line)}
+.empty{color:var(--muted);font-style:italic;padding:14px 4px;margin:0;font-size:13px;background:var(--card);border:1px dashed var(--line-strong);border-radius:var(--radius);padding:14px 16px}
+.note{color:var(--ink-2);font-size:13px;margin:10px 0 0;max-width:110ch;line-height:1.65}
+.note strong{color:var(--ink)}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;max-width:110ch}
+code{font-family:var(--mono);font-size:.9em;background:var(--blue-50);color:var(--blue-ink);padding:1px 5px;border-radius:4px}
+@media (max-width:640px){.wrap{padding:16px 12px 48px}h1{font-size:24px}h2{font-size:17px}.glance .n{font-size:22px}}
+@media print{body{background:var(--canvas)}.wrap{max-width:none;padding:0}nav.toc{display:none}.scroll{overflow:visible;box-shadow:none}
+  thead th{position:static}h2{break-after:avoid}tr{break-inside:avoid}.glance{break-inside:avoid}}
+
+/* ── components: the shortlist as panels, not rows ───────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(316px,1fr));gap:14px;margin:12px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:14px 16px 13px;display:flex;flex-direction:column;gap:9px}
+.card header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h3{margin:0;font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--blue-ink)}
+.badge{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blue-50);
+  color:var(--blue-ink);border:1px solid var(--blue-100);white-space:nowrap}
+.badge.pass{background:var(--green-100);color:var(--green);border-color:var(--green-line)}
+.badge.fail{background:var(--red-100);color:var(--red);border-color:var(--red-line)}
+.badge.warn{background:var(--amber-100);color:var(--amber);border-color:var(--amber-line)}
+.card .meta{margin:-2px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+/* gate lights */
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dot{font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:6px;
+  background:var(--head);color:var(--faint);border:1px solid var(--line);cursor:default}
+.dot.pass{background:var(--green-50);color:var(--green);border-color:var(--green-line)}
+.dot.fail{background:var(--red-50);color:var(--red);border-color:var(--red-line)}
+.dot.warn{background:var(--amber-50);color:var(--amber);border-color:var(--amber-line)}
+.signals{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.signals .dot{font-size:11.5px;padding:4px 11px;border-radius:999px;background:var(--card)}
+/* a figure against its limit */
+.bar{display:flex;flex-direction:column;gap:3px}
+.barhead{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--muted)}
+.barhead b{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.barhead b.pass{color:var(--green)}.barhead b.fail{color:var(--red)}.barhead b.warn{color:var(--amber)}
+.track{position:relative;height:7px;background:var(--head);border-radius:999px;overflow:hidden}
+.track .fill{height:100%;border-radius:999px;background:var(--blue)}
+.track .fill.pass{background:var(--green)}.track .fill.fail{background:var(--red)}.track .fill.warn{background:var(--amber)}
+.track i{position:absolute;top:-2px;width:2px;height:11px;background:var(--ink-2);opacity:.55;border-radius:1px}
+.barfoot{font-size:10.5px;color:var(--faint);min-height:1px}
+/* labelled figures */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px 10px;margin:2px 0 0}
+.stats div{display:flex;flex-direction:column;gap:1px}
+.stats dt{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.stats dd{margin:0;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.stats dd.pass{color:var(--green)}.stats dd.fail{color:var(--red)}.stats dd.warn{color:var(--amber)}
+.cardnote{margin:4px 0 0;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.cardnote.fail{color:var(--red)}.cardnote.warn{color:var(--amber)}.cardnote.pass{color:var(--green)}
+/* data bars inside a table cell */
+.cellbar{position:relative;display:inline-block;padding:1px 6px;border-radius:4px;z-index:0}
+.cellbar::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--blue-100);
+  border-radius:4px;z-index:-1;opacity:.75}
+td.pass .cellbar::before{background:var(--green-100)}
+td.fail .cellbar::before{background:var(--red-100)}
+td.warn .cellbar::before{background:var(--amber-100)}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+@media print{.cards{grid-template-columns:repeat(3,1fr)}.card{break-inside:avoid;box-shadow:none}}
+
+/* ── headlines ───────────────────────────────────────────────────────────── */
+.links{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.links li{font-size:12.5px;line-height:1.45;padding-left:11px;position:relative;color:var(--ink-2)}
+.links li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.links li.pass::before{background:var(--green)}
+.links li.fail::before{background:var(--red)}
+.links li a{color:var(--ink-2);text-decoration:none}
+.links li a:hover{color:var(--blue-ink);text-decoration:underline}
+.links li.pass a{color:var(--green)}
+.links li.fail a{color:var(--red)}
+.links li span{display:block;font-size:10.5px;color:var(--faint);margin-top:1px}
+td.l a{color:var(--blue-ink);text-decoration:none}
+td.l a:hover{text-decoration:underline}
+/* setup charts — ported from the Telegram chart service, drawn as SVG.
+   In the row, not under the table: a half-screen chart per name is a page
+   nobody scrolls, and the picture belongs beside the numbers it describes. */
+svg.spark{display:block;width:340px;height:124px}
+td:has(> svg.spark){padding:6px 10px;width:360px}
+/* The full-size version, for a page about one name. */
+.figures{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;margin:10px 0 12px}
+.fig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:12px 14px 10px;overflow:hidden}
+.fig h3{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+  font-family:var(--mono)}
+.fig svg.chart{display:block;width:100%;height:auto;aspect-ratio:720/260}
+/* Breadth charts carry their own aspect ratio in the viewBox: the market one
+   spans the grid, the sector multiples fill one cell, and both are drawn from
+   a viewBox matching that width so their text renders at the same size. */
+.fig svg.breadth{display:block;width:100%;height:auto}
+.fig--wide{grid-column:1/-1}
+.fig figcaption{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.5}
+@media (max-width:640px){.figures{grid-template-columns:1fr}}
+@media print{.fig{break-inside:avoid;box-shadow:none}}
+</style></head><body><div class="wrap"><p class="eyebrow">equity-service · cortex · 2026-12-08</p><h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Tuesday 8 December, written off Monday&rsquo;s close. <strong>The Nifty 50 rose 0.87% to 25,921.20 &mdash; its best session in a fortnight &mdash; and almost all of it was one sector.</strong> <b>Nifty IT rose 4.62% to 34,443.95</b>, more than five times the index&rsquo;s own move and its second straight session in the lead. <b>And it was done on lighter trade again: 247.1 million shares against Friday&rsquo;s 296.6 million</b>, so for the second session running a rise arrives without volume behind it. <strong>The distribution-day count stays at one.</strong></p>
+<p class="sub"><strong>&#9888; The breadth gate is SHUT for a third consecutive session, and the shortfall is widening.</strong> <b>50.00% of the scanned universe sits above its own 20-day average against a five-session mean of 54.58% &mdash; 4.58 points under, against 3.66 on Friday.</b> That is the single operative fact on this page. <b>Nothing new is to be armed off Monday&rsquo;s scan</b>, including every one of the 62 names in the setup tables below. <b>MarketSmith&rsquo;s own pre-open mail for Tuesday arrives between 08:39 and 09:03 and is not in this page</b>; the 7 December mail is read in full at the foot. <b>Nothing on this page may be read as an instruction to buy.</b></p>
+
+<h3 class="sub" id="pre-divergence">&#9888; The large caps are carrying this and the broad market is not</h3>
+<p class="note"><strong>This is the reading that matters most on Monday&rsquo;s close, and the two numbers sit side by side in the generated sections below.</strong> <b>64.0% of the Nifty 50 are above their own 20-day average &mdash; against 32.0% thirty sessions ago, so it has doubled.</b> <b>The whole scanned universe is at 50.00%.</b> <b>Forty-one of the fifty are above their 50-day average</b>, and the leaders of that table are the ones the tape has been rewarding: <b>AXISBANK at &#8377;1,454.00, 12.3% above its 50-day and at its 52-week high</b>; <b>DRREDDY &#8377;1,437.00, also at its high</b>; APOLLOHOSP, ETERNAL, JSWSTEEL, ADANIPORTS and ICICIBANK all 4.7% to 10.5% over theirs.</p>
+<p class="note"><strong>A fourteen-point gap between the index&rsquo;s own members and everything else is what the entry gate exists to catch.</strong> <b>Nearly every name this book trades lives in the half that is not participating</b> &mdash; and the smallcap index is still the only broad board that has never confirmed. <b>The honest description of Monday is a strong day in large-cap IT and banks that the rest of the market did not join</b>, and it is the second such day in a row.</p>
+<p class="note"><strong>Where the money has gone over twenty sessions, measured rather than asserted.</strong> <b>PSU Bank +12.09%, Bank +10.98%, Healthcare +8.44%, Pharma +8.09%, Financial Services +8.02%, Realty +6.58%, FMCG +5.89%, against Nifty 50 +4.74%.</b> Over five sessions: <b>Pharma +2.99%, Healthcare +2.67%, Bank +1.71%</b>, with Realty <b>&minus;0.43%</b> the only negative. <b>Banks and healthcare on both horizons is the clearest sustained leadership on the board</b>, and it is not where the scan&rsquo;s pass list is concentrated.</p>
+
+<h3 class="sub" id="pre-rotation">What Monday actually did, and what could not be measured</h3>
+<p class="sub">&#9888; <b>Read this table with its limit stated: the exchange&rsquo;s index archive for 7 December had not published when this page was written</b>, so only the eight indices below could be read from the live tape. <b>The seventeen-index table in the generated sections further down is stamped 4 December and is a day stale.</b> That is a fault, it is listed again at the foot, and no sentence here pretends to a sector reading it does not have.</p>
+<div class="scroll"><table><thead><tr><th class="l">index</th><th>7 Dec move</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>Nifty IT</b></td><td class="pass"><b>+4.62%</b></td><td class="l"><b>the day, more or less entirely</b> &mdash; 34,443.95, and the second consecutive session it led</td></tr>
+<tr><td class="l"><b>NIFTY Smallcap 100</b></td><td class="pass"><b>+1.01%</b></td><td class="l">19,917.65 &mdash; better than the index, and still the one broad board with <b>no follow-through date at all</b></td></tr>
+<tr><td class="l"><b>Nifty 50</b> &middot; Sensex</td><td class="pass"><b>+0.87%</b> &middot; +0.81%</td><td class="l">25,921.20 on <b>247.1 m shares</b> against Friday&rsquo;s 296.6 m &mdash; <b>lighter again</b></td></tr>
+<tr><td class="l">Nifty Next 50</td><td class="pass">+0.39%</td><td class="l">73,719.55 &mdash; under half the index&rsquo;s move</td></tr>
+<tr><td class="l">Nifty Energy &middot; Financial Services</td><td class="pass">+0.27% &middot; +0.25%</td><td class="l">Energy is one of the three sectors our board and MarketSmith still read differently</td></tr>
+<tr><td class="l">Nifty Bank</td><td class="pass">+0.23%</td><td class="l"><b>64,265.60 &mdash; the banks did not repeat Friday</b>, and IT did the work instead</td></tr>
+<tr><td class="l">India VIX</td><td class="l">15.06, <b>unchanged</b></td><td class="l"><b>quoted identical to Friday&rsquo;s close</b>, so it is read as a stale print rather than as a reading</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Pharma, Metal, Auto, FMCG, Realty, Media, PSU Bank, Healthcare, Private Bank, Consumer Durables, PSE and Midcap 150 are missing from that table, and the reason is a plumbing failure rather than a quiet session.</strong> <b>The archive the full sector board is built from returned a web page instead of a data file</b> when it was asked from this machine. <b>It answers correctly from the machine the scans run on</b>, so the gap closes by itself at the next scheduled build. <b>A missing row is being shown as missing instead of being filled with Friday&rsquo;s number wearing Monday&rsquo;s date.</b></p>
+<p class="note"><strong>&#9888; Our sector board and MarketSmith&rsquo;s now disagree in three places, down from four, and all three stay written down rather than reconciled.</strong> <b>Energy: we read Under Pressure with three distribution days, they read Confirmed Uptrend. Media: we read Rally Attempt with six, they read Confirmed Uptrend. Metal: we read Rally Attempt with six and only seven sessions of age, they read Uptrend Under Pressure.</b> <b>IT came back into agreement this week &mdash; both boards now read it Confirmed Uptrend</b>, on the session it rose 4.62%. <b>Pharma and Healthcare carry zero distribution days between them</b>, which is the cleanest internal reading on either board.</p>
+
+<h3 class="sub" id="pre-distribution">A second rise on lighter volume is still not an accumulation day</h3>
+<p class="note"><strong>The same test the falls get.</strong> Monday rose <b>0.87%</b> on <b>247.1 million shares</b>, against Friday&rsquo;s <b>296.6 million</b> &mdash; <b>roughly a sixth less trade on a move four times the size</b>. <b>A distribution day is a fall of consequence on heavier trade; Monday was not a fall, so the count holds at one</b>, and MarketSmith read it the same way on Monday morning. <b>But a 0.87% advance that the market would not fund is a weaker thing than its percentage suggests</b>, and it is the second consecutive session of that shape.</p>
+<p class="note"><strong>Where the broad tape is relative to its own recent peak.</strong> <b>The peak close across the scanned universe was 1 December &mdash; four sessions ago.</b> Measured from there, <b>NIFTYBEES is &minus;0.48% and the smallcap benchmark +0.33%</b>, and <b>only 24 of 87 sectors are beating that smallcap peer</b>. The medians at the top: <b>Medical&ndash;Biomed/Biotech +3.97% over 8 names</b> (six of eight above water, improving, SAILIFE +7.1%), <b>Oil &amp; Gas Transport/Pipeline +3.91%</b> (AEGISLOG +10.0%), <b>Computer Software&ndash;Enterprise +3.35%</b> (EMUDHRA +30.5%), <b>Medical&ndash;Services +2.64% with four of four above water</b> and <b>Medical&ndash;Hospitals +2.61% across 17 names</b>. At the other end, <b>Finance&ndash;Commercial Loans is &minus;4.76% across six names</b>, more than five points behind the peer. <b>Healthcare is doing the quiet compounding and the lenders are doing the bleeding</b>, and neither shows up in a one-day index print.</p>
+<p class="note"><strong>Sector breadth, which is where the shut gate shows its working.</strong> <b>Aerospace/Defense is at 100.0% of its names above their own 20-day average, up from 0.0% thirty sessions ago. Medical&ndash;Hospitals is also at 100.0%, from 11.1%.</b> Behind them: <b>Apparel&ndash;Clothing Manufacture 87.5% from 0.0%, Finance&ndash;ETF/ETN 81.8% from 22.7%, Computer&ndash;Tech Services 81.8%, Chemicals&ndash;Specialty 80.0% from 6.7%, Banks&ndash;Money Center 75.0% from 0.0%.</b> <b>Several groups have gone from nothing above the line to everything above it inside thirty sessions</b> &mdash; and the whole-universe number is still 50.00%, which means the moves are concentrated in a handful of groups rather than spread.</p>
+
+<h3 class="sub" id="pre-gates">&#9888; The breadth gate is shut &mdash; no new entries on Tuesday</h3>
+<div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">verdict</th></tr></thead><tbody>
+<tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>50.00%</b> above their 20-day average, against a five-session mean of <b>54.58%</b> &mdash; <b>4.58 points below it</b>, and wider than Friday&rsquo;s 3.66</td><td class="l bad"><span>SHUT</span></td></tr>
+<tr><td class="l"><b>The index trend</b></td><td class="l">Nifty 50 in a <b>Confirmed Uptrend</b> with <b>one</b> distribution day, day 25, follow-through 5 November. <b>MarketSmith reads it the same way.</b> Follow-through gate <b>open</b></td><td class="l pass"><span>OPEN</span></td></tr>
+</tbody></table></div>
+<p class="note"><strong>Both gates have to be open before anything new is armed, and one of them is not. That is the whole decision for Tuesday morning.</strong> <b>Three consecutive shut sessions, with the shortfall widening from 0.39 points to 3.66 to 4.58</b>, is not a marginal refusal that an extra tenth of a percent would clear. <b>A rising index and falling breadth is exactly the divergence this gate exists to catch</b>, and the 64%-versus-50% split set out above says the same thing in a second way.</p>
+<p class="note"><strong>The last ten readings, so the run is visible rather than asserted.</strong> <b>7 Dec 50.00 / 54.58 shut</b> &middot; <b>4 Dec 50.55 / 54.21 shut</b> &middot; 3 Dec 52.55 / 52.94 shut &middot; <b>2 Dec 50.17 / 48.01 OPEN</b> &middot; <b>1 Dec 54.22 / 46.39 OPEN</b> &middot; <b>30 Nov 50.96 / 46.86 OPEN</b> &middot; 27 Nov 48.30 / 49.16 shut &middot; 26 Nov 43.76 / 52.27 shut &middot; 25 Nov 42.52 / 56.90 shut &middot; 24 Nov 46.15 / 60.66 shut. <b>Three open sessions in ten, and the gate has now been shut for three running.</b></p>
+<p class="note"><strong>What that means on Tuesday morning, in plain terms. The entry gate is shut and nothing new is armed.</strong> <b>The triggers already resting at the broker are not affected</b> &mdash; they were armed while the gate was open, they are live orders, and cancelling resting entries quietly is its own prohibition. <b>They may fill, and a fill still gets its stop, its adoption and its reconciliation in the usual way.</b> What is barred is arming anything new off Monday&rsquo;s scan. <b>Protection does not pause with entries</b>: trailing, exits and reconciliation run as normal.</p>
+<p class="note"><strong>The four broad indices still do not agree, and the smallest is still the dissenter.</strong> <b>Nifty 50 Confirmed Uptrend, one distribution day, day 25. Midcap 150 Confirmed Uptrend, three, day 24. Next 50 Confirmed Uptrend, two, day 24 &mdash; with no follow-through date recorded at all.</b> <b>NIFTY Smallcap 100 is a Rally Attempt on day 24, with six distribution days and no follow-through date either.</b> <b>The part of the market nearly every name on this page lives in has still not confirmed, and carries six times the index&rsquo;s distribution.</b> Unchanged from every session of the past fortnight.</p>
+
+<h3 class="sub" id="pre-entries">What Monday did at the broker, and what rests into Tuesday</h3>
+<p class="sub">Read from the brokers after the close, not from our own records. <b>These are counts of live intents, not positions</b> &mdash; nothing is owned until one fires, and a trigger that never fires is the correct outcome rather than a miss.</p>
+<div class="scroll"><table><thead><tr><th class="l">account</th><th>open trades</th><th>holdings</th><th>resting entries</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>main</b></td><td>22</td><td>22</td><td class="bad"><b>not read</b></td><td class="l">KDDL sold at the open; TFCILTD bought; one quantity mismatch, set out below</td></tr>
+<tr><td class="l">second</td><td>21</td><td>21</td><td class="bad">not read</td><td class="l"><b>two funding refusals, two parking sales, one stale limit cancelled</b> &mdash; set out below</td></tr>
+<tr><td class="l">third</td><td>22</td><td>26</td><td class="bad">not read</td><td class="l">one parking refusal, then parked; clean on everything that is ours</td></tr>
+</tbody></table></div>
+<p class="note"><strong>&#9888; The resting-entry count could not be read on Monday evening, and the column says so rather than carrying Sunday&rsquo;s figures forward under Tuesday&rsquo;s date.</strong> <b>The command the operating notes name for it does not exist on the machine that runs the book</b> &mdash; it answers <i>&ldquo;unknown command&rdquo;</i>, three times for three accounts. <b>The nearest working command returns the history of placement attempts, which stops on 4 December, not the orders resting at the broker now.</b> <b>That gap matters: resting entries are the one thing on this page that can turn into a position overnight without anybody deciding anything.</b> The trade and holding counts beside them were read from the broker and are current.</p>
+<p class="note"><strong>&#9888; The exit policy fired at Monday&rsquo;s open on the name Friday&rsquo;s page named in advance, and that is the policy working rather than a decision made here.</strong> <b>KDDL was sold in the main account at 09:16:15 &mdash; 47 shares at an average of about &#8377;4,597.50, roughly &#8377;2.16 lakh</b>, filling in four prints between &#8377;4,597.50 and &#8377;4,600. It closed Friday at &#8377;4,606.90, below its structural level of &#8377;4,652.50; the page said the policy would evaluate it at the open; it did, and it exited. <b>KDDL is now out of all three accounts</b> &mdash; it had only ever been held in the main one, which was itself a break.</p>
+<p class="note"><strong>TFCILTD is the day&rsquo;s other operational story, and it is three different stories in three accounts.</strong> <b>Main: an at-the-open trigger filled 1,037 shares at 09:24:32</b> across four prints from &#8377;175.96 to &#8377;176.00, about &#8377;1.82 lakh. <b>Second account: the same order was rejected twice for want of cash</b> &mdash; <i>&ldquo;Margin required: 12797.28. Margin available: 4871.30&rdquo;</i>, and again at a lower limit. <b>Cash was then freed reactively, exactly as the rule requires &mdash; never before a refusal</b>: <b>116 units of the parking fund sold at &#8377;117.29 at 09:24:41 and a further 107 at 11:52:20</b>, after which <b>72 shares filled at &#8377;176.12 at 11:52:26</b>. <b>Third account holds 232 from earlier.</b> <b>1,037 against 72 against 232 is a break</b>, and it is a funding break rather than a decision.</p>
+<p class="note"><strong>&#9888; And the stale limit from Sunday&rsquo;s fault list was confirmed cancelled on Monday.</strong> <b>A funded buy had been resting in the second account at &#8377;175.37 against a tape above &#8377;176 &mdash; funded, open, unable to fill, and holding cash hostage with nothing raising an alarm, because an open order is not a rejection.</b> <b>It shows CANCELLED in Monday&rsquo;s order book</b>, and the replacement filled at a price the market would actually meet. <b>The defect that produced it has not been fixed in code</b>: the funding path still re-places at the limit the original signal carried. <b>After any funding run, the re-placed limit has to be read against the tape by hand.</b></p>
+<p class="note"><strong>The third account&rsquo;s own Monday was quieter and shows the same shape in miniature.</strong> <b>A parking purchase was refused for &#8377;79.20 &mdash; &ldquo;Margin required: 4926.60. Margin available: 4847.40&rdquo; &mdash; and then 41 units went in at &#8377;117.30 at 12:59</b>, in two fills. <b>That is the parking routine sizing to what is actually there rather than to what was asked for</b>, which is the correct behaviour and is recorded because the refusal line looks alarming on its own.</p>
+<p class="note"><strong>&#9888; Twelve of the 62 names in Monday&rsquo;s setup tables are already held, and they appear there with an entry, a stop and a size as though they were new.</strong> <b>Held: KPL, FREDUN, SANSERA, ROSSTECH, GLAND, PVRINOX, NAVINFLUOR, MCX, ANGELONE, TFCILTD, KMCSHIL and PTCIL.</b> Those tables are produced from the close and do not know what the book holds. <b>None of the twelve is to be bought.</b> And since the breadth gate is shut, <b>none of the other fifty is to be bought either</b> &mdash; the distinction is drawn anyway, because the gate will reopen and the overlap will still be there when it does. <b>The book is the authority; the scanner is a list of names, not a list of instructions.</b></p>
+<p class="note"><strong>&#9888; A fill arrives unprotected, and the recovery is manual.</strong> Anything that fires on Tuesday has to be adopted and reconciled against the broker before its stop can be relied on. <b>A stop check that reads our own records is not a check</b> &mdash; it has ticked green over naked positions before, which is why reconciliation is run against the broker every time.</p>
+
+<h3 class="sub" id="pre-book">The book at Monday&rsquo;s close</h3>
+<p class="note"><strong>Sixty-four open positions, twenty-nine with a stop that has already been moved, and two with no stop recorded at all.</strong> <b>The two are both parking-fund lots</b>, and a parking fund is not a position a stop belongs on. <b>It is still listed as a fault rather than explained away</b>, because the check that counts them cannot tell the difference and a red line nobody explains eventually gets ignored.</p>
+<p class="note"><strong>The winners, carried as they stand rather than rounded into a story.</strong> <b>CUPID</b> is the largest: bought around &#8377;345.50, last <b>&#8377;453.75 &mdash; up 31.2%</b>, with the stop moved to &#8377;374.39 and <b>more than six times the original risk now locked above entry</b>. <b>SBC</b> at &#8377;73.70 against entries near &#8377;66.90 carries about <b>+10%</b> with its stop at &#8377;67.63, above entry. <b>RATNAVEER</b>, third account only, is <b>130 shares at &#8377;382.50 against &#8377;475.10 &mdash; about &#8377;12,038 of open profit</b>. <b>AARTIPHARM</b> is up about 15%, <b>SONACOMS</b> about 6.5% at &#8377;979.00, <b>NAVINFLUOR</b> about 3.9%, <b>ROSSTECH</b> 5.9% and <b>PTCIL</b> about 7.8%.</p>
+<p class="note"><strong>&#9888; RATNAVEER&rsquo;s stop is still pinned at breakeven while the position carries &#8377;12,038 of open profit, and that is being named rather than moved.</strong> <b>Trailing it is a change to a live risk setting on a real position and it is not being made from this page.</b> It is the clearest example on the book of profit sitting unprotected above a stop that stopped moving.</p>
+<p class="note"><strong>The losers, listed for the same reason.</strong> <b>LENSKART</b> is about 2.1% under at &#8377;719.60 against &#8377;734.79. <b>KMCSHIL</b>, <b>KPL</b>, <b>FREDUN</b>, <b>GLAND</b>, <b>MCX</b> and <b>ANGELONE</b> are each modestly under, and <b>TFCILTD in the main account is fractionally under its same-day fill</b>. <b>None of them is near a stop</b>, and none of them is being averaged into.</p>
+<p class="note"><strong>&#9888; GCSL&rsquo;s quantity still does not match in the main account, and Monday&rsquo;s broker read confirms it again.</strong> <b>Our records carry 438; the broker holds 163.</b> <b>Every exit is sized from our number</b>, so a stop firing on this name would try to sell shares that are not there. <b>It is open, it is raised, and it is not being fixed quietly</b> &mdash; a quantity correction decides which lot is real, and that is a decision rather than a repair.</p>
+<p class="note"><strong>The account breaks, listed rather than smoothed.</strong> <b>TFCILTD 1,037 / 72 / 232. GCSL 163 / 18 / 48. KMCSHIL 1,381 / 152 / 95. LAURUSLABS 75 / 5 / 7. CUPID 621 / 69 / 99. SBC 6,742 / 865 / 1,396.</b> <b>NAVINFLUOR is main-account only. GLAND is main and third. TIMEX is main and third. RATNAVEER is third only; PTCIL is second only.</b> <b>Every one of these is a break from the rule that the three accounts hold the same names at scaling sizes</b>, and none of them is new. <b>RPEL remains the unexplained one</b> &mdash; its trigger was rejected in all three accounts on Friday with <i>&ldquo;trigger condition already satisfied&rdquo;</i>, and it is held in all three anyway. <b>The position is real and the rejection is real; how they go together is still an open question rather than a sentence smoothed over here.</b></p>
+<p class="note"><strong>The other two accounts hold shares that are not ours, and they are left alone.</strong> <b>They are the account holders&rsquo; own, they are not named here, and nothing about them is reconciled, adjusted or acted on.</b> They are mentioned only so that the untracked rows a reconciliation report prints are not read as faults.</p>
+
+<h3 class="sub" id="pre-scan">What Monday evening&rsquo;s scan actually found</h3>
+<p class="note"><strong>All six scanners were run, by hand, from Monday&rsquo;s close.</strong> <b>The daily scan produced 62 actionable names out of 675 candidates, from 1,047 symbols scanned.</b> <b>The weekly scan produced none out of 614. Both fund scans produced none &mdash; none of 21 and none of 20. The reversal scan produced none out of 509.</b> <b>Four of the six found nothing at all</b>, against five of six on Friday. <b>Sixty-two from 675 against Friday&rsquo;s 55 from 702 is the pass list widening slightly while the gate refusing it widens faster</b>, and both are true at once.</p>
+<p class="note"><strong>Where the scan and MarketSmith agree, arrived at separately.</strong> <b>ROSSTECH, MARINE and BSE sit on both Monday&rsquo;s pass list and MarketSmith&rsquo;s buy watchlist</b>, reached by two processes that do not read each other. <b>We hold ROSSTECH in all three accounts.</b> <b>That is the strongest corroboration available here and it is still not an instruction</b>, because the gate is shut. <b>We do not buy from their lists in any case</b> &mdash; they are read as agreement, never as a signal.</p>
+<p class="note"><strong>The top of the pass list, for the record rather than for action.</strong> <b>GLAND leads it at 8 of 8 conditions</b> &mdash; Medical&ndash;Generic Drugs, &#8377;56,739 crore, relative strength 93, accumulation A&minus;, entry &#8377;3,540.97 against a stop at &#8377;3,346.10, a stop width of 5.5% and 2.6% of room to the entry. <b>It is also already held, in the main and third accounts, and at a loss.</b> <b>A name can be the best setup on the board and a position that is under water at the same time</b>, and the scanner has no way of knowing the second thing.</p>
+<p class="note"><strong>What moved on Friday and what held on Monday, because follow-through is the part that matters.</strong> <b>101 names moved 3% or more.</b> <b>CARRARO rose 10.3% and then added 13.0% the next session</b>; EMUDHRA +10.0% then +5.0%; MAXENGS +12.8% then +9.4%. Against those: <b>OLAELEC rose 18.3% and gave back 5.4%</b>, and <b>HALEOSLABS rose 8.6% and lost 9.2%</b> &mdash; more than the whole move. <b>A move that does not survive the next session is noise wearing the costume of a breakout.</b> Recorded, not acted on.</p>
+<p class="note"><strong>&#9888; 355 names of 1,253 are within 10% of their highest close in 246 sessions, and 80 of them made a new one on Monday &mdash; but 37 of the 355 produced no scan row at all.</strong> <b>A name at its 52-week high that the scanner has no row for is a name the gates were never applied to</b>, and that gap is in the machinery rather than in the market. Among those at their highs: <b>ACUTAAS at &#8377;4,337.00, AARTIPHARM at &#8377;1,134.60 and AXISBANK at &#8377;1,454.00</b> &mdash; the first two held in all three accounts.</p>
+<p class="note"><strong>&#9888; The earnings diary has not been re-read for Tuesday.</strong> No held name and no candidate on this page has been confirmed clear of results in the coming week. <b>That check is run per name at the point of entry and not from this page</b>, and with the gate shut there is no entry to run it for. It is flagged so that its absence is not mistaken for an all-clear.</p>
+<p class="note"><strong>And the flows are one session short.</strong> <b>The last published row is 4 December &mdash; FIIs &minus;&#8377;456 crore, DIIs +&#8377;743 crore, with the FII five-session total at +&#8377;6,645 crore.</b> <b>Monday&rsquo;s figures are relayed in the evening and had not landed when this page was built</b>, so the flows chart below ends on Friday. <b>It is a timing gap, not a missing day.</b></p>
+
+<h3 class="sub" id="pre-faults">&#9888; What is broken in the machinery behind this page</h3>
+<p class="note"><strong>Every scan, every recorder and this page itself were run by hand on Monday evening, because the scheduled producers had not run since Thursday.</strong> <b>A dead schedule is not missing data &mdash; the close was available and the work was done from it.</b> The faults below are the real ones, and they are listed in the order they would hurt.</p>
+<ol class="note">
+<li><strong>&#9888; The generated IPO board below says no mainboard issue is open or upcoming. That is wrong, for the third consecutive session.</strong> <b>Its upstream source refused the request outright during the build</b> &mdash; a hard refusal, not a timeout &mdash; <b>and the board defaults to empty rather than to an error.</b> <b>Seven mainboard issues are open, closing or opening within the week</b>, and they are set out in full in the hand-written IPO review on this page, researched from the issue documents and the live books. <b>An empty board that means &ldquo;the source said no&rdquo; and an empty board that means &ldquo;nothing is listing&rdquo; are indistinguishable to a reader</b>, and that is the defect worth fixing, over and above the fetch itself.</li>
+<li><strong>&#9888; One scanner is a duplicate of another, so the masthead count above is exactly double.</strong> <b>Two of the six scanners returned the identical 1,047 symbols, the identical 675 candidates, the identical 62 actionable names in the identical order, and the identical blocked counts &mdash; down to the same leading name at 8 of 8.</b> One is falling through to the other&rsquo;s ruleset. <b>Read the actionable count on this page as 62, not 124.</b> <b>Nothing has been changed in the scanner to fix it</b> &mdash; which ruleset is correct is a rule decision, and merging them silently would hide the defect rather than close it.</li>
+<li><strong>&#9888; The exchange&rsquo;s index archive returned a web page instead of a data file, so the seventeen-index sector table below is stamped 4 December.</strong> It is <b>a day stale on a page dated the 8th</b>. <b>The same archive answers correctly from the machine the scans run on</b>, which is why the regime tables and the breadth history are current while the index table is not. <b>Monday&rsquo;s own moves, for the eight indices that could be read from the live tape, are in the rotation section above and are labelled as covering eight rather than seventeen.</b></li>
+<li><strong>&#9888; The evening recorder schedule is dead, and the regime tables had no row past 4 December until one was written by hand.</strong> <b>Four recorders were run manually on Monday evening and all four completed</b> &mdash; the regime row, the big-picture comparison, the market-trend history and the industry ranks, the last of which wrote 99 ranks and now gives 106 groups a quadrant. <b>Had nobody looked, this page would have carried Friday&rsquo;s regime under Tuesday&rsquo;s date and said nothing about it.</b></li>
+<li><strong>The box these jobs run on is too small for the work, and Monday is the clearest evidence yet.</strong> <b>The weekly scan took twenty-five minutes and twenty seconds. The report build peaked at 524 MB against a 512 MB allowance.</b> Nothing was killed this time &mdash; two scans were killed silently on Friday &mdash; but <b>a build that peaks above its own ceiling finishes by luck rather than by design</b>. <b>Raising the allowance costs money and is therefore not a decision this page makes.</b></li>
+<li><strong>Two generated sections are printing their own markup as visible text.</strong> <b>The leads above the setup tables show escaped tags where emphasis and code formatting were intended.</b> It is cosmetic, it is in the generator rather than in the data, and <b>the numbers in those sections are unaffected</b>.</li>
+<li><strong>The hand-written sections of this page are the ones that were read by eye, and that is not the same as the ones that are right.</strong> Where the generated sections below disagree on something a hand-written section was <em>composed</em> from &mdash; the IPO board in particular &mdash; <b>the hand-written reading is the one to use.</b> <b>&#9888; Never for a measured figure.</b> Breadth, the gate verdict, distribution days, prices, quantities and stops come from the scan and from the broker, and <b>on any of those the generated number wins outright</b>. <b>A hand-written sentence is never an override of a measurement.</b></li>
+</ol>
+
+<h3>MarketSmith, 7 December &mdash; read in full</h3>
+<p><strong>Market Pulse: CONFIRMED UPTREND, one distribution day &mdash; both unchanged for a seventh session.</strong> This is their pre-open mail, timed <b>08:57 on Monday</b> and written off Friday&rsquo;s close, so its market numbers are Friday&rsquo;s: <b>Nifty +0.20% to 25,698.90, Sensex +0.52% to 83,796.94</b>, snapping a three-day losing streak. <b>&#9888; They attach an explicit conditional warning: they may downgrade to Uptrend Under Pressure if the distribution count rises or the Nifty breaches key support.</b> That is a warning, not a change. <b>They quoted GIFT Nifty at 25,831 at 08:15</b>, indicating a <b>+0.51%</b> gap &mdash; and the index closed Monday <b>+0.87%</b>, so the gap held and then some.</p>
+<p class="note"><strong>Their sector reading of Friday.</strong> <b>Nifty IT +2%, PSU Bank +1.5%, Bank +1.33%</b>; <b>Realty, Energy and Consumer Durables each about &minus;1%</b>; <b>midcaps flat and smallcaps &minus;0.2%</b>. <b>IT leading on Friday and then rising 4.62% on Monday is a two-session run in a single sector</b>, and it is the one piece of continuity between their Friday reading and Monday&rsquo;s tape.</p>
+<p class="note"><strong>The policy decision, in their words.</strong> <b>The RBI raised by 50 basis points to 6.00% on Friday, on a 5&ndash;1 vote, which they describe as calibrated tightening.</b> <b>Friday&rsquo;s page on this site had forecast 25 basis points on a consensus of more than nine in ten economists, and the correction was made openly on Sunday&rsquo;s page rather than quietly replaced.</b> The next scheduled policy date is <b>3&ndash;5 February</b>.</p>
+<p class="note"><strong>Flows, which remain the one consistently supportive reading.</strong> <b>FPIs have bought &#8377;12,733 crore across December&rsquo;s first four sessions, after a record &#8377;1.56 lakh crore in November.</b> <b>Friday itself was mixed: FIIs &minus;&#8377;456 crore, DIIs +&#8377;743 crore.</b> Forex reserves fell <b>$1.51 billion to $699.39 billion</b>. <b>A month of record foreign buying and a day of small foreign selling are both true</b>, and neither is a signal on its own.</p>
+<p class="note"><strong>The overnight tape they were reading, which makes Monday&rsquo;s rise the more notable.</strong> <b>US non-farm payrolls fell by 6,000 against a forecast of +86,000</b>, unemployment <b>4%</b>. <b>The Nasdaq fell 2.6% and the S&amp;P 500 1.5%</b>; the US 10-year dropped <b>7 basis points to 5.01%</b>. <b>Brent &minus;1.4% to $91.63</b>, the Dollar Index &minus;0.13%, the rupee at <b>93.03</b>, Comex gold <b>$3,756.40</b> and up 3.21% on the week. Europe flat: <b>STOXX 600 656.60, DAX +0.4%</b>; <b>South Korea &minus;1.4%, Nikkei &minus;0.3%</b>. <b>&#9888; In their own country list, India is in the Confirmed Uptrend group and the United States is only in Rally Attempt.</b></p>
+<p class="note"><strong>Their buy watchlist, recorded because it touches our board in three places.</strong> <b>Rossell Techsys, Marine Electricals (India), Quality Power Electrical Equipments, Inox India, Jyoti CNC Automation, Ramkrishna Forgings, BHEL, BSE and Fine Organic Industries.</b> <b>ROSSTECH, MARINE and BSE all appear on Monday&rsquo;s own pass list</b>, reached independently; <b>ROSSTECH is held in all three accounts.</b> <b>That is a coincidence of view, not a reason to add</b> &mdash; and nothing new is armed on Tuesday in any case.</p>
+<p class="note"><strong>Their stock news, with the items that land on names we hold or follow first.</strong> <b>Angel One&rsquo;s F&amp;O average daily turnover reached a 29-month high, up 13.7% month on month, with commodity turnover at a record</b> &mdash; ANGELONE is held in all three accounts and is modestly under water; <b>the operating news is favourable and it changes nothing about the stop, which is where the risk actually lives.</b> <b>Aether announced a joint venture with BASF</b> &mdash; AETHER is on the pass list. <b>Dr Reddy&rsquo;s had two Denosumab biosimilars approved</b>, and DRREDDY closed Monday at its 52-week high. <b>Galaxy Surfactants considers a stock split on 10 December.</b> Elsewhere: Indian Oil &#8377;16,649 crore; Poonawalla Fincorp a &#8377;3,000 crore QIP at &#8377;480; KPI Green &#8377;362 crore of warrants at &#8377;331.85; Adani Ports&ndash;Karanja &#8377;682.01 crore; Zydus transdermal clearance with nil observations; Vodafone Idea&rsquo;s spectrum payment extended three months; Neuland &#8377;149 crore of state subsidy; JK Cement&rsquo;s Vizianagaram line live; Oswal Pumps &#8377;234 crore from MSEDCL; GE Vernova&rsquo;s HVDC valve plant, output by April 2027; Saatvik Green 200 MW; Venus Remedies into the PRIP scheme; <b>Corona Remedies a &#8377;256 crore block to HDFC Mutual Fund</b>; H.G. Infra lowest bidder on a Madhya Pradesh REC package; Lemon Tree&rsquo;s Aurika Naldehra; Glenmark a $6.6 million US antitrust settlement.</p>
+<p class="note"><strong>And the standing disagreement, now in its seventh session.</strong> They date the Confirmed Uptrend from <b>15 October</b>; our own board dates the follow-through from <b>5 November</b>. <b>Same status, same distribution count, different age by about three weeks.</b> Written down rather than reconciled, because it is the date the follow-through gate reads and it has never been settled.</p><footer>Written by hand the evening before, against that evening's build and a live read of the brokers. Also a section of <a href="2026-12-08.html#pre-session-read">the day's report</a>.</footer></div></body></html>

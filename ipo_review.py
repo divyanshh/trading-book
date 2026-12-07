@@ -11782,6 +11782,576 @@ FOOTNOTE_DEC_07_0930 = (
 )
 
 
+def _for_dec_08():
+    """8 December, written on Monday 7 December's close.
+
+    The first page in four sessions built on numbers read the same day. The
+    whole of the 7 December page was Friday's grey market carried forward,
+    because the grey market does not trade over a weekend. Monday it does: the
+    investorgain board was read at **7-Dec 16:02** and the live subscription
+    board at **7-Dec 16:40**, and both are stamped on every card below.
+
+    The premiums moved, and mostly downward, which is the reason the stale page
+    had to be replaced rather than re-dated.
+    """
+    (
+        foodlink,
+        matangi_p,
+        monomark,
+        swara,
+        encube_p,
+        integris_p,
+        tmc_p,
+        travelstack_p,
+        balajee_p,
+        gvf_p,
+        mehta_p,
+        milestone_p,
+        mahanadi,
+        siddhivinayak,
+    ) = _for_dec_07()
+
+    _read = (
+        " <b>Read 7 Dec: premium 16:02, book 16:40.</b>"
+    )
+
+    # ---- Encube: closed on the 7th at 85.86x. The call was dropped at 0.77x.
+    encube = replace(
+        encube_p,
+        call="CLOSED 7 December at 85.86x — the DROP was wrong, and it was wrong because a number was never read",
+        tone="fail",
+        book="final 85.86x — QIB 237.95x · NII 66.10x · retail 8.13x",
+        gmp="₹233 (7-Dec 16:02)",
+        gmp_pct=35.46,
+        expected="~+32.9%",
+        horizon="nothing to do — the book is shut and no application was made",
+        flags=(
+            ("final book 85.86x — the issue was covered 85 times over", "pass"),
+            ("QIB 237.95x — institutions took it", "pass"),
+            ("⚠ dropped on a day-1 0.77x that was never refreshed", "fail"),
+            ("⚠ the day-2 book was never read — that is the whole error", "fail"),
+            ("premium ₹233 = 35.46% → ~+32.9% after the haircut", "pass"),
+            ("100% offer for sale — the company receives nothing", "warn"),
+        ),
+        note=(
+            "<strong>&#9888; This is the page's own error and it is written here in full "
+            "rather than quietly dropped.</strong> The rule set on Thursday was <b>under 1x on "
+            "Monday morning and the call is dropped</b>. On Monday the only figure in hand was "
+            "the <b>day-1 0.77x</b>, so the call was dropped. The book then closed on 7 December "
+            "at <b>85.86x</b> &mdash; QIB <b>237.95x</b>, NII <b>66.10x</b>, retail <b>8.13x</b> "
+            "&mdash; with a premium of <b>&#8377;233 (35.46%, ~+32.9% after the haircut)</b>, the "
+            "largest on this board by a factor of three. "
+            "<strong>The rule was not wrong. The input was missing.</strong> A day-1 book on a "
+            "three-day issue is close to meaningless &mdash; retail and institutions both arrive "
+            "on the last day, and 0.77x on day 1 is an ordinary day-1 reading, not a failure to "
+            "fill. Treating it as the deciding figure because it was the only figure available "
+            "is the mistake, and it is a different mistake from applying the rule badly: "
+            "<b>the page let a missing read make the decision</b>. "
+            "<strong>What changes:</strong> on a multi-day book-built issue the decision is taken "
+            "on the <b>last-day book</b>, and if that figure has not been read then the honest "
+            "output is <b>&quot;not decided, figure missing&quot;</b> &mdash; never a drop "
+            "dressed up as a judgement. Nothing was applied for, so this costs nothing but the "
+            "record; the record is the point." + _read
+        ),
+    )
+
+    # ---- Integris: closes 8 December. QIB effectively absent on the penultimate day.
+    integris = replace(
+        integris_p,
+        call="SKIP — closes today; ~+2.1% before the haircut is below zero after it, and QIB is at 0.01x with one day left",
+        tone="fail",
+        dates="opened 4 Dec · closes 8 Dec · allotment 9 Dec · listing 11 Dec",
+        book="0.22x at 7-Dec 16:40 — QIB 0.01x · NII 0.29x · retail 0.77x",
+        gmp="₹10 (7-Dec 16:02)",
+        gmp_pct=2.11,
+        expected="~&minus;0.5%",
+        horizon="none — there is no expected listing gain to hold or sell",
+        apply_as="nothing",
+        flags=(
+            ("⚠ QIB 0.01x on the penultimate day — institutions have not shown up", "fail"),
+            ("premium ₹10 = 2.11% → ~&minus;0.5% after the haircut", "fail"),
+            ("⚠ normalised P/E ~46.9x against a 17.50x headline", "fail"),
+            ("FY26 PAT ₹291.65 Cr includes a ₹239.62 Cr deemed-disposal gain", "fail"),
+            ("RoNW 7.47% against peers at 10.57–12.00%", "warn"),
+            ("OFS is ~46% of the issue — the company gets none of it", "warn"),
+            ("traded goods are 83.5% of FY26 revenue", "warn"),
+            ("debt down ₹1,729 Cr → ₹832 Cr; D/E 0.36x", "pass"),
+        ),
+        note=(
+            "<strong>SKIP, and the last day's book is the reason it is now a firm SKIP rather "
+            "than a lean one.</strong> At <b>7-Dec 16:40 the issue was 0.22x</b> with <b>QIB at "
+            "0.01x</b> &mdash; on the second of three days, the institutional book is empty. "
+            "<strong>The valuation is the case against it.</strong> The headline P/E of "
+            "<b>17.50x</b> is computed on an FY26 PAT of <b>&#8377;291.65 Cr</b> that contains a "
+            "<b>&#8377;239.62 Cr deemed-disposal gain</b> &mdash; a non-cash accounting entry "
+            "booked when the Lifeline businesses moved from associates to subsidiaries. Strip it "
+            "and adjusted PAT is <b>&#8377;122.15 Cr</b>, which puts the real multiple at "
+            "<b>~46.9x</b> against an RHP peer average of <b>43.81x</b>. The business is growing "
+            "&mdash; revenue &#8377;1,553 Cr &rarr; &#8377;1,902 Cr &rarr; &#8377;2,579 Cr &mdash; "
+            "but <b>83.5% of FY26 revenue is traded goods</b>, which is distribution margin, not "
+            "manufacturing margin, and <b>RoNW is 7.47% against peers at 10.57&ndash;12.00%</b>. "
+            "<b>&#8377;509.85 Cr &mdash; about 85% of the fresh issue &mdash; repays borrowings</b>, "
+            "and a further <b>~46% of the whole issue is Evercure selling down</b>. "
+            "<strong>Allotment arithmetic, for completeness:</strong> retail is ~35% of "
+            "&#8377;1,112.60 Cr = <b>~&#8377;389 Cr</b>, which at a &#8377;14,663 lot is about "
+            "<b>265,600 lots</b>. At the 0.77x retail reading there are fewer applications than "
+            "lots, so allotment would be near-certain &mdash; <b>which is exactly the wrong "
+            "reason to apply.</b>" + _read
+        ),
+    )
+
+    # ---- TMC: closes 8 December.
+    tmc = replace(
+        tmc_p,
+        call="SKIP — closes today; ~+1.9% is inside the haircut's own error and QIB is at 0.00x",
+        tone="fail",
+        dates="opened 4 Dec · closes 8 Dec · allotment 9 Dec · listing 11 Dec",
+        book="0.54x at 7-Dec 16:40 — QIB 0.00x · NII 0.67x · retail 1.90x",
+        gmp="₹29 (7-Dec 16:02)",
+        gmp_pct=4.52,
+        expected="~+1.9%",
+        horizon="none at this premium",
+        apply_as="nothing",
+        flags=(
+            ("⚠ QIB 0.00x with one day left — not a single institutional bid", "fail"),
+            ("premium ₹29 = 4.52% → ~+1.9% after the haircut — inside the error", "fail"),
+            ("45.7x FY26 earnings against a 40.21x peer average", "warn"),
+            ("order book ₹1,063.77 Cr, 87.87% railway-linked", "warn"),
+            ("negative operating cash flow in FY26 and Q1FY27", "fail"),
+            ("working capital days 24 → 136", "fail"),
+            ("EBITDA margin 9% → 32%; revenue +53.57% in FY26", "pass"),
+            ("entirely fresh issue — no promoter selling", "pass"),
+        ),
+        note=(
+            "<strong>SKIP, unchanged, and now with the book to say it with.</strong> At "
+            "<b>7-Dec 16:40 the issue was 0.54x with QIB at 0.00x</b> &mdash; on the penultimate "
+            "day of a &#8377;550 Cr mainboard issue, <b>not one institutional bid has been "
+            "entered</b>. Retail at 1.90x is carrying the book alone. "
+            "<strong>The business reads better than the book does</strong>, which is why this is "
+            "a SKIP and not an AVOID: revenue grew <b>53.57%</b> in FY26 to "
+            "&#8377;417.24 Cr, PAT &#8377;95.71 Cr, EBITDA margin from <b>9% to 32%</b>, average "
+            "transformer size 3.78 &rarr; 4.46 &rarr; <b>7.54 MVA</b>, and the order book is "
+            "<b>&#8377;1,063.77 Cr &mdash; about 2.55x FY26 revenue</b>. The issue is "
+            "<b>entirely fresh</b>; nobody is selling. "
+            "<strong>Against it:</strong> <b>87.87% of that order book is railway-linked</b> and "
+            "the top ten customers are 74.65% of revenue; working capital days went from "
+            "<b>24 to 136</b>; <b>operating cash flow was negative in FY26 and again in "
+            "Q1FY27</b>; and the Q1FY27 headline loss, though a one-off &#8377;40.54 Cr non-cash "
+            "CCPS charge, sits on a 5.8x capacity expansion still to be executed. At "
+            "<b>45.7x FY26 earnings against a 40.21x peer average</b> the growth is already in "
+            "the price. <b>Brokerage &quot;subscribe&quot; is not a signal</b>, and Sushil "
+            "Finance in any case reads NEUTRAL. "
+            "<strong>Arithmetic:</strong> retail ~35% of &#8377;550 Cr = <b>~&#8377;192.5 Cr</b>, "
+            "about <b>130,400 lots</b> at &#8377;14,766. Retail at 1.90x implies odds near "
+            "<b>one in two</b> &mdash; good odds on a trade with no expected gain is still no "
+            "trade." + _read
+        ),
+    )
+
+    # ---- Travelstack: closes 8 December, zero premium.
+    travelstack = replace(
+        travelstack_p,
+        call="AVOID — closes today with no premium at all, on a profit that is a tax credit",
+        tone="fail",
+        dates="opened 4 Dec · closes 8 Dec · allotment 9 Dec · listing 11 Dec",
+        book="0.26x at 7-Dec 16:40 — QIB 0.39x · NII 0.02x · retail 0.24x",
+        gmp="nil (7-Dec 16:02)",
+        gmp_pct=0.0,
+        expected="~&minus;6.6%",
+        horizon="none",
+        apply_as="nothing",
+        flags=(
+            ("premium nil — the measured zero-premium outcome is &minus;6.6%", "fail"),
+            ("⚠ FY26 PAT ₹43.16 Cr on PBT of ₹5.61 Cr — a ₹37.54 Cr deferred tax credit", "fail"),
+            ("⚠ operating cash flow negative in FY24, FY25, FY26 and Q1FY27", "fail"),
+            ("~63.8x reported FY26 PAT; ~129.6x the company's own adjusted PAT", "fail"),
+            ("~70% of the issue is offer for sale", "fail"),
+            ("retail 0.24x on the penultimate day", "fail"),
+            ("the RHP names no comparable listed peer, in India or anywhere", "warn"),
+            ("revenue ₹547.77 Cr → ₹716.35 Cr → ₹968.12 Cr; 528 corporate clients", "pass"),
+        ),
+        note=(
+            "<strong>Downgraded from SKIP to AVOID, and the downgrade is on the accounts, not "
+            "the premium.</strong> The premium being nil only removes the one reason anyone was "
+            "still looking. "
+            "<strong>FY26 PAT of &#8377;43.16 Cr is not operating profit.</strong> Profit "
+            "<em>before</em> tax was <b>&#8377;5.61 Cr</b>; the rest is a <b>&#8377;37.54 Cr "
+            "one-time deferred tax credit</b>. On the reported figure the issue is "
+            "<b>~63.8x</b>; on the company's own adjusted PAT it is <b>~129.6x</b>; on FY26 "
+            "pre-tax profit it is <b>~491x</b>; on annualised Q1FY27, <b>~233x</b>. "
+            "<b>Operating cash flow was negative in FY24, FY25, FY26 and Q1FY27</b> &mdash; every "
+            "period disclosed. And the headline revenue is a <b>gross</b> figure under a "
+            "principal model: the net take was <b>&#8377;177.5 Cr</b>, about 17% of bookings. "
+            "<strong>The business is real</strong> &mdash; TravelPlus bookings doubled from "
+            "&#8377;396.5 Cr to &#8377;806.8 Cr, clients spending over &#8377;1 Cr a year went "
+            "from 51 to 143, retention runs 141&ndash;201% &mdash; but <b>~70% of the issue is "
+            "existing holders selling</b>, the RHP names <b>no comparable listed peer anywhere "
+            "in the world</b>, and at <b>7-Dec 16:40 the book was 0.26x with retail at "
+            "0.24x</b> on the second of three days. "
+            "<strong>Odds, and why they do not help:</strong> retail is only 10% of this issue "
+            "(&#8377;66.3 Cr, about <b>44,500 lots</b> at &#8377;14,875) but at 0.24x there are "
+            "far fewer applicants than lots, so <b>everyone who applies is allotted</b> &mdash; "
+            "into a zero-premium listing whose measured average is <b>&minus;6.6%</b>." + _read
+        ),
+    )
+
+    # ---- Gujarat Victory Forging: day 2 of 3.
+    gvf = replace(
+        gvf_p,
+        call="APPLY, conditionally — the cheapest issue on the board at ~20.6x, but only if the retail book clears 1x before bidding shuts on the 9th",
+        tone="warn",
+        dates="opened 7 Dec · closes 9 Dec · allotment 10 Dec · listing 14 Dec",
+        book="0.66x at 7-Dec 16:40 — QIB 0.72x · NII 0.99x · retail 0.48x",
+        gmp="₹13 (7-Dec 16:02)",
+        gmp_pct=8.55,
+        expected="~+6.0%",
+        apply_as="retail, one lot — 98 shares ≈ ₹14,896; nothing larger",
+        horizon="listing-day sell",
+        flags=(
+            ("~20.6x FY26 diluted EPS — the cheapest multiple on this board", "pass"),
+            ("FY26 PAT ₹49.92 Cr, +145%; revenue ₹834.10 Cr, +36%", "pass"),
+            ("PAT CAGR 122%, EBITDA CAGR 89.9% over FY24–FY26", "pass"),
+            ("QIB 0.72x on day 1 — institutions are at least present", "pass"),
+            ("premium ₹13 = 8.55% → ~+6.0% after the haircut", "pass"),
+            ("⚠ premium has eased ₹19 → ₹15 → ₹13 in four days", "warn"),
+            ("⚠ 65% of the issue is the promoter selling down", "fail"),
+            ("⚠ retail only 0.48x after day 1", "warn"),
+        ),
+        note=(
+            "<strong>The one issue on this board where the arithmetic argues for applying.</strong> "
+            "FY26 PAT <b>&#8377;49.92 Cr, up 145%</b>, on revenue <b>&#8377;834.10 Cr, up 36%</b>, "
+            "priced at <b>~20.6x FY26 diluted EPS of &#8377;7.39</b> (22.6x on post-issue "
+            "capital). Every other mainboard name on this page is at 42x or more. Three-year "
+            "CAGRs: revenue <b>26.4%</b>, EBITDA <b>89.9%</b>, PAT <b>122%</b>, with operating "
+            "margins above its one listed peer. Anchors took <b>&#8377;84.36 Cr</b>, and at "
+            "<b>7-Dec 16:40 QIB was 0.72x and NII 0.99x on day 1</b> &mdash; a genuinely "
+            "different shape from the three issues closing today, where QIB is at 0.00x and "
+            "0.01x. "
+            "<strong>The condition, and it is a real one:</strong> <b>retail is only 0.48x</b>, "
+            "and the premium has eased every day it has been read &mdash; &#8377;19 on 4 Dec, "
+            "&#8377;15, now <b>&#8377;13 (8.55%, ~+6.0% after the haircut)</b>. A premium that "
+            "falls while the book fills is the market repricing enthusiasm, so the decision is "
+            "taken on <b>the book, on the 9th, not on the premium</b>. <b>If the issue is not "
+            "through 1x overall by the close of the 9th, do not apply</b> &mdash; and this time "
+            "the figure gets read, which is the whole lesson of the Encube card above. "
+            "<strong>Against it, unchanged:</strong> <b>&#8377;182.40 Cr of the &#8377;281.20 Cr "
+            "&mdash; 65% &mdash; is the promoter selling down</b>, and only &#8377;98.80 Cr "
+            "reaches the company. "
+            "<strong>Arithmetic:</strong> retail ~35% of &#8377;281.20 Cr = <b>~&#8377;98.4 Cr</b>, "
+            "about <b>66,100 lots</b> at &#8377;14,896. At the day-1 0.48x reading every "
+            "applicant is allotted; even at a final 3x, odds are about <b>one in three</b> for a "
+            "single lot. <b>One lot, listing-day sell, nothing larger</b> &mdash; a +6% "
+            "expectation does not earn an sHNI application." + _read
+        ),
+    )
+
+    # ---- Mehta Hitech: opens 8 December. The only real premium among the openers.
+    mehta = replace(
+        mehta_p,
+        call="APPLY — opens today; the only issue on the board with a premium that survives the haircut with room to spare",
+        tone="pass",
+        dates="opens 8 Dec · closes 10 Dec · allotment 11 Dec · listing 15 Dec",
+        book="opens today — the first real figure is this evening's day-1 close",
+        gmp="₹28.5 (7-Dec 16:02)",
+        gmp_pct=11.88,
+        expected="~+9.3%",
+        apply_as="retail, one lot — 60 shares ≈ ₹14,400",
+        horizon="listing-day sell; no case for holding this one",
+        flags=(
+            ("premium ₹28.5 = 11.88% → ~+9.3% after the haircut — the best on the board", "pass"),
+            ("premium rising: ₹24 (2 Dec) → ₹26 (7 Dec morning) → ₹28.5 (7 Dec 16:02)", "pass"),
+            ("100% fresh issue — no OFS, the company receives all ₹153.50 Cr", "pass"),
+            ("RoNW ~17.4%", "pass"),
+            ("⚠ FY26 profit FELL — this is priced at 35–48x a down year", "fail"),
+            ("⚠ promoter group drops 95.16% → 69.85%", "warn"),
+            ("⚠ small issue, Beeline Capital as lead manager", "warn"),
+            ("P/E disputed: ~48.2x on one base, ~34.7x on FY26 EPS ₹6.91", "warn"),
+        ),
+        note=(
+            "<strong>The one APPLY among today's openers, and it is an apply on the premium, "
+            "not on the business.</strong> That distinction is the whole card. "
+            "<strong>The premium is the case.</strong> <b>&#8377;28.5 = 11.88%, ~+9.3% after the "
+            "2.6-point haircut</b> &mdash; comfortably the widest margin on the board, and the "
+            "only one on this page where the expected gain is larger than the spread around the "
+            "haircut. It has also been <b>rising while every other premium on the board fell</b>: "
+            "&#8377;24 on 2 Dec, &#8377;26 on the morning of the 7th, &#8377;28.5 at 16:02. A "
+            "premium moving the opposite way to its board is the one grey-market reading worth "
+            "paying attention to. "
+            "<strong>The structure is clean.</strong> <b>100% fresh &mdash; &#8377;153.50 Cr, no "
+            "offer for sale</b>, so every rupee reaches the company; RoNW ~17.4%; "
+            "&#8377;14,400 is the smallest minimum application on the page. "
+            "<strong>Against it, and this is why the horizon is listing-day and nothing "
+            "longer:</strong> <b>FY26 profit fell</b>, and the issue is priced at somewhere "
+            "between <b>34.7x and 48.2x</b> that lower figure depending on which base is used "
+            "&mdash; the consolidated and restated figures disagree and <b>the page does not "
+            "pretend to have resolved it</b>. The promoter group goes from <b>95.16% to "
+            "69.85%</b>, a new factory is a use of funds rather than a completed asset, and the "
+            "lead manager is <b>Beeline Capital</b>, a small-issue house. "
+            "<strong>Arithmetic:</strong> retail ~35% of &#8377;153.50 Cr = <b>~&#8377;53.7 Cr</b>, "
+            "about <b>37,300 lots</b> at &#8377;14,400. On a &#8377;153 Cr issue with a visible "
+            "premium, retail at 15&ndash;25x is the usual shape, which puts single-lot odds at "
+            "roughly <b>one in four to one in six</b>. <b>One lot, retail, sell on listing.</b> "
+            "The expected gain is ~&#8377;1,340 on an application of &#8377;14,400, at perhaps "
+            "one chance in five of being allotted at all &mdash; which is what an IPO application "
+            "actually is, and is the reason it is one lot and not an sHNI ticket." + _read
+        ),
+    )
+
+    # ---- Milestone Gears: opens 8 December, premium collapsed.
+    milestone = replace(
+        milestone_p,
+        call="SKIP — opens today, and the premium has collapsed from 9.01% to 2.03% in two sessions, which is below zero after the haircut",
+        tone="fail",
+        dates="opens 8 Dec · closes 10 Dec · allotment 11 Dec · listing 15 Dec",
+        book="opens today — anchors were placed 7 December",
+        gmp="₹4.5 (7-Dec 16:02)",
+        gmp_pct=2.03,
+        expected="~&minus;0.6%",
+        apply_as="nothing",
+        horizon="none",
+        flags=(
+            ("⚠ premium collapsed ₹20 → ₹10 → ₹4.5 — 9.01% to 2.03% in two sessions", "fail"),
+            ("~&minus;0.6% after the haircut — no expected listing gain", "fail"),
+            ("⚠ 59.68x pre-issue / 42.13x post-issue earnings at the upper band", "fail"),
+            ("⚠ ₹282.19 Cr of a ₹326.42 Cr machinery package is still uncontracted", "fail"),
+            ("completion target is June 2028 on equipment not yet ordered", "fail"),
+            ("₹175 Cr of the ₹975 Cr is OFS; promoter selling up to ₹70.9 Cr", "warn"),
+            ("peers span 48.34x to 198.16x — the comparison proves nothing", "warn"),
+            ("fresh ₹800 Cr for debt repayment and capacity", "pass"),
+        ),
+        note=(
+            "<strong>SKIP, upgraded in conviction from Friday's LEAN SKIP, because the premium "
+            "has collapsed.</strong> It read &#8377;20 on 4 December (9.01%), &#8377;10 on "
+            "Sunday's carried-forward figures, and <b>&#8377;4.5 &mdash; 2.03% &mdash; at 7-Dec "
+            "16:02</b>, which is <b>~&minus;0.6% after the haircut</b>. The issue opens today "
+            "with no expected listing gain at all. "
+            "<strong>And the use of funds has not improved.</strong> Of a "
+            "&#8377;326.42 Cr project, <b>&#8377;282.19 Cr of machinery is still not "
+            "contracted</b> against a <b>June 2028</b> completion target &mdash; 86% of the "
+            "expansion the fresh money is being raised for has not been ordered from anyone. At "
+            "the upper band this is <b>59.68x pre-issue and 42.13x post-issue earnings</b>. The "
+            "RHP's own peer set runs from <b>Shanthi Gears at 48.34x to Ramkrishna Forgings at "
+            "198.16x</b>, a spread so wide it establishes nothing. "
+            "<b>&#8377;175 Cr of the &#8377;975 Cr is offer for sale</b>, with the promoter "
+            "selling up to &#8377;70.9 Cr. "
+            "<strong>Arithmetic, for the record:</strong> retail ~35% of &#8377;975 Cr = "
+            "<b>~&#8377;341 Cr</b>, about <b>229,400 lots</b> at &#8377;14,874 &mdash; allotment "
+            "would be easy, into a listing with no expected gain. <b>Apply-as: nothing.</b>" + _read
+        ),
+    )
+
+    # ---- InCred: opens 9 December. Best business, thinnest premium.
+    incred = replace(
+        milestone_p,
+        name="InCred Holdings",
+        call="WATCH — opens 9 December; the best business on this board and the thinnest premium on it, which is the whole problem",
+        tone="warn",
+        dates="opens 9 Dec · closes 11 Dec · allotment 14 Dec · listing 16 Dec",
+        band="₹123–130 · lot 115 ≈ ₹14,950",
+        size="₹1,494.05 Cr",
+        split="fresh ₹750 Cr + OFS ₹744.05 Cr (49.8% OFS)",
+        book="not open — bidding 9–11 December",
+        gmp="₹2.5 (7-Dec 16:02)",
+        gmp_pct=1.92,
+        expected="~&minus;0.7%",
+        apply_as="nothing yet — the day-2 book decides, and it will be read",
+        horizon="if it is taken at all, this is the one name on the board with a hold case",
+        stats=(
+            ("AUM", "₹18,099 Cr at Sep-26, from ₹15,881 Cr at Mar-26 — 32.55% CAGR FY24–FY26"),
+            ("FY26", "revenue ₹2,549.93 Cr · PAT ₹415.73 Cr · net worth ₹4,348.98 Cr"),
+            ("H1FY27", "revenue ₹1,607.45 Cr · PAT ₹320.50 Cr, up 65% · ROE 14.2% annualised"),
+            ("asset quality", "gross Stage 3 1.93% · net Stage 3 0.64% · CRAR 24% · CRISIL AA−"),
+            ("reach", "178 branches in 169 cities · 622,150 active customers"),
+            ("grey market", "₹2.5 = 1.92% → ~−0.7% after the haircut (7-Dec 16:02)"),
+        ),
+        flags=(
+            ("AUM ₹18,099 Cr, +31% YoY; NIM ~10%", "pass"),
+            ("net Stage 3 just 0.64%, CRAR 24%, CRISIL AA−", "pass"),
+            ("second fastest-growing diversified NBFC by PAT and AUM CAGR — CRISIL", "pass"),
+            ("⚠ the 14.77x headline is annualised H1FY27 — on FY26 PAT it is ~22.8x", "fail"),
+            ("⚠ margin compression: PAT/revenue 24.3% → 19.9% → 16.3%", "warn"),
+            ("premium ₹2.5 = 1.92% → ~&minus;0.7% after the haircut", "fail"),
+            ("RoNW 10.20% against Bajaj Finance at 18.05%", "warn"),
+            ("49.8% of the issue is offer for sale", "warn"),
+        ),
+        note=(
+            "<strong>The best business on this board, and it is the one the grey market wants "
+            "least.</strong> AUM <b>&#8377;18,099 Cr</b> at September, up 31% year on year, "
+            "growing at a <b>32.55% CAGR</b> since FY24; <b>NIM around 10%</b>; <b>net Stage 3 "
+            "of 0.64%</b> and <b>CRAR 24%</b> on a <b>CRISIL AA&minus;</b> rating; 178 branches, "
+            "622,150 customers. CRISIL ranks it the <b>second fastest-growing diversified "
+            "NBFC</b> by PAT and AUM CAGR over FY24&ndash;FY26. H1FY27 PAT was up <b>65%</b> at "
+            "a <b>14.2% annualised ROE</b>. "
+            "<strong>&#9888; The quoted P/E needs correcting before anyone uses it.</strong> The "
+            "<b>14.77x</b> figure doing the rounds is computed on <b>annualised H1FY27</b> "
+            "earnings. On <b>FY26 PAT of &#8377;415.73 Cr</b> against a post-issue market "
+            "capitalisation of <b>~&#8377;9,474 Cr</b>, the multiple is <b>~22.8x</b>. Still not "
+            "expensive for this asset quality &mdash; but it is not 14.77x, and a page that "
+            "repeated 14.77x without saying what it was annualised from would be passing on "
+            "someone else's arithmetic. "
+            "<strong>Against it:</strong> <b>margin is compressing</b> &mdash; PAT as a share of "
+            "revenue went <b>24.3% &rarr; 19.9% &rarr; 16.3%</b> across FY24&ndash;FY26 (back to "
+            "19.9% in H1FY27), and ROA on AUM slid <b>4.09% &rarr; 3.45% &rarr; 2.92%</b>. "
+            "<b>RoNW is 10.20% against Bajaj Finance at 18.05%</b>, and <b>49.8% of the issue is "
+            "existing holders selling</b>. The premium is <b>&#8377;2.5 &mdash; 1.92%, "
+            "~&minus;0.7% after the haircut</b>. "
+            "<strong>So: WATCH.</strong> A thin premium on a good business is a different animal "
+            "from a thin premium on a bad one &mdash; it is the only name on this board where "
+            "being allotted and <em>holding</em> is a coherent plan rather than a consolation. "
+            "<b>The decision is taken on the day-2 book, on the 10th, and that figure will be "
+            "read.</b> "
+            "<strong>Arithmetic:</strong> retail is 35% of &#8377;1,494.05 Cr = "
+            "<b>~&#8377;523 Cr</b>, about <b>349,800 lots</b> at &#8377;14,950 &mdash; the "
+            "largest retail pool on the page by some distance, so allotment will not be the "
+            "constraint. The decision is whether to want it." + _read
+        ),
+    )
+
+    matangi = replace(
+        matangi_p,
+        call="LISTS TODAY — allotted 4 Dec; the BUY stands as made and there is nothing left to decide",
+        gmp="₹13 (7-Dec 16:02)",
+        gmp_pct=7.56,
+        expected="~+5.0%",
+        stats=tuple(
+            ("grey market", "₹13 = 7.56% → ~+5.0% after the haircut (7-Dec 16:02), down from ₹30 on 4 Dec")
+            if k == "grey market"
+            else (k, v)
+            for k, v in matangi_p.stats
+        ),
+        note=(
+            "<strong>Lists today. The application is in and the BUY stands as made.</strong> "
+            "What has changed since Friday is the premium: <b>&#8377;30 on 4 December is "
+            "&#8377;13 at 7-Dec 16:02</b> &mdash; 7.56%, <b>~+5.0% after the haircut</b>, down "
+            "from ~+14.8%. That is a material cut in the expected listing and it is stated here "
+            "rather than left as Friday's number. <b>The contested final book &mdash; 93.86x "
+            "intraday against 218.26x post-close &mdash; is still not settled, and is still not "
+            "settled here.</b> Sell on listing as planned; the grade goes on the page once it "
+            "prints." + _read
+        ),
+    )
+
+    balajee = replace(
+        balajee_p,
+        call="CLOSES TODAY — SKIP stood throughout; no grey market ever appeared",
+        book="closes today — no book figure was read on day 1 or day 2, and none is invented",
+        note=(
+            "<strong>8 December: the book shuts today and the SKIP stood from the first "
+            "card.</strong> There was <b>never a grey market on either board</b>, the minimum "
+            "application is <b>&#8377;2.73 lakh</b>, and a company incorporated in March 2025 is "
+            "still presenting FY24 accounts. <b>No subscription figure was read on any day of "
+            "this book, and none is invented here.</b> Apply-as: nothing."
+        ),
+    )
+
+    return [
+        encube,
+        mehta,
+        gvf,
+        incred,
+        milestone,
+        tmc,
+        integris,
+        travelstack,
+        matangi,
+        balajee,
+        monomark,
+        swara,
+        foodlink,
+        mahanadi,
+        siddhivinayak,
+    ]
+
+
+IPOS_2026_12_08 = _for_dec_08()
+
+LEAD_DEC_08 = (
+    "<strong>8 December &mdash; written on Monday 7 December's close, from numbers read that "
+    "afternoon.</strong> <b>The premiums were read at 7-Dec 16:02 and the live subscription "
+    "board at 7-Dec 16:40.</b> That matters, because every figure on the 7 December page was "
+    "Friday's grey market carried over a weekend that does not trade. <b>Monday it traded, and "
+    "it mostly went down.</b> "
+    "<strong>&#9888; Start with the error. Encube Ethicals closed on 7 December at 85.86x</strong> "
+    "&mdash; QIB <b>237.95x</b>, retail 8.13x, premium <b>&#8377;233 (~+32.9% after the "
+    "haircut)</b>, the largest on this board by a factor of three. <b>This page dropped it</b>, "
+    "on a day-1 book of 0.77x that was never refreshed. The rule was sound; <b>the input was "
+    "missing, and the page let a missing read make the decision</b>. Nothing was applied for, so "
+    "it cost only the record &mdash; and it is written on the card in full. <b>From today: on a "
+    "multi-day book the call is taken on the last-day figure, and if that figure has not been "
+    "read the output is &quot;not decided&quot;, never a drop.</b> "
+    "<strong>Two issues open today.</strong> <b>Mehta Hitech is the one APPLY</b> &mdash; "
+    "&#8377;28.5 = 11.88%, <b>~+9.3% after the haircut</b>, the only premium on the board wider "
+    "than the error around the haircut, and the only one that <em>rose</em> while the rest fell. "
+    "100% fresh issue, &#8377;14,400 a lot, retail, one lot, listing-day sell &mdash; and priced "
+    "at 35&ndash;48x a year in which profit <em>fell</em>, which is why nothing longer. "
+    "<b>Milestone Gears is a SKIP</b>: the premium collapsed from 9.01% to <b>2.03%</b> in two "
+    "sessions, which is <b>below zero after the haircut</b>, and &#8377;282.19 Cr of a "
+    "&#8377;326.42 Cr machinery package is still uncontracted. "
+    "<strong>&#9888; Three issues close today, and on all three the institutional book is "
+    "effectively empty.</strong> At 16:40 on the penultimate day: <b>TMC Transformers QIB "
+    "0.00x</b>, <b>Integris Medtech QIB 0.01x</b>, <b>Travelstack QIB 0.39x</b>. All three are "
+    "SKIP or worse. <b>Travelstack is downgraded to AVOID</b> &mdash; nil premium, and an FY26 "
+    "&quot;profit&quot; of &#8377;43.16 Cr that is a <b>&#8377;37.54 Cr deferred tax credit</b> "
+    "on pre-tax profit of &#8377;5.61 Cr, with operating cash flow negative in every period "
+    "disclosed. <b>Integris</b> carries a <b>~46.9x normalised multiple against its 17.50x "
+    "headline</b>, the gap being a &#8377;239.62 Cr non-cash deemed-disposal gain. "
+    "<strong>Gujarat Victory Forging is the conditional APPLY</strong> &mdash; day 2 of 3, "
+    "<b>~20.6x FY26 earnings</b> against 42x-and-up for everything else here, FY26 PAT +145%, "
+    "QIB already 0.72x. <b>Condition: the book must be through 1x at the close of the 9th</b>, "
+    "and this time that figure gets read. Against it, 65% of the issue is the promoter selling. "
+    "<strong>InCred Holdings opens on the 9th</strong> &mdash; WATCH. The best business on the "
+    "board (AUM &#8377;18,099 Cr, net Stage 3 0.64%, CRAR 24%) and the thinnest premium on it "
+    "(1.92%, <b>~&minus;0.7% after the haircut</b>). <b>&#9888; Its widely-quoted 14.77x P/E is "
+    "annualised H1FY27; on FY26 earnings it is ~22.8x.</b> "
+    "<strong>Matangi lists today</strong> &mdash; BUY as made, but the premium has fallen from "
+    "&#8377;30 to &#8377;13 since Friday and the expected listing is now ~+5.0%, not ~+14.8%. "
+    "<strong>&#9888; The auto-generated IPO board above is empty again &mdash; its source has "
+    "restructured and the parser now returns no mainboard table at all. Every issue on this "
+    "page was researched by hand.</strong>"
+)
+
+FOOTNOTE_DEC_08 = (
+    "<strong>Sources and times &mdash; read this before any figure on the page.</strong> "
+    "Premiums are <a href=\"https://www.investorgain.com/report/live-ipo-gmp/331/\">investorgain's "
+    "live GMP board</a>, every row stamped <b>7-Dec 16:02</b>. Subscription figures are "
+    "<a href=\"https://www.investorgain.com/report/ipo-subscription-live/333/ipo/\">investorgain's "
+    "live subscription board</a> at <b>7-Dec 16:40</b>. Issue structures, bands, lots, anchor "
+    "books and financials are from the RHP summaries at "
+    "<a href=\"https://www.chittorgarh.com/ipo/milestone-gears-ipo/2799/\">Milestone Gears</a>, "
+    "<a href=\"https://www.chittorgarh.com/ipo/mehta-hitech-ipo/2833/\">Mehta Hitech</a>, "
+    "<a href=\"https://www.chittorgarh.com/ipo/gujarat-victory-forging-ipo/2975/\">Gujarat Victory "
+    "Forging</a>, <a href=\"https://www.chittorgarh.com/ipo/incred-holdings-ipo/2797/\">InCred "
+    "Holdings</a> and <a href=\"https://www.chittorgarh.com/ipo/travelstack-tech-ipo/2811/\">"
+    "Travelstack Tech</a>, with broker notes from "
+    "<a href=\"https://www.sushilfinance.com/blogs/IPO-Note/Integris-Medtech-Limited-IPO\">Sushil "
+    "Finance on Integris</a>, "
+    "<a href=\"https://www.sushilfinance.com/blogs/IPO-Note/TMC-Transformers-India-Limited-IPO\">"
+    "Sushil Finance on TMC</a> and "
+    "<a href=\"https://www.sushilfinance.com/blogs/IPO-Note/Travelstack-Tech-Limited-Travelplus-IPO\">"
+    "Sushil Finance on Travelstack</a>. "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Encube 35.46% &rarr; ~+32.9%; Mehta 11.88% &rarr; ~+9.3%; GVF 8.55% "
+    "&rarr; ~+6.0%; Matangi 7.56% &rarr; ~+5.0%; TMC 4.52% &rarr; ~+1.9%; Integris 2.11% &rarr; "
+    "~&minus;0.5%; Milestone 2.03% &rarr; ~&minus;0.6%; InCred 1.92% &rarr; ~&minus;0.7%; "
+    "Travelstack nil &rarr; the measured zero-premium outcome, <b>&minus;6.6%</b>. The spread "
+    "around the haircut is wider than the haircut itself, so these are centres, not ranges "
+    "&mdash; which is why everything between ~&minus;1% and ~+2% is treated as <b>no expected "
+    "gain</b> rather than a small one. "
+    "<strong>What is not here:</strong> no final close-of-day book was read for the three issues "
+    "that shut today &mdash; the 16:40 figures are intraday on the penultimate session, and they "
+    "are labelled as such on every card. <b>Shree Balajee has had no subscription figure read on "
+    "any day of its book, and none is invented.</b> Mehta Hitech's P/E is disputed between "
+    "consolidated and restated bases (~48.2x against ~34.7x) and <b>the page does not pretend to "
+    "have resolved it</b>. "
+    "<strong>&#9888; The auto-generated board is broken, not empty.</strong> Its source has "
+    "restructured; the mainboard table it parses no longer exists, and the command returns no "
+    "rows rather than an error. Every issue on this page was researched by hand from the sources "
+    "above. "
+    "<strong>Odds are judgements</strong>, except the zero-premium rate (&minus;6.6% average, "
+    "above issue 29% of the time), which is measured over 295 listings."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -11861,6 +12431,7 @@ BY_DAY = {
     "2026-12-04": (IPOS_2026_12_04_0930, LEAD_DEC_04_0930, FOOTNOTE_DEC_04_0930),
     # 09:30 open-slot pass supersedes the Sunday-evening page; IPOS_2026_12_07 / LEAD_DEC_07 stay above.
     "2026-12-07": (IPOS_2026_12_07_0930, LEAD_DEC_07_0930, FOOTNOTE_DEC_07_0930),
+    "2026-12-08": (IPOS_2026_12_08, LEAD_DEC_08, FOOTNOTE_DEC_08),
 }
 
 
