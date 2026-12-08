@@ -12355,7 +12355,7 @@ FOOTNOTE_DEC_08 = (
 def _for_dec_08_0930() -> list[IPO]:
     """8 December, 09:30 open-slot pass over the 7-Dec-evening page.
 
-    Boards re-read at about 09:50 IST: investorgain GMP rows stamped 8-Dec
+    Boards re-read at about 09:36 IST: investorgain GMP rows stamped 8-Dec
     08:30-08:37, and the live subscription board, whose figures are the 7-Dec
     17:08 close of each issue's latest day (Encube 17:55, final). Bidding
     resumes at 10:00, so there is NO day-3 figure for the three issues that
@@ -12384,7 +12384,7 @@ def _for_dec_08_0930() -> list[IPO]:
     assert veritas_e.name == "Veritas Finance"
 
     _read = (
-        " <b>Read 8 Dec 09:30 (~09:50 IST): premium investorgain 8-Dec 08:37; "
+        " <b>Read 8 Dec 09:30 (~09:36 IST): premium investorgain 8-Dec 08:37; "
         "book = 7-Dec 17:08 day close, not today.</b>"
     )
 
@@ -12768,7 +12768,7 @@ def _for_dec_08_0930() -> list[IPO]:
 IPOS_2026_12_08_0930 = _for_dec_08_0930()
 
 LEAD_DEC_08_0930 = (
-    "<strong>8 December, 09:30 open-slot pass &mdash; boards re-read at about 09:50 IST.</strong> "
+    "<strong>8 December, 09:30 open-slot pass &mdash; boards re-read at about 09:36 IST.</strong> "
     "Premiums are investorgain rows stamped <b>8-Dec 08:30&ndash;08:37</b>. Subscription "
     "figures are the <b>7-Dec 17:08 close</b> of each issue&rsquo;s latest day; bidding resumes at "
     "10:00, so <b>no day-3 figure exists for the three issues that close today and none is "
@@ -12796,7 +12796,7 @@ LEAD_DEC_08_0930 = (
 
 FOOTNOTE_DEC_08_0930 = (
     "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped <b>8-Dec "
-    "08:30&ndash;08:37</b>, read at about <b>09:50 IST</b>; investorgain live subscription board "
+    "08:30&ndash;08:37</b>, read at about <b>09:36 IST</b>; investorgain live subscription board "
     "(Gujarat Victory 0.68x, Integris 0.23x, Travelstack 0.26x, TMC 0.55x at <b>7-Dec 17:08</b>; "
     "Encube 85.96x final at <b>7-Dec 17:55</b>). Band, lot and structure for Lalbaba, Social "
     "Worth, Atomberg and OYO come from Chittorgarh, Groww, BusinessToday, Upstox, Kotak Neo and "
