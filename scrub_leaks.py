@@ -44,6 +44,21 @@ def _gate_count(match: re.Match[str]) -> str:
     return f'<td class="fail l">{body}</td>'
 
 
+DOT_TITLE: dict[str, str] = {
+    "pass": "passed",
+    "fail": "short here",
+    "warn": "noted, refuses nothing",
+}
+"""What a gate dot says when hovered, now that it no longer says which gate it
+is or what that gate measured. Kept in step with the service's generator."""
+
+
+def _gate_dot(match: re.Match[str]) -> str:
+    """One indicator in the strip beside a card: a colour, and nothing else."""
+    tone = match.group("tone")
+    return f'<span class="dot {tone}" title="{DOT_TITLE[tone]}">•</span>'
+
+
 RULES: list[tuple[str, re.Pattern[str], str]] = [
     (
         "header",
@@ -120,6 +135,16 @@ hand-written gate table is not touched, and the whole cell must be nothing but
 whitespace-joined identifiers, so the ``gates`` column (``G50 brkout buypt ipo
 min-1m watch``) and every prose cell beside it are left alone."""
 
+GATE_DOT = re.compile(
+    r'<span class="dot (?P<tone>pass|fail|warn)" title="[^"]*">(?P<gate>[A-Z]\d+)</span>'
+)
+"""The per-gate indicator strip beside every card — the leak the generator fix
+of 2026-12-08 did not close, and the largest one left: it published the gate's
+name as the label *and* what it measured, with the measured figure, in the
+tooltip (``title="relative strength: RS 92"``). Only a label that is a gate
+identifier matches, which is what keeps the two benign dots — the
+follow-through verdict and the staleness warning — out of it."""
+
 
 def scrub(html: str) -> tuple[str, dict[str, int]]:
     """The scrubbed HTML and how many spans each rule removed."""
@@ -131,6 +156,9 @@ def scrub(html: str) -> tuple[str, dict[str, int]]:
     html, n = ROW_CELL.subn(_gate_count, html)
     if n:
         counts["row-cell"] = n
+    html, n = GATE_DOT.subn(_gate_dot, html)
+    if n:
+        counts["gate-dot"] = n
     return html, counts
 
 
