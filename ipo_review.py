@@ -8080,7 +8080,7 @@ def _for_nov_27() -> list[IPO]:
         dates="opened 19 Nov · closed 23 Nov · allotted 25 Nov · LISTS TODAY 27 Nov",
         gmp="₹0.70 — 0.51% on ₹136 (investorgain 27-Nov 06:37) · its own range runs 0.70 to 9.25",
         gmp_pct=0.51,
-        expected="~&minus;2.1%",
+        expected="~−2.1%",
         horizon="listing today",
         book="1.52x, final",
         stats=(("issue price", "₹136"),
@@ -11864,12 +11864,12 @@ def _for_dec_08():
         book="0.22x at 7-Dec 16:40 — QIB 0.01x · NII 0.29x · retail 0.77x",
         gmp="₹10 (7-Dec 16:02)",
         gmp_pct=2.11,
-        expected="~&minus;0.5%",
+        expected="~−0.5%",
         horizon="none — there is no expected listing gain to hold or sell",
         apply_as="nothing",
         flags=(
             ("⚠ QIB 0.01x on the penultimate day — institutions have not shown up", "fail"),
-            ("premium ₹10 = 2.11% → ~&minus;0.5% after the haircut", "fail"),
+            ("premium ₹10 = 2.11% → ~−0.5% after the haircut", "fail"),
             ("⚠ normalised P/E ~46.9x against a 17.50x headline", "fail"),
             ("FY26 PAT ₹291.65 Cr includes a ₹239.62 Cr deemed-disposal gain", "fail"),
             ("RoNW 7.47% against peers at 10.57–12.00%", "warn"),
@@ -11957,11 +11957,11 @@ def _for_dec_08():
         book="0.26x at 7-Dec 16:40 — QIB 0.39x · NII 0.02x · retail 0.24x",
         gmp="nil (7-Dec 16:02)",
         gmp_pct=0.0,
-        expected="~&minus;6.6%",
+        expected="~−6.6%",
         horizon="none",
         apply_as="nothing",
         flags=(
-            ("premium nil — the measured zero-premium outcome is &minus;6.6%", "fail"),
+            ("premium nil — the measured zero-premium outcome is −6.6%", "fail"),
             ("⚠ FY26 PAT ₹43.16 Cr on PBT of ₹5.61 Cr — a ₹37.54 Cr deferred tax credit", "fail"),
             ("⚠ operating cash flow negative in FY24, FY25, FY26 and Q1FY27", "fail"),
             ("~63.8x reported FY26 PAT; ~129.6x the company's own adjusted PAT", "fail"),
@@ -12106,7 +12106,7 @@ def _for_dec_08():
         book="opens today — anchors were placed 7 December",
         gmp="₹4.5 (7-Dec 16:02)",
         gmp_pct=2.03,
-        expected="~&minus;0.6%",
+        expected="~−0.6%",
         apply_as="nothing",
         horizon="none",
         flags=(
@@ -12153,7 +12153,7 @@ def _for_dec_08():
         book="not open — bidding 9–11 December",
         gmp="₹2.5 (7-Dec 16:02)",
         gmp_pct=1.92,
-        expected="~&minus;0.7%",
+        expected="~−0.7%",
         apply_as="nothing yet — the day-2 book decides, and it will be read",
         horizon="if it is taken at all, this is the one name on the board with a hold case",
         stats=(
@@ -13319,6 +13319,14 @@ def _for_dec_10() -> list[IPO]:
         gmp_pct=33.94,
         expected="~+31.3%",
         book="final 85.96x (7-Dec 17:55) — QIB 237.95x · NII 66.15x · retail 8.31x",
+        flags=(
+            ("final book 85.96x — the issue was covered 85 times over", "pass"),
+            ("QIB 237.95x — institutions took it", "pass"),
+            ("⚠ dropped on a day-1 0.77x that was never refreshed", "fail"),
+            ("⚠ the day-2 book was never read — that is the whole error", "fail"),
+            ("premium ₹223 = 33.94% → ~+31.3% after the haircut", "pass"),
+            ("100% offer for sale — the company receives nothing", "warn"),
+        ),
         note=(
             encube_e.note
             + " <strong>10 Dec: it lists today.</strong> The premium is steady at <b>&#8377;223 "
@@ -13412,7 +13420,7 @@ def _for_dec_10() -> list[IPO]:
 
     gvf = replace(
         gvf_e,
-        call="CLOSED at 2.98x FINAL — the book cleared in the end; the premium never did, and it is now ₹1 (~−1.9%)",
+        call="CLOSED at 2.98x FINAL — the book cleared in the end; the premium never did, and it ended at ₹1 (~−1.9%)",
         gmp="₹1 (9-Dec 16:02; was ₹5.5)",
         gmp_pct=0.66,
         expected="~−1.9%",
@@ -13592,6 +13600,23 @@ def _for_dec_10() -> list[IPO]:
     milestone = replace(
         milestone_e,
         call="SKIP — closes today at 0.21x; two days of bidding have produced an NII book of 0.03x",
+        stats=(
+            ("price band", "₹211 – ₹222, lot 67 (₹14,874 at the top)"),
+            ("issue size", "₹975 Cr: ₹800 Cr fresh, ₹175 Cr OFS"),
+            ("post-issue market cap", "≈ ₹2,798 Cr at the top"),
+            (
+                "P/E",
+                "the two published figures disagree and no RHP was read: 59.68x pre-issue "
+                "with 42.13x post-issue (the issue's own disclosure, as reported), against "
+                "≈59.7x pre-issue with ≈83.5x post-issue (chanakyanipothi). A post-issue "
+                "multiple below the pre-issue one cannot follow from adding fresh shares to "
+                "the same earnings, so at least one of the pairs is built on a different "
+                "earnings base. Expensive on either reading",
+            ),
+            ("FY26 PAT", "≈ ₹33.5 Cr (inferred from EPS ₹3.72 × 9 Cr shares — not confirmed)"),
+            ("business", "transmission gears for tractors, construction equipment, EVs, locomotives, windmills"),
+            ("use of proceeds", "debt repayment and capex; ₹282.19 Cr of a ₹326.42 Cr machinery package not yet contracted"),
+        ),
         gmp="₹5 (9-Dec 16:02; unchanged)",
         gmp_pct=2.25,
         expected="~−0.4%",
