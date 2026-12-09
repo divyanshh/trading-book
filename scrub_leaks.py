@@ -118,6 +118,16 @@ RULES: list[tuple[str, re.Pattern[str], str]] = [
         re.compile(r"&lt;code&gt;audit_stock SYMBOL&lt;/code&gt;"),
         "audit_stock SYMBOL",
     ),
+    (
+        "other-scanners-lead",
+        re.compile(
+            r"STRIKE is SWING with a 2R target; REVERSAL buys a washout and enters "
+            r"at the market, so its rows are judged on R1-R3 rather than on the eight gates\."
+        ),
+        "STRIKE is SWING with a fixed target instead of a trail; REVERSAL buys a "
+        "washout and enters at the market, so its rows are judged on their own "
+        "criteria rather than on the TIS checks.",
+    ),
 ]
 """Ordered: ``caption-tally`` must run before ``caption-sizing``, which is the
 same caption on a day when no gate blocked anything."""
