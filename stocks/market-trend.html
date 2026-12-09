@@ -106,6 +106,21 @@ details.folded-table>summary:focus-visible{outline:2px solid var(--blue);outline
 details.folded-table>.scroll,details.folded-table>.cards{margin-top:8px}
 @media print{details.folded-table>summary .sub::after{display:none}
   details.folded-table:not([open])>*{display:block}}
+/* table filters — radios and sibling selectors, no script. The rules that
+   bind a chip to its rows name per-table ids, so they are generated in
+   `report.py`; everything that is the same for every table is here. Printing
+   drops the chips and shows every row: a printed table that silently omits
+   rows is a document that lies about what was scanned. */
+.filtered{position:relative}
+.filtered>input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.filterbar b{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);margin-right:2px}
+.filterbar label{cursor:pointer;font-size:11px;line-height:1;padding:5px 9px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);white-space:nowrap}
+.filterbar label:hover{border-color:var(--blue);color:var(--blue-ink)}
+.filterbar label i{font-style:normal;color:var(--faint);margin-left:5px;font-size:10px}
+@media print{.filterbar{display:none}.filtered tbody tr{display:table-row!important}}
 /* tables */
 .scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 8px}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
