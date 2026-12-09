@@ -13273,6 +13273,532 @@ FOOTNOTE_DEC_09_0930 = (
 )
 
 
+def _for_dec_10() -> list[IPO]:
+    """10 December, written on 9 December's evening boards.
+
+    The heaviest primary day of the quarter: Encube lists, Mehta and Milestone
+    shut, Veritas and InCred run day 2, and Lalbaba and Social Worth open --
+    six mainboard issues live in one window. Two of yesterday's listings are
+    graded here against what this page expected of them, and so is Matangi,
+    which the 8 and 9 December cards declined to call. Premiums are the
+    investorgain rows stamped 9-Dec 15:54-16:02; books are the 9-Dec
+    17:06-17:41 day close. Derived from the _for_dec_09_0930 cards, which stay
+    above."""
+    (
+        encube_e,
+        monomark_e,
+        swara_e,
+        mehta_e,
+        gvf_e,
+        lalbaba_e,
+        socialworth_e,
+        atomberg_e,
+        oyo_e,
+        incred_e,
+        veritas_e,
+        milestone_e,
+        tmc_e,
+        integris_e,
+        travelstack_e,
+        matangi_e,
+        balajee_e,
+        foodlink_e,
+        mahanadi_e,
+        siddhivinayak_e,
+    ) = _for_dec_09_0930()
+
+    _read = (
+        " <b>Read 9 Dec after the close: premium investorgain 9-Dec "
+        "15:54&ndash;16:02; book = 9-Dec 17:06&ndash;17:41 day close.</b>"
+    )
+
+    encube = replace(
+        encube_e,
+        call="LISTS TODAY — final 85.96x with QIB at 237.95x; premium ₹224 → ₹223 (~+31.3%). Nothing was applied for",
+        gmp="₹223 (9-Dec 16:02; was ₹224)",
+        gmp_pct=33.94,
+        expected="~+31.3%",
+        book="final 85.96x (7-Dec 17:55) — QIB 237.95x · NII 66.15x · retail 8.31x",
+        note=(
+            encube_e.note
+            + " <strong>10 Dec: it lists today.</strong> The premium is steady at <b>&#8377;223 "
+            "(33.94%, ~+31.3%)</b>, far outside the haircut&rsquo;s own error band, and the final "
+            "book reads <b>85.96x with QIB at 237.95x</b> &mdash; the 9 Dec card quoted QIB at "
+            "226.4x from a secondary tracker; the subscription board&rsquo;s own 7-Dec 17:55 close "
+            "is 237.95x and is used here. <b>Retail was only 8.31x</b>, which is the figure that "
+            "would have mattered had anything been applied for. <b>Nothing was.</b> The listing is "
+            "therefore a test of the haircut, not of a position: the page expects ~+31% and will "
+            "grade itself on tomorrow&rsquo;s card." + _read
+        ),
+    )
+
+    monomark = replace(
+        monomark_e,
+        call="GRADED — listed 9 Dec at +18.5% on NSE and +24.0% on BSE against an expected ~+17.0%. Nothing was applied for",
+        tone="pass",
+        gmp="₹12.75 (9-Dec 09:37 — the board stopped at listing)",
+        book="final 139.82x — QIB 133.27x · NII 270.71x · retail 87.35x",
+        flags=(
+            ("listed ₹77.00 NSE (+18.46%) and ₹80.60 BSE (+24.0%) against issue ₹65", "pass"),
+            ("expected ~+17.0% after the haircut — the call was right to within ~1.5 points", "pass"),
+            ("hit the 5% upper band at ₹84.62 on debut (~+30% over issue)", "pass"),
+            ("⚠ nothing was applied for — this is a record, not a gain", "warn"),
+        ),
+        note=(
+            monomark_e.note
+            + " <strong>10 Dec: graded.</strong> It listed yesterday at <b>&#8377;77.00 on NSE "
+            "(+18.46%)</b> and <b>&#8377;80.60 on BSE (+24.0%)</b> against the &#8377;65 issue "
+            "price, then ran to the 5% upper band at &#8377;84.62 &mdash; about +30% over issue. "
+            "<b>This page expected ~+17.0%</b> after taking 2.6 points off a 19.62% premium. The "
+            "NSE open was 1.5 points above that and the BSE open 7 points above it, so the haircut "
+            "was right in direction and close in size on the exchange the method is calibrated "
+            "against. <b>Nothing was applied for</b>, and at a retail book of 87.35x the odds were "
+            "roughly one lot in eighty-seven, which is why no card ever argued an apply-as. The "
+            "gain is a measurement, not money." + _read
+        ),
+    )
+
+    swara = replace(
+        swara_e,
+        call="GRADED — listed flat on BSE and +0.99% on NSE, then slipped below issue; expected ~−1.4%",
+        tone="warn",
+        gmp="₹1.3 (9-Dec 09:37 — the board stopped at listing)",
+        flags=(
+            ("listed ₹111.00 BSE (flat) and ₹112.10 NSE (+0.99%) against issue ₹111", "warn"),
+            ("fell below issue the same session — ₹109.52 NSE (−1.33%)", "fail"),
+            ("expected ~−1.4% after the haircut — the call was right", "pass"),
+            ("final book 0.70x, undersubscribed; issue size already cut ₹800 Cr → ₹631.69 Cr", "fail"),
+        ),
+        note=(
+            swara_e.note
+            + " <strong>10 Dec: graded, and the grade is the useful one.</strong> It listed "
+            "<b>flat at &#8377;111 on BSE</b> and <b>&#8377;112.10 on NSE (+0.99%)</b>, then "
+            "<b>fell through the issue price inside the session to &#8377;109.52 (&minus;1.33%)</b>. "
+            "<b>This page expected ~&minus;1.4%</b> from a 1.17% premium after the haircut, and "
+            "that is almost exactly where the stock finished relative to issue. The pair listed on "
+            "the same morning makes the point better than either alone: <b>139.82x and 0.70x, "
+            "+18.5% and &minus;1.3%</b>, both called within a point and a half. Nothing was applied "
+            "for in either." + _read
+        ),
+    )
+
+    mehta = replace(
+        mehta_e,
+        call="APPLY — closes today; the book went 1.31x → 5.81x with NII at 13.67x, premium ₹24 (~+7.4%)",
+        gmp="₹24 (9-Dec 16:02; was ₹24.5)",
+        gmp_pct=10.00,
+        expected="~+7.4%",
+        book="5.81x at 9-Dec 17:06 (day-2 close) — QIB 1.58x · NII 13.67x · retail 5.04x; closes today",
+        flags=(
+            ("day-2 book 5.81x — NII 13.67x, retail 5.04x, QIB 1.58x", "pass"),
+            ("every category through 1x on both days", "pass"),
+            ("premium ₹24 = 10.00% → ~+7.4% after the haircut — clear of the error band", "pass"),
+            ("entirely fresh issue — ₹153.24 Cr, no promoter selling", "pass"),
+            ("⚠ small issue, ~₹577 Cr post-issue market cap", "warn"),
+        ),
+        note=(
+            mehta_e.note
+            + " <strong>10 Dec: the day-2 book is the strongest move on the board.</strong> It "
+            "went <b>1.31x &rarr; 5.81x</b> &mdash; <b>NII 13.67x, retail 5.04x, QIB 1.58x</b> "
+            "&mdash; while the premium held at <b>&#8377;24 (10.00%, ~+7.4%)</b>. That is the "
+            "combination the 8 December card said it wanted and the 9 December card said it had "
+            "only on day one: a book clearing in every category <em>and</em> an expected gain "
+            "clear of the haircut&rsquo;s spread. <b>APPLY stands &mdash; one retail lot, "
+            "listing-day sell.</b> <b>Bidding shuts today</b>, so this is the last card that can "
+            "change the decision; allotment is 11 December and it lists 15 December. At 5.04x "
+            "retail the allotment odds are roughly one lot in five." + _read
+        ),
+    )
+
+    gvf = replace(
+        gvf_e,
+        call="CLOSED at 2.98x FINAL — the book cleared in the end; the premium never did, and it is now ₹1 (~−1.9%)",
+        gmp="₹1 (9-Dec 16:02; was ₹5.5)",
+        gmp_pct=0.66,
+        expected="~−1.9%",
+        book="final 2.98x (9-Dec 17:40) — QIB 1.45x · NII 5.90x · retail 2.61x",
+        flags=(
+            ("final book 2.98x — QIB 1.45x, NII 5.90x, retail 2.61x", "pass"),
+            ("⚠ premium ₹19 → ₹15 → ₹13 → ₹8 → ₹5.5 → ₹1 — down 95% in six sessions", "fail"),
+            ("premium ₹1 = 0.66% → ~−1.9% after the haircut", "fail"),
+            ("~20.6x FY26 diluted EPS — the cheapest multiple on the board", "pass"),
+            ("⚠ 65% of the issue is the promoter selling down", "fail"),
+        ),
+        note=(
+            gvf_e.note
+            + " <strong>10 Dec: closed, and the two halves of the condition split cleanly.</strong> "
+            "The book finished <b>2.98x</b> (QIB 1.45x, NII 5.90x, retail 2.61x) &mdash; the 0.74x "
+            "QIB figure this page quoted at the day-2 close filled out on the last day, the third "
+            "time in a week that has happened. <b>The premium did the opposite and kept going: "
+            "&#8377;5.5 &rarr; &#8377;1 (0.66%, ~&minus;1.9%)</b>, down 95% from the &#8377;19 it "
+            "started at. The SKIP was not vindicated by the book and was not meant to be &mdash; "
+            "it rested on the premium, and the premium is now negative after the haircut. Nothing "
+            "was applied for. <b>The listing will settle which signal was live</b>, and that is "
+            "the honest way to leave it." + _read
+        ),
+    )
+
+    lalbaba = replace(
+        lalbaba_e,
+        call="WATCH — opens today; premium ₹50.5 → ₹55 (~+10.4%), but it is still ~70x post-issue earnings",
+        gmp="₹55 (9-Dec 16:02; was ₹50.5)",
+        gmp_pct=13.03,
+        expected="~+10.4%",
+        book="opens today — bidding starts 10:00; no figure read",
+        apply_as="nothing yet — today's day-1 book decides",
+        flags=(
+            ("premium ₹29 → ₹50.5 → ₹55 in two sessions", "pass"),
+            ("premium ₹55 = 13.03% → ~+10.4% after the haircut — clear of the error band", "pass"),
+            ("FY26 revenue ₹1,097.95 Cr, PAT ₹71.36 Cr", "pass"),
+            ("70% fresh — ₹265.03 Cr Haldia seamless-tube plant, ₹250 Cr debt repayment", "warn"),
+            ("⚠ ~70x post-issue FY26 earnings at ₹5,000.63 Cr market cap", "fail"),
+            ("promoter-only OFS of ₹287 Cr", "warn"),
+        ),
+        note=(
+            lalbaba_e.note
+            + " <strong>10 Dec: it opens today.</strong> The premium went up again, <b>&#8377;50.5 "
+            "&rarr; &#8377;55 (13.03%, ~+10.4%)</b> &mdash; the second-highest expected gain on the "
+            "board behind Encube. <b>The valuation objection has not moved:</b> &#8377;967.00 Cr "
+            "raised at a &#8377;5,000.63 Cr market cap on FY26 PAT of &#8377;71.36 Cr is about "
+            "<b>70x post-issue earnings</b>, roughly three times what Gujarat Victory was asking "
+            "for a business growing at a similar rate. A premium is other people&rsquo;s price, "
+            "not an earnings multiple, and the two disagree here. <b>WATCH &mdash; no apply-as; "
+            "today&rsquo;s day-1 book decides whether tomorrow&rsquo;s card can argue one.</b> "
+            "Band &#8377;400&ndash;422, lot 35 (&#8377;14,770), closes 14 December, lists 17 "
+            "December." + _read
+        ),
+    )
+
+    socialworth = replace(
+        socialworth_e,
+        call="WATCH — opens today at ~20x FY26 earnings; premium unchanged at ₹7 (~+1.3%), inside the error band",
+        gmp="₹7 (9-Dec 16:02; unchanged)",
+        gmp_pct=3.91,
+        expected="~+1.3%",
+        book="opens today — bidding starts 10:00; no figure read",
+        apply_as="nothing yet — today's day-1 book decides",
+        flags=(
+            ("~19.8–20.8x FY26 basic EPS of ₹8.60 — the cheapest multiple opening today", "pass"),
+            ("premium ₹7 = 3.91% → ~+1.3% — inside the band this page treats as no gain", "fail"),
+            ("53% fresh — ₹750.42 Cr of ₹1,418.81 Cr", "warn"),
+            ("⚠ 47% offer for sale — ₹668.39 Cr of existing holders selling", "warn"),
+            ("⚠ asset quality — gross NPA, credit cost and funding mix still unread", "fail"),
+        ),
+        note=(
+            socialworth_e.note
+            + " <strong>10 Dec: it opens today</strong>, and the premium has not moved: "
+            "<b>&#8377;7 (3.91%, ~+1.3%)</b>, still inside the &plusmn;1&ndash;2 point band this "
+            "page treats as no expected gain. The structure, read properly: <b>&#8377;1,418.81 Cr "
+            "at &#8377;170&ndash;179, lot 83 (&#8377;14,857)</b>, of which &#8377;750.42 Cr is "
+            "fresh and &#8377;668.39 Cr is existing holders selling, for a market cap of about "
+            "<b>&#8377;6,800.83 Cr</b> &mdash; roughly <b>20x FY26 basic EPS of &#8377;8.60</b>, "
+            "which is the cheapest multiple of the two issues opening today and a long way below "
+            "Lalbaba&rsquo;s. <b>What still blocks an apply-as is the lending book</b>, not the "
+            "price: gross NPA, credit cost and funding mix remain unread here, and for a consumer "
+            "lender those are the business. <b>WATCH.</b> Employee discount &#8377;17; closes 14 "
+            "December, lists 17 December." + _read
+        ),
+    )
+
+    atomberg = replace(
+        atomberg_e,
+        call="WATCH — premium holds at ₹26 (~+17.9%) through the anchor book; the 68% OFS and the unread P&L still block an apply-as",
+        gmp="₹26 (9-Dec 16:02; was ₹26.5)",
+        gmp_pct=20.47,
+        expected="~+17.9%",
+        apply_as="nothing yet — the 11 Dec day-1 book, and a profit figure, decide",
+        note=(
+            atomberg_e.note
+            + " <strong>10 Dec: the premium held.</strong> <b>&#8377;26 (20.47%, ~+17.9%)</b> "
+            "after a full session, which is more than yesterday&rsquo;s card could say for it "
+            "&mdash; a premium that appears overnight and survives a day is worth more than one "
+            "that appears overnight. <b>The anchor book is today and bidding opens tomorrow.</b> "
+            "Neither of the two objections has moved: <b>&#8377;904.57 Cr, 68% of the issue, is "
+            "existing holders selling</b>, and <b>this page has still not read a profit or loss "
+            "figure</b>, so it cannot say what the &#8377;6,969 Cr valuation is a multiple of. "
+            "<b>WATCH, no further.</b>" + _read
+        ),
+    )
+
+    oyo = replace(
+        oyo_e,
+        call="NO CALL — premium down to ₹0.2 (~−1.1%); earnings still not read",
+        gmp="₹0.2 (9-Dec 15:54; was ₹0.3)",
+        gmp_pct=1.54,
+        expected="~−1.1%",
+        note=(
+            oyo_e.note
+            + " <strong>10 Dec:</strong> the premium slipped again, <b>&#8377;0.3 &rarr; "
+            "&#8377;0.2 (1.54%, ~&minus;1.1%)</b> &mdash; twenty paise on a &#8377;13 stock, which "
+            "is noise dressed as a signal, and it has now been noise for four sessions running. "
+            "Earnings remain unread. <b>Still no call</b>, and the page will not manufacture one "
+            "from a premium this size." + _read
+        ),
+    )
+
+    incred = replace(
+        incred_e,
+        call="SKIP — day-1 book 0.36x with NII and retail both at 0.05x; premium ₹2 (~−1.1%)",
+        gmp="₹2 (9-Dec 16:02; unchanged)",
+        gmp_pct=1.54,
+        expected="~−1.1%",
+        book="0.36x at 9-Dec 17:06 (day-1 close) — QIB 0.67x · NII 0.05x · retail 0.05x; closes 11 Dec",
+        flags=(
+            ("⚠ day-1 book 0.36x — NII 0.05x and retail 0.05x", "fail"),
+            ("premium ₹2 = 1.54% → ~−1.1% after the haircut", "fail"),
+            ("50% fresh — ₹750 Cr of ₹1,494.05 Cr", "warn"),
+            ("⚠ ₹744.05 Cr offer for sale", "warn"),
+        ),
+        note=(
+            incred_e.note
+            + " <strong>10 Dec: the day-1 book is in at 0.36x.</strong> <b>QIB 0.67x, NII 0.05x, "
+            "retail 0.05x</b> &mdash; institutions did most of what little there was. The premium "
+            "is unchanged at <b>&#8377;2 (1.54%, ~&minus;1.1%)</b>. This page has been wrong three "
+            "times in a week about reading a mid-bid book as a verdict, so the figure is reported "
+            "as what it is &mdash; a day-1 close with two days left &mdash; and <b>the SKIP rests "
+            "on the premium, which has no expected gain in it</b>, not on the book. Day 2 today, "
+            "closes 11 December." + _read
+        ),
+    )
+
+    veritas = replace(
+        veritas_e,
+        call="SKIP — day-1 book 0.05x, the thinnest on the board; premium ₹5 → ₹3 (~−1.8%)",
+        gmp="₹3 (9-Dec 16:02; was ₹5)",
+        gmp_pct=0.85,
+        expected="~−1.8%",
+        book="0.05x at 9-Dec 17:06 (day-1 close) — QIB 0.13x · NII 0.01x · retail 0.03x; closes 11 Dec",
+        flags=(
+            ("⚠ day-1 book 0.05x — QIB 0.13x, NII 0.01x, retail 0.03x", "fail"),
+            ("⚠ premium ₹5 → ₹3; 0.85% → ~−1.8% after the haircut", "fail"),
+            ("pre-issue P/E 13.33–14.05x against a 15.54x peer average", "pass"),
+            ("76% fresh — ₹900 Cr of ₹1,183.57 Cr", "pass"),
+            ("anchor book ₹355.07 Cr placed 8 Dec", "pass"),
+        ),
+        note=(
+            veritas_e.note
+            + " <strong>10 Dec: the thinnest day-1 book on the board.</strong> <b>0.05x</b> "
+            "overall &mdash; <b>QIB 0.13x, NII 0.01x, retail 0.03x</b> &mdash; and the premium "
+            "went <b>&#8377;5 &rarr; &#8377;3 (0.85%, ~&minus;1.8%)</b>. The uncomfortable part is "
+            "that <b>the valuation is the most defensible on the board</b>: 13.33&ndash;14.05x "
+            "pre-issue against a 15.54x peer average, &#8377;355.07 Cr of anchors already placed, "
+            "and three quarters of the money going into the business. <b>Cheap and unwanted is "
+            "still unwanted</b>, and this page does not buy an issue the market is refusing on the "
+            "argument that it is cheap. <b>SKIP.</b> Day 2 today, closes 11 December; the last-day "
+            "fill is the thing to watch, not to pre-judge." + _read
+        ),
+    )
+
+    milestone = replace(
+        milestone_e,
+        call="SKIP — closes today at 0.21x; two days of bidding have produced an NII book of 0.03x",
+        gmp="₹5 (9-Dec 16:02; unchanged)",
+        gmp_pct=2.25,
+        expected="~−0.4%",
+        book="0.21x at 9-Dec 17:06 (day-2 close) — QIB 0.54x · NII 0.03x · retail 0.10x; closes today",
+        flags=(
+            ("⚠ day-2 book 0.21x — NII 0.03x and retail 0.10x after two full days", "fail"),
+            ("premium ₹5 = 2.25% → ~−0.4% after the haircut", "fail"),
+            ("82% fresh — ₹800 Cr of ₹975 Cr", "pass"),
+            ("anchor book ₹292.50 Cr", "pass"),
+        ),
+        note=(
+            milestone_e.note
+            + " <strong>10 Dec: two days gone and the book has barely moved &mdash; 0.17x &rarr; "
+            "<b>0.21x</b>.</strong> <b>NII 0.03x, retail 0.10x</b>, with QIB flat at 0.54x. "
+            "Premium unchanged at <b>&#8377;5 (2.25%, ~&minus;0.4%)</b>. <b>It shuts today</b>, so "
+            "an entire book has to arrive in one session for the issue to be covered; that does "
+            "happen, and this page has said so three times this week, but <b>SKIP does not depend "
+            "on the book</b> &mdash; there is no expected gain in the premium. Allotment 11 "
+            "December." + _read
+        ),
+    )
+
+    tmc = replace(
+        tmc_e,
+        call="CLOSED at 3.50x — premium flat at ₹5 (~−1.8%); lists 15 December",
+        gmp="₹5 (9-Dec 16:02; unchanged)",
+        note=(
+            tmc_e.note
+            + " <strong>10 Dec:</strong> premium unchanged at <b>&#8377;5 (0.78%, "
+            "~&minus;1.8%)</b>. Nothing applied for; <b>lists 15 December</b>, the same day as "
+            "Mehta." + _read
+        ),
+    )
+
+    integris = replace(
+        integris_e,
+        call="LISTS TOMORROW — premium ₹4 → ₹3 (~−2.0%) on a final 1.97x book; nothing was applied for",
+        gmp="₹3 (9-Dec 16:02; was ₹4)",
+        gmp_pct=0.63,
+        expected="~−2.0%",
+        note=(
+            integris_e.note
+            + " <strong>10 Dec:</strong> the premium kept falling, <b>&#8377;4 &rarr; &#8377;3 "
+            "(0.63%, ~&minus;2.0%)</b>. <b>It lists tomorrow, 11 December</b>, alongside "
+            "Travelstack and Balajee &mdash; three issues whose expected gains this page puts at "
+            "~&minus;2.0%, &minus;6.6% and nil. Nothing was applied for in any of them, so "
+            "tomorrow is three free readings of the haircut at the bottom of its range." + _read
+        ),
+    )
+
+    travelstack = replace(
+        travelstack_e,
+        call="LISTS TOMORROW — closed undersubscribed at 0.96x with no premium; the measured zero-premium outcome is −6.6%",
+        gmp="nil (9-Dec 16:02; no print)",
+        note=(
+            travelstack_e.note
+            + " <strong>10 Dec:</strong> still <b>no premium printed</b>. <b>It lists tomorrow, "
+            "11 December</b>, as the only issue this fortnight that failed to get its book covered "
+            "(0.96x). The measured base rate for a zero-premium listing is <b>&minus;6.6% on "
+            "average, above issue about 29% of the time</b> &mdash; that is a distribution, not a "
+            "forecast, and tomorrow is one draw from it. AVOID stood; nothing was applied for." + _read
+        ),
+    )
+
+    matangi = replace(
+        matangi_e,
+        call="GRADED — a 218.26x book listed flat: ₹172 on NSE, ₹173 on BSE (+0.58%), then the 5% upper circuit",
+        tone="warn",
+        book="final 218.26x — QIB 166.19x · NII 527.15x · retail 115.63x",
+        flags=(
+            ("listed ₹172.00 NSE (flat) and ₹173.00 BSE (+0.58%) against issue ₹172", "warn"),
+            ("hit the 5% upper circuit at ₹180.60 after listing", "pass"),
+            ("⚠ a 218.26x book — NII 527.15x — produced a flat open", "fail"),
+            ("⚠ the last premium print was ₹13 (7.56% → ~+5.0%); the open was +0.0%", "fail"),
+        ),
+        note=(
+            matangi_e.note
+            + " <strong>10 Dec: the outcome is read, two sessions late, and it is the most "
+            "useful one on the page.</strong> It listed on 8 December at <b>&#8377;172 on NSE "
+            "&mdash; exactly the issue price &mdash; and &#8377;173 on BSE (+0.58%)</b>, then ran "
+            "to the 5% upper circuit at &#8377;180.60. <b>The book was 218.26x</b> (NII 527.15x, "
+            "retail 115.63x). <b>Subscription predicted nothing.</b> The last premium print was "
+            "&#8377;13, which this page would have turned into ~+5.0%, and the open was flat; the "
+            "haircut was wrong by about five points in the direction that costs money. That is "
+            "worth more than the two it got right yesterday: <b>the method&rsquo;s error band is "
+            "real and this is what living in it looks like.</b> Nothing was applied for." + _read
+        ),
+    )
+
+    balajee = replace(
+        balajee_e,
+        call="LISTS TOMORROW — final 2.61x, no premium; SKIP stood and nothing was applied for",
+        note=(
+            balajee_e.note
+            + " <strong>10 Dec:</strong> <b>lists tomorrow, 11 December.</b> Premium still nil." + _read
+        ),
+    )
+
+    return [
+        encube,
+        mehta,
+        lalbaba,
+        socialworth,
+        milestone,
+        veritas,
+        incred,
+        atomberg,
+        oyo,
+        gvf,
+        monomark,
+        swara,
+        matangi,
+        integris,
+        travelstack,
+        balajee,
+        tmc,
+        foodlink_e,
+        mahanadi_e,
+        siddhivinayak_e,
+    ]
+
+
+IPOS_2026_12_10 = _for_dec_10()
+
+LEAD_DEC_10 = (
+    "<strong>10 December &mdash; written on 9 December&rsquo;s evening boards, for a session "
+    "with six mainboard issues live at once.</strong> Premiums are investorgain rows stamped "
+    "<b>9-Dec 15:54&ndash;16:02</b>; subscription figures are the <b>9-Dec 17:06&ndash;17:41</b> "
+    "day close. <strong>Encube lists today</strong> on a final 85.96x book (QIB 237.95x) with the "
+    "premium at <b>&#8377;223 = 33.94%, ~+31.3%</b> &mdash; far outside the haircut&rsquo;s own "
+    "spread, and nothing was applied for. "
+    "<strong>Two listings are graded, and a third that this page ducked twice.</strong> "
+    "<b>Monomark</b> opened <b>+18.46% on NSE and +24.0% on BSE</b> against an expected ~+17.0%; "
+    "<b>Swara Baby</b> opened <b>flat on BSE, +0.99% on NSE</b> and fell through issue to "
+    "&minus;1.33% against an expected ~&minus;1.4%. Both calls were right to within a point and a "
+    "half. <strong>&#9888; Matangi is the one that matters.</strong> Its outcome had gone unread "
+    "for two sessions; it listed on 8 December <b>flat at &#8377;172 on NSE</b> on a "
+    "<b>218.26x</b> book, against a last premium print this page would have read as ~+5.0%. "
+    "<b>The haircut was wrong by five points, in the direction that costs money</b>, and a 218x "
+    "book predicted nothing at all. "
+    "<strong>Mehta Hitech is still the one APPLY, and it is now the strongest card on the "
+    "board.</strong> The day-2 book went <b>1.31x &rarr; 5.81x</b> &mdash; NII 13.67x, retail "
+    "5.04x, QIB 1.58x &mdash; while the premium held at <b>&#8377;24 (~+7.4%)</b>. One retail lot, "
+    "listing-day sell. <b>Bidding shuts today</b>, so this is the last card that can change it. "
+    "<strong>Two issues open today, and they split on price.</strong> <b>Lalbaba</b> has the "
+    "larger premium, &#8377;50.5 &rarr; <b>&#8377;55 (~+10.4%)</b>, and the harder valuation: "
+    "~<b>70x</b> post-issue FY26 earnings. <b>Social Worth</b> is the cheaper issue at ~<b>20x</b> "
+    "FY26 EPS but has <b>no expected gain</b> in its premium (&#8377;7, ~+1.3%) and an unread "
+    "lending book. <b>Both are WATCH; neither has an apply-as.</b> "
+    "<strong>&#9888; Three thin books.</strong> <b>Milestone Gears closes today at 0.21x</b> after "
+    "two full days &mdash; NII 0.03x. <b>Veritas</b> printed <b>0.05x</b> on day 1, the thinnest "
+    "on the board, despite the most defensible valuation here (13.33&ndash;14.05x against a 15.54x "
+    "peer average). <b>InCred</b> printed <b>0.36x</b>. All three are SKIP <em>on the premium</em>, "
+    "not on the book &mdash; this page has misread a mid-bid book as a verdict three times in a "
+    "week and will not do it a fourth time. "
+    "<strong>Gujarat Victory closed at 2.98x</strong>: the book cleared in the end, the premium "
+    "collapsed &#8377;5.5 &rarr; <b>&#8377;1</b>, down 95% from &#8377;19. The two halves of the "
+    "condition split, and the listing will settle which was live. <b>Atomberg</b> held "
+    "&#8377;26 (~+17.9%) through a full session &mdash; anchor book today, opens tomorrow, still "
+    "WATCH on a 68% OFS and an unread P&amp;L. <b>OYO</b> slipped to &#8377;0.2: no call. "
+    "<strong>Tomorrow, 11 December, three issues list</strong> with expected gains of "
+    "~&minus;2.0% (Integris), nil/&minus;6.6% (Travelstack) and nil (Balajee). Nothing was applied "
+    "for in any of them. "
+    "<strong>Not carried as cards:</strong> <b>Vishwas Refoils</b> (BSE SME) lists today on a final "
+    "9.65x; three SME issues closed yesterday &mdash; Cloud Interiors <b>21.14x</b>, Shreyas "
+    "Fabtech 7.69x, Yogiraj Powertech 1.75x; three more are bidding (Aditya Creative 0.49x, Mother "
+    "Agri 0.63x, Sobo Films 0.00x on day 1). <b>Svatantra Microfin</b> is still on the mainboard "
+    "list with <b>no band, no dates and no premium</b>. "
+    "<strong>&#9888; The auto-generated board above says no mainboard IPO is open or upcoming. It "
+    "is wrong for the sixth session running</strong> &mdash; on a day when one issue lists, two "
+    "shut, two open and two run day 2. The upstream source refused twice during this "
+    "report&rsquo;s own build, which is why every figure on this card was read by hand."
+)
+
+FOOTNOTE_DEC_10 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped <b>9-Dec "
+    "15:54&ndash;16:02</b>; investorgain live subscription board, read at the <b>9-Dec "
+    "17:06&ndash;17:41</b> close (Mehta 5.81x, Milestone 0.21x, Veritas 0.05x and InCred 0.36x at "
+    "17:06; Gujarat Victory 2.98x and Cloud Interiors 21.14x at 17:40; Shreyas Fabtech 7.69x at "
+    "17:41). Listing outcomes for Monomark, Swara and Matangi from Business Standard, Upstox, "
+    "Outlook Money, Groww and Kotak Neo, 8&ndash;9 Dec. Band, lot, size and structure for Lalbaba, "
+    "Social Worth, Veritas, InCred and Milestone from Chittorgarh&rsquo;s per-issue pages and the "
+    "issues&rsquo; own filings as reported by zeebiz, ipowatch, ipoji and Equentis; <b>no RHP was "
+    "read in full</b>. "
+    "<strong>Haircut applied, and said:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Encube 33.94% &rarr; ~+31.3%; Atomberg 20.47% &rarr; ~+17.9%; Lalbaba "
+    "13.03% &rarr; ~+10.4%; Mehta 10.00% &rarr; ~+7.4%; Social Worth 3.91% &rarr; ~+1.3%; "
+    "Milestone 2.25% &rarr; ~&minus;0.4%; InCred 1.54% &rarr; ~&minus;1.1%; OYO 1.54% &rarr; "
+    "~&minus;1.1%; Veritas 0.85% &rarr; ~&minus;1.8%; TMC 0.78% &rarr; ~&minus;1.8%; Gujarat "
+    "Victory 0.66% &rarr; ~&minus;1.9%; Integris 0.63% &rarr; ~&minus;2.0%; Travelstack nil &rarr; "
+    "the measured zero-premium outcome, <b>&minus;6.6%</b>. Anything between ~&minus;1% and ~+2% "
+    "is treated as no expected gain. "
+    "<strong>How the method did this week, stated in full.</strong> Three listings can now be "
+    "graded against what this page expected. <b>Monomark: expected ~+17.0%, opened +18.46% "
+    "(NSE).</b> <b>Swara: expected ~&minus;1.4%, opened +0.99% (NSE) and traded to "
+    "&minus;1.33%.</b> <b>Matangi: the last premium implied ~+5.0%, it opened flat.</b> Two close, "
+    "one wrong by five points &mdash; and the wrong one had the largest book of the three at "
+    "218.26x, which is the clearest evidence this page has that <b>subscription multiples do not "
+    "forecast listing gains</b> and that the haircut&rsquo;s error band is wider than the haircut. "
+    "<strong>What is final and what is not:</strong> Encube 85.96x, Monomark 139.82x, Swara 0.70x, "
+    "Matangi 218.26x, Travelstack 0.96x, Integris 1.97x, TMC 3.50x, Balajee 2.61x and Gujarat "
+    "Victory 2.98x are <b>finals</b>. Mehta 5.81x, Milestone 0.21x, Veritas 0.05x and InCred 0.36x "
+    "are <b>day-1 or day-2 closes, not finals</b>. <strong>Odds are judgements</strong>, except "
+    "the zero-premium rate (&minus;6.6% average, above issue 29% of the time), which is measured."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -13357,6 +13883,10 @@ BY_DAY = {
     # Open-slot pass supersedes the 8-Dec-09:30 page; IPOS_2026_12_08_0930 / LEAD_DEC_08_0930
     # stay above. This one also corrects three day-2 book figures that page read as verdicts.
     "2026-12-09": (IPOS_2026_12_09_0930, LEAD_DEC_09_0930, FOOTNOTE_DEC_09_0930),
+    # Written on 9 Dec's closing boards for the 10 Dec session. Grades Monomark,
+    # Swara and -- two sessions late -- Matangi against what this page expected
+    # of them, and corrects Encube's QIB figure to the board's own 237.95x.
+    "2026-12-10": (IPOS_2026_12_10, LEAD_DEC_10, FOOTNOTE_DEC_10),
 }
 
 
