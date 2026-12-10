@@ -1,0 +1,323 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pre-session read — 2026-12-11</title><style>/* Trading Book — dark fintech dashboard theme.
+   Palette: Tailwind CSS colour scales (MIT). Type: Inter where installed, system sans otherwise.
+
+   Dark since 2026-09-26, and light before that. The light theme's reasoning was
+   that the pages are read beside Trendlyne, Screener and Kite, all of which are
+   light — a fair argument that the owner has now overruled, which is the end of
+   it.
+
+   Every colour is a variable here and a reference everywhere else, so a future
+   swap is this block again and nothing else. That was already nearly true and
+   is now enforced by `tests/scanning/test_theme.py`: the eleven literals
+   that had leaked into rules below — a hardcoded #f8fafc table head, the light
+   rgba in the sticky nav's fade, the pale badge borders — were the reason the
+   first dark build had white strips across it. */
+:root{
+  /* Surfaces climb: canvas is the page, card sits on it, line divides them. */
+  --canvas:#0b1220;--card:#131c2e;--line:#22304a;--line-strong:#33425e;
+  --ink:#e8edf7;--ink-2:#b9c4d6;--muted:#8695ad;--faint:#64748b;
+  /* Accents are the 400-series rather than the 600s: on a dark ground the
+     darker shades stop reading as colour and start reading as grey. */
+  --blue:#60a5fa;--blue-ink:#93c5fd;--blue-50:#16233c;--blue-100:#1d3358;
+  --green:#4ade80;--green-50:#10241a;--green-100:#17351f;
+  --red:#f87171;--red-50:#2a1416;--red-100:#3d1a1d;
+  --amber:#fbbf24;--amber-50:#291d09;--amber-100:#3a2a0c;
+  /* Borders for the tinted chips, which used pale literals on the light theme. */
+  --green-line:#1f5133;--red-line:#6b2b2b;--amber-line:#5c4312;
+  /* Chart series. Categorical slots, deliberately separate from the semantic
+     accents: a chart that paints its series with --blue and --amber inherits
+     whatever those two mean in the current theme, and the public book's own
+     theme maps --blue onto its gold -- which put two near-identical golds on a
+     two-series chart (dE 4.4, against a floor of 15). A series colour's only
+     job is to be told apart from the next one, so it gets its own token.
+     Validated on this canvas: dE 33.0 normal, 29.9 protan. */
+  --series-1:#60a5fa;--series-2:#fbbf24;--series-neutral:#b9c4d6;
+  --head:#18233a;          /* table heads, one step off the card */
+  --canvas-fade:rgba(11,18,32,0);   /* must match --canvas, alpha 0 */
+  --pass:var(--green);--pass-bg:var(--green-100);--fail:var(--red);--fail-bg:var(--red-100);--warn:var(--amber);--warn-bg:var(--amber-100);
+  --sans:"Inter",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.25);--radius:12px;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-ink)}
+.wrap{max-width:1560px;margin:0 auto;padding:28px 24px 80px}
+/* masthead */
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 6px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.025em;margin:0 0 2px;color:var(--ink)}
+.stamp{color:var(--muted);font-size:13px;margin:0 0 20px}
+/* verdict */
+.plate{background:var(--red-50);border:1px solid var(--red-100);border-left:5px solid var(--red);border-radius:var(--radius);padding:16px 20px;margin:0 0 18px}
+.plate.open{background:var(--green-50);border-color:var(--green-100);border-left-color:var(--green)}
+.plate .state{font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--red)}
+.plate.open .state{color:var(--green)}
+.plate p{margin:6px 0 0;color:var(--ink-2);font-size:13px;line-height:1.6;max-width:110ch}
+/* KPI cards */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 20px}
+.glance > div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px 12px;position:relative;overflow:hidden}
+.glance > div::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--blue)}
+.glance > div:first-child::before{background:var(--green)}
+.glance .n{font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.glance .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:600}
+/* section chips */
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;position:sticky;top:0;z-index:5;padding:10px 0;
+  background:linear-gradient(var(--canvas) 85%,var(--canvas-fade))}
+nav.toc a{font-size:12.5px;font-weight:600;color:var(--ink-2);text-decoration:none;background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow)}
+nav.toc a:hover{border-color:var(--blue);color:var(--blue-ink);background:var(--blue-50)}
+/* sections */
+h2{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:34px 0 6px;padding-left:12px;border-left:4px solid var(--blue);line-height:1.2;scroll-margin-top:64px}
+.lead{color:var(--muted);font-size:13px;margin:6px 0 4px;max-width:110ch;line-height:1.6}
+.sub{color:var(--ink-2);font-size:12.5px;margin:16px 0 8px;font-weight:600}
+/* folded sections: reference material, open on demand */
+/* The heading's margin moves onto the <details> so the summary is a single
+   flex line: left on the h2 it pushes the row down and the count pill floats
+   above the title it belongs to. */
+details.folded{scroll-margin-top:64px;margin:34px 0 6px}
+details.folded>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+details.folded>summary::-webkit-details-marker{display:none}
+details.folded>summary h2{margin:0}
+details.folded>summary h2::after{content:"\25B8";display:inline-block;margin-left:10px;font-size:14px;
+  color:var(--muted);transition:transform .15s ease;transform-origin:center}
+details.folded[open]>summary h2::after{transform:rotate(90deg)}
+.folded-hint{color:var(--muted);font-size:11px;text-transform:uppercase;
+  letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+details.folded>summary:hover h2{color:var(--blue-ink)}
+details.folded>summary:hover h2::after{color:var(--blue)}
+details.folded>summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+/* Printing and find-on-page must not depend on somebody having clicked. An
+   archived page that hides rows the reader cannot reach is a page that lost
+   them. */
+@media print{details.folded>summary h2::after{display:none}
+  details.folded:not([open])>*{display:block}}
+/* a folded table inside an open section: the caption is the control */
+details.folded-table{margin:16px 0 8px}
+details.folded-table>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+details.folded-table>summary::-webkit-details-marker{display:none}
+details.folded-table>summary .sub{margin:0}
+details.folded-table>summary .sub::after{content:"\25B8";display:inline-block;margin-left:8px;
+  font-size:12px;color:var(--muted);transition:transform .15s ease}
+details.folded-table[open]>summary .sub::after{transform:rotate(90deg)}
+details.folded-table>summary:hover .sub{color:var(--blue-ink)}
+details.folded-table>summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+details.folded-table>.scroll,details.folded-table>.cards{margin-top:8px}
+@media print{details.folded-table>summary .sub::after{display:none}
+  details.folded-table:not([open])>*{display:block}}
+/* table filters — radios and sibling selectors, no script. The rules that
+   bind a chip to its rows name per-table ids, so they are generated in
+   `report.py`; everything that is the same for every table is here. Printing
+   drops the chips and shows every row: a printed table that silently omits
+   rows is a document that lies about what was scanned. */
+.filtered{position:relative}
+.filtered>input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.filterbar b{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);margin-right:2px}
+.filterbar label{cursor:pointer;font-size:11px;line-height:1;padding:5px 9px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);white-space:nowrap}
+.filterbar label:hover{border-color:var(--blue);color:var(--blue-ink)}
+.filterbar label i{font-style:normal;color:var(--faint);margin-left:5px;font-size:10px}
+@media print{.filterbar{display:none}.filtered tbody tr{display:table-row!important}}
+/* tables */
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 8px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;z-index:1;background:var(--head);text-align:right;padding:10px 12px;border-bottom:1px solid var(--line-strong);
+  color:var(--muted);font-weight:600;white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink-2)}
+tbody tr:hover td{background:var(--blue-50)}
+tbody tr:last-child td{border-bottom:none}
+th.l,td.l{text-align:left}
+td.l:first-child{font-weight:700;color:var(--ink);font-family:var(--mono);font-size:12.5px}
+td.l a{color:var(--blue-ink);text-decoration:none;font-weight:600}
+td.l a:hover{text-decoration:underline}
+.pass{color:var(--pass);font-weight:700}.fail{color:var(--fail);font-weight:600}.warn{color:var(--warn);font-weight:600}
+td.pass.l span,td.fail.l span,td.warn.l span{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:11px;letter-spacing:.02em;border:1px solid transparent}
+td.pass.l span{background:var(--pass-bg);color:var(--green);border-color:var(--green-line)}
+td.fail.l span{background:var(--fail-bg);color:var(--red);border-color:var(--red-line)}
+td.warn.l span{background:var(--warn-bg);color:var(--amber);border-color:var(--amber-line)}
+.empty{color:var(--muted);font-style:italic;padding:14px 4px;margin:0;font-size:13px;background:var(--card);border:1px dashed var(--line-strong);border-radius:var(--radius);padding:14px 16px}
+.note{color:var(--ink-2);font-size:13px;margin:10px 0 0;max-width:110ch;line-height:1.65}
+.note strong{color:var(--ink)}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;max-width:110ch}
+code{font-family:var(--mono);font-size:.9em;background:var(--blue-50);color:var(--blue-ink);padding:1px 5px;border-radius:4px}
+@media (max-width:640px){.wrap{padding:16px 12px 48px}h1{font-size:24px}h2{font-size:17px}.glance .n{font-size:22px}}
+@media print{body{background:var(--canvas)}.wrap{max-width:none;padding:0}nav.toc{display:none}.scroll{overflow:visible;box-shadow:none}
+  thead th{position:static}h2{break-after:avoid}tr{break-inside:avoid}.glance{break-inside:avoid}}
+
+/* ── components: the shortlist as panels, not rows ───────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(316px,1fr));gap:14px;margin:12px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:14px 16px 13px;display:flex;flex-direction:column;gap:9px}
+.card header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h3{margin:0;font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--blue-ink)}
+.badge{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blue-50);
+  color:var(--blue-ink);border:1px solid var(--blue-100);white-space:nowrap}
+.badge.pass{background:var(--green-100);color:var(--green);border-color:var(--green-line)}
+.badge.fail{background:var(--red-100);color:var(--red);border-color:var(--red-line)}
+.badge.warn{background:var(--amber-100);color:var(--amber);border-color:var(--amber-line)}
+.card .meta{margin:-2px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+/* gate lights */
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dot{font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:6px;
+  background:var(--head);color:var(--faint);border:1px solid var(--line);cursor:default}
+.dot.pass{background:var(--green-50);color:var(--green);border-color:var(--green-line)}
+.dot.fail{background:var(--red-50);color:var(--red);border-color:var(--red-line)}
+.dot.warn{background:var(--amber-50);color:var(--amber);border-color:var(--amber-line)}
+.signals{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.signals .dot{font-size:11.5px;padding:4px 11px;border-radius:999px;background:var(--card)}
+/* a figure against its limit */
+.bar{display:flex;flex-direction:column;gap:3px}
+.barhead{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--muted)}
+.barhead b{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.barhead b.pass{color:var(--green)}.barhead b.fail{color:var(--red)}.barhead b.warn{color:var(--amber)}
+.track{position:relative;height:7px;background:var(--head);border-radius:999px;overflow:hidden}
+.track .fill{height:100%;border-radius:999px;background:var(--blue)}
+.track .fill.pass{background:var(--green)}.track .fill.fail{background:var(--red)}.track .fill.warn{background:var(--amber)}
+.track i{position:absolute;top:-2px;width:2px;height:11px;background:var(--ink-2);opacity:.55;border-radius:1px}
+.barfoot{font-size:10.5px;color:var(--faint);min-height:1px}
+/* labelled figures */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px 10px;margin:2px 0 0}
+.stats div{display:flex;flex-direction:column;gap:1px}
+.stats dt{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.stats dd{margin:0;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.stats dd.pass{color:var(--green)}.stats dd.fail{color:var(--red)}.stats dd.warn{color:var(--amber)}
+.cardnote{margin:4px 0 0;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.cardnote.fail{color:var(--red)}.cardnote.warn{color:var(--amber)}.cardnote.pass{color:var(--green)}
+/* data bars inside a table cell */
+.cellbar{position:relative;display:inline-block;padding:1px 6px;border-radius:4px;z-index:0}
+.cellbar::before{content:"";position:absolute;inset:0;width:var(--w);background:var(--blue-100);
+  border-radius:4px;z-index:-1;opacity:.75}
+td.pass .cellbar::before{background:var(--green-100)}
+td.fail .cellbar::before{background:var(--red-100)}
+td.warn .cellbar::before{background:var(--amber-100)}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+@media print{.cards{grid-template-columns:repeat(3,1fr)}.card{break-inside:avoid;box-shadow:none}}
+
+/* ── headlines ───────────────────────────────────────────────────────────── */
+.links{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.links li{font-size:12.5px;line-height:1.45;padding-left:11px;position:relative;color:var(--ink-2)}
+.links li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+.links li.pass::before{background:var(--green)}
+.links li.fail::before{background:var(--red)}
+.links li a{color:var(--ink-2);text-decoration:none}
+.links li a:hover{color:var(--blue-ink);text-decoration:underline}
+.links li.pass a{color:var(--green)}
+.links li.fail a{color:var(--red)}
+.links li span{display:block;font-size:10.5px;color:var(--faint);margin-top:1px}
+td.l a{color:var(--blue-ink);text-decoration:none}
+td.l a:hover{text-decoration:underline}
+/* setup charts — ported from the Telegram chart service, drawn as SVG.
+   In the row, not under the table: a half-screen chart per name is a page
+   nobody scrolls, and the picture belongs beside the numbers it describes. */
+svg.spark{display:block;width:340px;height:124px}
+td:has(> svg.spark){padding:6px 10px;width:360px}
+/* The full-size version, for a page about one name. */
+.figures{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;margin:10px 0 12px}
+.fig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:12px 14px 10px;overflow:hidden}
+.fig h3{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+  font-family:var(--mono)}
+.fig svg.chart{display:block;width:100%;height:auto;aspect-ratio:720/260}
+/* Breadth charts carry their own aspect ratio in the viewBox: the market one
+   spans the grid, the sector multiples fill one cell, and both are drawn from
+   a viewBox matching that width so their text renders at the same size. */
+.fig svg.breadth{display:block;width:100%;height:auto}
+.fig--wide{grid-column:1/-1}
+.fig figcaption{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.5}
+@media (max-width:640px){.figures{grid-template-columns:1fr}}
+@media print{.fig{break-inside:avoid;box-shadow:none}}
+
+/* morning-book-shared-theme */
+:root{color-scheme:light;--canvas:#fff;--card:#fff;--head:#f8fafc;--line:#e5e7eb;--line-strong:#cbd5e1;--ink:#0f172a;--ink-2:#334155;--muted:#64748b;--faint:#94a3b8;--blue:#2563eb;--blue-ink:#1d4ed8;--blue-50:#eff6ff;--blue-100:#dbeafe;--green:#059669;--green-50:#ecfdf5;--green-100:#d1fae5;--green-line:#a7f3d0;--red:#dc2626;--red-50:#fef2f2;--red-100:#fee2e2;--red-line:#fecaca;--amber:#b45309;--amber-50:#fffbeb;--amber-100:#fef3c7;--amber-line:#fde68a;--series-1:#2563eb;--series-2:#b45309;--series-neutral:#334155;--canvas-fade:rgba(255,255,255,0);--shadow:0 1px 2px rgba(15,23,42,.04),0 12px 30px rgba(15,23,42,.06);--radius:14px}
+html.dark{color-scheme:dark;--canvas:#0f172a;--card:#111827;--head:#172033;--line:#293548;--line-strong:#475569;--ink:#f8fafc;--ink-2:#cbd5e1;--muted:#94a3b8;--faint:#64748b;--blue:#60a5fa;--blue-ink:#93c5fd;--blue-50:#172554;--blue-100:#1e3a8a;--green:#34d399;--green-50:#052e2b;--green-100:#064e3b;--green-line:#065f46;--red:#fb7185;--red-50:#450a0a;--red-100:#7f1d1d;--red-line:#991b1b;--amber:#fbbf24;--amber-50:#422006;--amber-100:#713f12;--amber-line:#92400e;--series-1:#60a5fa;--series-2:#fbbf24;--series-neutral:#cbd5e1;--canvas-fade:rgba(15,23,42,0);--shadow:none}
+html{color-scheme:light;background:var(--canvas)}
+body{background:var(--canvas);color:var(--ink);font-size:15px;background-image:radial-gradient(520px circle at var(--pointer-x,50%) var(--pointer-y,0%),rgba(37,99,235,.10),transparent 68%),radial-gradient(circle at 85% 22%,rgba(124,58,237,.045),transparent 20%);transition:background .45s ease-out}
+body::before{display:none}.dark body{background-image:radial-gradient(560px circle at var(--pointer-x,50%) var(--pointer-y,0%),rgba(96,165,250,.15),transparent 68%),radial-gradient(circle at 85% 22%,rgba(167,139,250,.07),transparent 22%)}.wrap{max-width:none;width:100%;padding:22px 32px 80px}.mb-nav{box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;margin:0 0 28px;padding:0 0 15px;border-bottom:1px solid var(--line);font-size:13px}.mb-nav a{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:750;text-decoration:none}.mb-nav a:hover{color:var(--blue)}.mb-nav b{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--blue);color:#fff;font-size:16px}.mb-nav small{color:var(--muted);font-weight:650}.mb-theme{margin-left:auto;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:17px;cursor:pointer}.mb-theme:hover{background:var(--blue-50);color:var(--blue)}body>.mb-nav{min-height:64px;margin-bottom:28px;padding:13px 38px 14px}header.top{position:relative;overflow:hidden;margin:0 0 28px;padding:30px 32px 28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue-50) 88%,var(--card)),var(--card) 62%,color-mix(in srgb,var(--blue) 8%,var(--card)));box-shadow:var(--shadow)}header.top::after{content:"";position:absolute;width:310px;height:310px;right:-100px;top:-180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 18%,transparent),transparent 68%);pointer-events:none}header.top>*{position:relative;z-index:1}.wrap>.eyebrow{display:inline-flex;padding:6px 10px;border-radius:999px;background:var(--blue-50);border:1px solid var(--blue-100)}.wrap>.eyebrow+h1{margin-top:12px}
+.eyebrow{color:var(--blue)}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;margin-bottom:7px}.stamp{color:var(--muted)}.plate,.plate.open,.scroll,.glance>div,.card,figure,.tbl-scroll,.stat,.act,.mrow{box-shadow:var(--shadow)}nav.toc{background:linear-gradient(var(--canvas) 85%,var(--canvas-fade))}.plate{border-radius:16px}.glance>div::before,.stat::before{background:var(--blue)}.glance>div:first-child::before{background:var(--green)}h2,.sec-head h2{border-left-color:var(--blue)}
+/* Institutional presentation: information hierarchy over decoration. */
+html.dark{--canvas:#0d0d0c;--card:#171715;--head:#1d1c19;--line:#35332d;--line-strong:#514b3c;--ink:#f4f0e7;--ink-2:#d0c7b8;--muted:#9f9686;--faint:#70695e;--blue:#d7a84e;--blue-ink:#f1ca7a;--blue-50:#272114;--blue-100:#46371d;--green:#72c98c;--green-50:#142419;--green-100:#1c3825;--green-line:#31553a;--red:#ec7d70;--red-50:#321816;--red-100:#51231f;--red-line:#74342c;--amber:#e4b759;--amber-50:#302713;--amber-100:#4b3c1c;--amber-line:#70571f;--series-1:#d7a84e;--series-2:#8fb8e8;--series-neutral:#d0c7b8}.dark body{background-color:#0d0d0c;background-image:linear-gradient(rgba(216,168,78,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(216,168,78,.035) 1px,transparent 1px),radial-gradient(700px circle at var(--pointer-x,50%) var(--pointer-y,0%),rgba(216,168,78,.12),transparent 66%)}.dark .mb-nav{border-bottom-color:#35332d}.dark .mb-nav b{border-radius:6px;background:#f4f0e7;color:#171715}.dark .mb-theme{border-color:#514b3c}.dark header.top{border-color:#514b3c;background:linear-gradient(135deg,#1b1a17,#151512 68%,#241e14)}.dark .glance>div,.dark .card,.dark figure,.dark .tbl-scroll,.dark .stat,.dark .act,.dark .mrow,.dark .scroll{border-color:#35332d;background:#171715}.dark nav.toc a{border-radius:5px;box-shadow:none}.dark h1,.dark h2,.dark h3{letter-spacing:-.035em}.dark .plate{border-radius:8px}.dark .plate,.dark .plate.open{box-shadow:none}.dark .wrap>.eyebrow{border-radius:4px}.dark td,.dark .prose p,.dark p{color:#d0c7b8}.dark .stamp,.dark .lede{color:#9f9686}
+@media(max-width:640px){.wrap{padding:16px 16px 52px}.mb-nav{margin-bottom:22px}.mb-nav small{font-size:11px}body>.mb-nav{min-height:58px;padding:10px 16px 11px}h1{font-size:30px}}
+</style></head><body><nav class="mb-nav" aria-label="Trading Book"><a href="../../"><b aria-hidden="true">↗</b><span>Trading Book</span></a><button class="mb-theme" type="button" aria-label="Switch to dark theme" title="Change theme">◐</button></nav><script>(function(){try{if(localStorage.getItem('trading-book-theme')!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('pointermove',function(e){document.documentElement.style.setProperty('--pointer-x',e.clientX+'px');document.documentElement.style.setProperty('--pointer-y',e.clientY+'px')},{passive:true});var b=document.querySelector('.mb-theme');if(!b)return;function s(){var d=document.documentElement.classList.contains('dark');b.textContent=d?'☀':'◐';b.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')}s();b.addEventListener('click',function(){document.documentElement.classList.toggle('dark');try{localStorage.setItem('trading-book-theme',document.documentElement.classList.contains('dark')?'dark':'light')}catch(e){}s()})})();</script><div class="wrap"><p class="eyebrow">equity-service · cortex · 2026-12-11</p><h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Friday 11 December, written off Thursday&rsquo;s close. <strong>The Nifty 50 fell 0.93% to 25,722, and not one of the seventeen sector and broad indices on our board closed higher.</strong> <b>Thirteen of the fifty advanced and thirty-seven declined, but volume fell 19.82%</b>, so by the strict definition it was not a distribution day. <b>Media fell 1.91%, IT 1.85% and Metal 1.62%. Auto lost only 0.08% and PSU Bank 0.09%, the mildest on the board.</b> <b>India VIX rose 0.48% to 14.52.</b> The tape overnight was a <b>25 basis-point US rate rise to 4.00&ndash;4.25%</b>, with two more signalled for 2027.</p>
+<p class="sub"><strong>&#9888; Both gates are shut again, the same verdict as Thursday.</strong> <b>Breadth reads 50.05% of the scanned universe above its own 20-day average, against a five-session mean of 52.22%. That is 2.17 points under.</b> <b>Our computed trend board still reads DOWNTREND: six distribution days and no follow-through day.</b> MarketSmith still reads Confirmed Uptrend with one distribution day, and now writes that a downgrade to Under Pressure is possible. <b>Nothing new is to be armed off Thursday&rsquo;s scan</b>, including every one of the 55 names in the setup tables below. <b>MarketSmith&rsquo;s own pre-open mail for Friday arrives between 08:39 and 09:03 and is not in this page</b>; the 10 December mails are read in full at the foot. <b>Nothing on this page may be read as an instruction to buy.</b></p>
+
+<h3 class="sub" id="pre-divergence">&#9888; A correction to Thursday&rsquo;s page, and why it changes nothing</h3>
+<p class="note"><strong>Thursday&rsquo;s page suspected that its own breadth row was stale, and it was.</strong> <b>That row repeated the previous session to the hundredth: 53.54% against 53.60%. It has since been recomputed, and 9 December actually read 53.06% against a mean of 52.62%. Breadth was OPEN that session, not shut.</b> <b>The verdict for Thursday does not change, because the trend gate was shut on its own.</b> But the claim of a fifth consecutive breadth refusal is withdrawn. <b>The sequence was 0.39 points under on 3 December, then 3.66, 4.58 and 0.06, then open on 9 December, and now 2.17 under.</b></p>
+<p class="note"><strong>This refusal is not a near miss.</strong> <b>Breadth lost three points in one session, from 53.06% to 50.05%.</b> Barely half the scanned universe now closes above its own 20-day average. <b>The index itself is still 0.55% above its 20-day average on our board</b> (0.37% above its 21-day on MarketSmith&rsquo;s), so the cushion that made Thursday&rsquo;s page say &ldquo;price is fine, participation is not&rdquo; has nearly gone.</p>
+<p class="note"><strong>Where the money has gone, measured over two horizons.</strong> Twenty sessions: <b>IT +6.81%, PSU Bank +6.79%, Healthcare +6.03%, Pharma +5.15%, Bank +5.06%, Realty +4.70%, FMCG +3.91%, Financial Services +3.11%</b>, against <b>Nifty 50 +1.84%</b>, with <b>Metal &minus;8.14%, Media &minus;4.20% and Energy &minus;2.17%</b> at the bottom. Five sessions: <b>IT +6.81%, PSU Bank +4.00%</b>; <b>Media &minus;2.61%, Realty &minus;1.87%, Energy &minus;1.40%</b>. <b>IT still leads on both horizons</b>, even after the worst day on the board but one. All of its twenty-session gain came in the last five sessions, so Thursday&rsquo;s fall was against a very fresh move.</p>
+
+<h3 class="sub" id="pre-rotation">What Thursday actually did, across the full board</h3>
+<p class="sub">All seventeen indices read from the exchange archive and stamped 10 December. <b>None of the seventeen closed higher.</b></p>
+<div class="scroll"><table><thead><tr><th class="l">index</th><th>10 Dec move</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l">Auto &middot; PSU Bank</td><td class="bad">&minus;0.08% &middot; &minus;0.09%</td><td class="l"><b>the mildest on the board</b>; PSU Bank still +6.79% over twenty sessions</td></tr>
+<tr><td class="l">Next 50 &middot; Pharma &middot; FMCG</td><td class="bad">&minus;0.36% &middot; &minus;0.44% &middot; &minus;0.46%</td><td class="l"><b>Pharma still carries no distribution day</b> on our board</td></tr>
+<tr><td class="l">Energy &middot; Healthcare &middot; Realty</td><td class="bad">&minus;0.57% &middot; &minus;0.58% &middot; &minus;0.64%</td><td class="l">Energy is one of the three standing disagreements</td></tr>
+<tr><td class="l">Bank &middot; Consumer Durables &middot; Midcap 150</td><td class="bad">&minus;0.66% &middot; &minus;0.67% &middot; &minus;0.77%</td><td class="l">Midcap 150 still Under Pressure, three distribution days</td></tr>
+<tr><td class="l">Smallcap 100 &middot; Financial Services</td><td class="bad">&minus;0.88% &middot; &minus;0.88%</td><td class="l">Smallcap 100 still a Rally Attempt that has <b>never confirmed</b></td></tr>
+<tr><td class="l"><b>Nifty 50</b></td><td class="bad"><b>&minus;0.93%</b></td><td class="l"><b>25,722 on 13 advancing and 37 declining, volume &minus;19.82%</b></td></tr>
+<tr><td class="l"><b>Metal &middot; IT &middot; Media</b></td><td class="bad"><b>&minus;1.62% &middot; &minus;1.85% &middot; &minus;1.91%</b></td><td class="l"><b>IT took its first distribution day</b>; Metal and Media are both now Under Pressure on MarketSmith&rsquo;s board</td></tr>
+<tr><td class="l">India VIX</td><td class="l">14.52, <b>+0.48%</b></td><td class="l"><b>deliberately kept off the sector chart</b>, it is not a sector</td></tr>
+</tbody></table></div>
+<p class="note"><strong>&#9888; Our sector board and MarketSmith&rsquo;s still disagree in three places, and the disagreements have moved.</strong> <b>Media: we read Downtrend with six distribution days; they read Uptrend Under Pressure, added on Thursday. Metal: we read Rally Attempt with eight, day 11; they read Under Pressure. Energy: we read Under Pressure with four; they read Confirmed Uptrend.</b> <b>On Media and Metal the two boards now point the same way and disagree only on how bad it is.</b> Energy is the one real disagreement left.</p>
+<p class="note"><strong>The cleanest sector trend took its first mark.</strong> <b>IT now carries one distribution day, up from zero</b>, on the day it fell 1.85%. <b>Pharma and Healthcare still carry none.</b> MarketSmith&rsquo;s strongest industry group over five days is Computer&ndash;Tech Services, +6.76%, which is the same leadership seen from the other side.</p>
+
+<h3 class="sub" id="pre-distribution">A broad fall on lighter volume</h3>
+<p class="note"><strong>The arithmetic underneath Thursday&rsquo;s &minus;0.93%.</strong> <b>Thirty-seven of the fifty declined, on volume 19.82% lower than Wednesday.</b> A fall on lighter trade is selling without urgency, and the strict count does not mark it. <b>MarketSmith&rsquo;s count stays at one; ours stays at six.</b> <b>Their own text says the index is now 0.37% above its 21-day average, 6.42% above its 50-day and 2.47% below its 52-week high, and that a downgrade to Under Pressure is possible.</b> If they downgrade, the two boards stop arguing about whether the trend is there and start agreeing that it is in trouble.</p>
+<p class="note"><strong>The heaviest single-name damage, from their list.</strong> <b>Reliance &minus;3.48%, JSW Steel &minus;3.21%, HCL Tech &minus;3.00%, Infosys &minus;1.98%, Hindalco &minus;1.92%</b>, against <b>BEL +1.85%, M&amp;M +1.19%, Maruti +1.18%, Eternal +1.07%, Grasim +1.02%</b>. <b>Index heavyweights in energy, IT and metals, which is where the index lost its ground.</b></p>
+
+<h3 class="sub" id="pre-gates">&#9888; Both gates shut &mdash; no new entries on Friday</h3>
+<div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">verdict</th></tr></thead><tbody>
+<tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>50.05%</b> above their 20-day average, against a five-session mean of <b>52.22%</b> &mdash; <b>2.17 points below it</b>. It was open on 9 December after the correction above</td><td class="l bad"><span>SHUT</span></td></tr>
+<tr><td class="l"><b>The index trend</b></td><td class="l"><b>Our computed board reads DOWNTREND: six distribution days counted, no follow-through day since.</b> <b>MarketSmith reads CONFIRMED UPTREND with one, and warns of a downgrade</b></td><td class="l bad"><span>SHUT</span></td></tr>
+</tbody></table></div>
+<p class="note"><strong>Both gates have to be open before anything new is armed, and on Friday morning neither is. That is the whole decision.</strong> <b>The resting triggers already at the broker are not affected.</b> They are live orders, and cancelling resting entries quietly is its own standing prohibition. <b>Protection does not pause with entries</b>: trailing, exits and reconciliation run as normal.</p>
+<p class="note"><strong>The four broad indices, unchanged in status.</strong> <b>Nifty 50 Confirmed Uptrend, two distribution days, day 25. Midcap 150 and Next 50 Under Pressure, three each. NIFTY Smallcap 100 a Rally Attempt on day 24, six distribution days.</b> Three of the four broad boards are something other than a confirmed uptrend.</p>
+
+<h3 class="sub" id="pre-entries">What Thursday did at the broker, and what rests into Friday</h3>
+<p class="sub">Read from the brokers after the close, not from our own records. <b>Thursday&rsquo;s one resting entry fired at the open in every account</b>. It was armed while the gates were open, and it is the trigger Wednesday&rsquo;s page described as missing by two and a half rupees.</p>
+<div class="scroll"><table><thead><tr><th class="l">account</th><th>names held</th><th>up / down</th><th>open P&amp;L</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>main</b></td><td>23</td><td class="pass">14 / 9</td><td class="pass"><b>+&#8377;2,38,918</b></td><td class="l">entry refused for funds, parked cash sold, then bought at a marketable limit at 11:04</td></tr>
+<tr><td class="l">second</td><td>20</td><td class="pass">13 / 7</td><td class="pass">+&#8377;25,558</td><td class="l">entry filled at the trigger at 09:33; <b>one holding sold at the open</b></td></tr>
+<tr><td class="l">third</td><td>22</td><td class="pass">12 / 10</td><td class="pass">+&#8377;48,217</td><td class="l">entry refused for funds, parked cash sold, then bought at 11:23; the leftover re-parked</td></tr>
+<tr><td class="l">fourth</td><td>0</td><td class="l">&mdash;</td><td class="l">&mdash;</td><td class="l"><b>could not trade</b>: the broker refuses orders until the exchange segment is enabled on the account</td></tr>
+</tbody></table></div>
+<p class="note"><strong>The entry was bought below its own trigger in two accounts, because the market opened above it and then came back.</strong> <b>The second account filled at &#8377;1,449.90 at 09:33. The main and third accounts were refused for want of cash, freed it from their parking fund only after that refusal, and bought at &#8377;1,433.10 and &#8377;1,432.40.</b> <b>It closed at &#8377;1,417, below all three fills, and its stop is unchanged.</b> <b>Freeing cash after a refusal, and never before one, is the rule</b>, and it was followed in both accounts.</p>
+<p class="note"><strong>&#9888; One oddity in the main account&rsquo;s parking fund is recorded rather than explained away.</strong> <b>A block of the fund was sold at 09:55 and bought back in full at 10:36, before the sale that actually funded the buy at 11:02.</b> The round trip cost a few paise a unit and changed nothing, but an unexplained sell and rebuy is exactly the kind of thing that should be traced, not ignored.</p>
+<p class="note"><strong>&#9888; The second account sold a holding at the open.</strong> <b>Its one share of the name MarketSmith dropped from their portfolio on 8 December was sold by a resting exit order at 09:15, at &#8377;23,455.</b> That name was held in the second account only, so the sale <b>closes one of the account breaks</b> Thursday&rsquo;s page listed.</p>
+<p class="note"><strong>&#9888; The account breaks that remain, said out loud.</strong> <b>One name is missing from the second and third accounts. Two more are missing from the second account only. One name is held in the third account only.</b> <b>The new entry is held in all three trading accounts</b>, so it adds no break. <b>The fourth account holds nothing</b>, and it will stay a break until it can trade.</p>
+<p class="note"><strong>The other accounts hold shares that are not ours, and they are left alone.</strong> <b>They are the account holders&rsquo; own, they are not named here, and nothing about them is reconciled, adjusted or acted on.</b> In one account a name we bought is also among the holder&rsquo;s own, so the broker shows one blended average for it.</p>
+<p class="note"><strong>&#9888; A fill arrives unprotected, and the recovery is manual.</strong> Every fill is adopted and reconciled against the broker before its stop can be relied on. <b>A stop check that reads our own records is not a check.</b></p>
+
+<h3 class="sub" id="pre-scan">What Thursday evening&rsquo;s scan actually found</h3>
+<p class="note"><strong>All six scanners were run, by hand, from Thursday&rsquo;s close.</strong> <b>The daily scan produced 55 actionable names from 1,116 symbols scanned. The weekly scan produced none from 705 candidates. Both fund scans produced none from 23 each. The reversal scan produced none from 478 candidates out of 810.</b> <b>Four of the six found nothing.</b> <b>Across the whole board, 82 names clear seven or more of the conditions and 2,684 rows carry a derived stop.</b></p>
+<p class="note"><strong>&#9888; Read the actionable count on this page as 55, not the 110 in the masthead above.</strong> <b>Two of the six scanners again returned the identical 55 names in the identical order.</b> The masthead adds both runs. <b>Nothing has been changed in the scanner</b>; which ruleset is correct is a rule decision.</p>
+<p class="note"><strong>&#9888; Fourteen of the names in the setup tables are already held</strong>, and they appear there with an entry, a stop and a size as though they were new: <b>ACUTAAS, ANGELONE, FREDUN, GCSL, GLAND, KPL, LAURUSLABS, MCX, NAVINFLUOR, PVRINOX, RPEL, SBC, TFCILTD and TIMEX.</b> <b>None of them is to be bought</b>, and with both gates shut none of the rest is either. <b>The book is the authority; the scanner is a list of names, not a list of instructions.</b></p>
+<p class="note"><strong>Where the scan and MarketSmith agree, reached separately.</strong> <b>INDOMIM, in their model portfolio, is on Thursday&rsquo;s pass list.</b> <b>No name on their buy watchlist passed.</b> We do not buy from their lists in any case.</p>
+<p class="note"><strong>What actually moved.</strong> <b>130 names moved 3% or more on Thursday</b>, in either direction. Of the fifteen names that ran hardest, five closed 20% or more above their own 20-day average, too extended to enter on any reading.</p>
+<p class="note"><strong>&#9888; The earnings diary has not been re-read for Friday.</strong> That check is run per name at the point of entry, and with both gates shut there is no entry to run it for. It is flagged so that its absence is not mistaken for an all-clear.</p>
+<p class="note"><strong>Institutional flows, Thursday.</strong> <b>FIIs net bought +&#8377;4,986 crore and DIIs +&#8377;3,944 crore</b>, both on the same side for once. <b>The FII five-session total is still &minus;&#8377;1,605 crore.</b> Over thirty sessions, <b>foreigners net bought +&#8377;1,32,759 crore against domestic institutions&rsquo; &minus;&#8377;37,216 crore</b>, buying on 25 of the 30 days. <b>Flows gate nothing here.</b></p>
+
+<h3 class="sub" id="pre-faults">&#9888; What is broken in the machinery behind this page</h3>
+<p class="note"><strong>This page was built late, by hand, in the early hours of Friday.</strong> <b>The evening build for the next session did not run on Thursday</b>, and the session watching the book did not pick it up after the close as it should have. <b>The close data was complete; the delay was ours.</b></p>
+<ol class="note">
+<li><strong>&#9888; The generated IPO board below says no mainboard issue is open or upcoming. That is wrong, for the seventh consecutive session.</strong> <b>The board defaults to empty when its source refuses</b>. <b>Several mainboard issues are open, closing or listing today</b>, and they are set out in the hand-written IPO review on this page.</li>
+<li><strong>&#9888; One scanner is a duplicate of another, so the masthead count above is exactly double.</strong> <b>Read it as 55, not 110.</b> Not fixed.</li>
+<li><strong>&#9888; The scheduled morning report build has not succeeded since 9 December.</strong> Its last success was the 9th; this page was built by hand instead.</li>
+<li><strong>&#9888; The 9 December breadth row was recomputed after publication.</strong> Set out at the top of this page. <b>The verdict on the 10th stands because the trend gate was shut on its own.</b> But a gate row that can be published stale and corrected a day later is a fault in its own right.</li>
+<li><strong>&#9888; The fourth account cannot trade.</strong> <b>Its orders are refused until the exchange segment is enabled at the broker</b>, which only the account holder can do. Thursday&rsquo;s entry is waiting for it at a capped price; it will not be chased beyond that.</li>
+<li><strong>&#9888; The two trend readings on this page still do not agree, and both are printed.</strong> <b>The gate reads DOWNTREND on six distribution days; the broad-index table reads the Nifty 50 as Confirmed Uptrend on two.</b> <b>For the purpose of arming anything, the gate decides, and it is shut.</b></li>
+<li><strong>The hand-written sections of this page are the ones that were read by eye, and that is not the same as the ones that are right.</strong> <b>&#9888; On any measured figure</b> &mdash; breadth, the gate verdicts, distribution days, prices, quantities and stops &mdash; <b>the generated number wins outright.</b></li>
+</ol>
+
+<h3>MarketSmith, 10 December &mdash; read in full</h3>
+<p><strong>Market Pulse: CONFIRMED UPTREND, one distribution day, with a downgrade warning.</strong> This is their Daily Big Picture, timed after Thursday&rsquo;s close. <b>The Fed raised rates by 25 basis points to 4.00&ndash;4.25% and signalled two more rises in 2027.</b> <b>The Nifty fell 0.93% to 25,722.</b> It opened at 25,891.15, reached 26,008.25 and fell to 25,704.40, <b>with 13 of the fifty advancing and 37 declining, on volume down 19.82%</b>, so not a distribution day. <b>It sits 0.37% above its 21-day average, 6.42% above its 50-day and 2.47% below its 52-week high.</b> <b>They write that a downgrade to Uptrend Under Pressure is possible.</b> They date the Confirmed Uptrend from 15 October; our board no longer carries a follow-through date at all.</p>
+<p class="note"><strong>Their sector board: two sectors under pressure now, not one.</strong> <b>Metal stays Uptrend Under Pressure, and Media is newly added to it.</b> Every other sector index reads Confirmed Uptrend on their board. <b>Their strongest industry group over five days is Computer&ndash;Tech Services, +6.76%.</b></p>
+<p class="note"><strong>Their rank-improvement lists name six of our holdings.</strong> <b>AARTIPHARM, LENSKART, LAURUSLABS, DRREDDY, ACUTAAS and PVRINOX</b> all appear among the names whose rankings improved, alongside CORONA, TIPSMUSIC and others. <b>That is corroboration of names we already hold, not a reason to add to any of them.</b></p>
+<p class="note"><strong>Their model portfolio fell 0.79%, and they made no changes.</strong> <b>NAVINFLUOR &minus;0.50% and SONACOMS &minus;0.99%, both held.</b> The heaviest falls inside their book were <b>IGIL &minus;4.93% and WELCORP &minus;3.09%</b>.</p>
+<p class="note"><strong>Their buy watchlist, unchanged.</strong> <b>Rossell Techsys, Marine Electricals, Quality Power Electrical Equipments, Inox India, Jyoti CNC Automation, Ramkrishna Forgings, BHEL, BSE, Aegis Vopak Terminals and Fine Organic Industries.</b> <b>Rossell Techsys is held in all three trading accounts.</b> None of the others cleared Thursday&rsquo;s own scan.</p>
+<p class="note"><strong>Their stock news, briefly.</strong> <b>RVNL signed an MoU with BEL. Galaxy Surfactants&rsquo; board considered its stock split. Monthly SIP inflows were &#8377;31,965 crore.</b></p>
+<p class="note"><strong>Their 10 December pre-open mail, for the overnight tape it described.</strong> <b>GIFT Nifty at 25,938.5, down 0.60%</b>, on the Fed rise. <b>US 10-year 4.92%, Brent $89.70, the Dollar Index 104.66, the rupee 92.53, gold $3,776.10.</b> <b>The Nikkei rose 1.4% to 60,181.</b> In their country list, <b>India is in Confirmed Uptrend and the United States is in Rally Attempt.</b> They recorded 9 December&rsquo;s flows as <b>FIIs +&#8377;3,412 crore and DIIs &minus;&#8377;654 crore</b>, matching this book&rsquo;s own figures.</p><footer>Written by hand the evening before, against that evening's build and a live read of the brokers. Also a section of <a href="2026-12-11.html#pre-session-read">the day's report</a>.</footer></div></body></html>
