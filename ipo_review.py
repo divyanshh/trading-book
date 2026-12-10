@@ -14108,6 +14108,17 @@ def _for_dec_11() -> list[IPO]:
             i = upd(i, call="LISTS TODAY (NSE Emerge) — final 2.61x, no premium; SKIP stood")
         elif n.startswith("Gujarat"):
             i = upd(i, gmp="₹0.5 (10-Dec 23:37; unchanged)")
+        # Inherited notes put "now" beside a price; each print is dated on its
+        # own card, so the word is dropped rather than left to read as live.
+        for old, new in (
+            ("&#8377;15, now <b>&#8377;13", "&#8377;15, then <b>&#8377;13"),
+            ("investorgain now reads <b>₹15</b>", "investorgain read <b>₹15</b>"),
+            ("the premium has now held at <b>&#8377;18</b>", "the premium had held at <b>&#8377;18</b>"),
+            ("~+20.2% after the haircut</b>, now the largest", "~+20.2% after the haircut</b>, then the largest"),
+        ):
+            i = replace(i, note=i.note.replace(old, new))
+        if i.band:
+            i = replace(i, band=i.band.replace(" — now on ", " — on "))
         out.append(i)
     return out
 
@@ -14124,9 +14135,9 @@ LEAD_DEC_11 = (
     "<strong>Mehta Hitech closed at 83.03x</strong> (NII 227.90x, retail 35.41x), up from 5.81x "
     "the day before, while its premium <i>fell</i> &#8377;24 &rarr; &#8377;21 (~+6.2%). "
     "Allotment is today and listing is 15 Dec. "
-    "<strong>Three issues list today</strong>: Integris (&#8377;12, ~&minus;0.1%), TMC "
-    "Transformers (&#8377;14, ~&minus;0.4%) and Travelstack (no premium, 0.96x). Nothing was "
-    "applied for in any of them. The 10-Dec card dated TMC&rsquo;s listing to 15 Dec, and that "
+    "<strong>Four issues list today</strong>: three on the main board, Integris (&#8377;12, "
+    "~&minus;0.1%), TMC Transformers (&#8377;14, ~&minus;0.4%) and Travelstack (no premium, "
+    "0.96x), and Shree Balajee on NSE Emerge. Nothing was applied for in any of them.The 10-Dec card dated TMC&rsquo;s listing to 15 Dec, and that "
     "date is corrected here. "
     "<strong>Two issues open today</strong>: Atomberg, whose premium went &#8377;29 &rarr; "
     "&#8377;40 (~+28.9%), stays WATCH on an unread P&amp;L, and OYO stays at &#8377;0.6 with "
