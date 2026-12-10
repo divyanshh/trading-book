@@ -14137,7 +14137,7 @@ LEAD_DEC_11 = (
     "Allotment is today and listing is 15 Dec. "
     "<strong>Four issues list today</strong>: three on the main board, Integris (&#8377;12, "
     "~&minus;0.1%), TMC Transformers (&#8377;14, ~&minus;0.4%) and Travelstack (no premium, "
-    "0.96x), and Shree Balajee on NSE Emerge. Nothing was applied for in any of them.The 10-Dec card dated TMC&rsquo;s listing to 15 Dec, and that "
+    "0.96x), and Shree Balajee on NSE Emerge. Nothing was applied for in any of them. The 10-Dec card dated TMC&rsquo;s listing to 15 Dec, and that "
     "date is corrected here. "
     "<strong>Two issues open today</strong>: Atomberg, whose premium went &#8377;29 &rarr; "
     "&#8377;40 (~+28.9%), stays WATCH on an unread P&amp;L, and OYO stays at &#8377;0.6 with "
