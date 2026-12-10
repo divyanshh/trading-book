@@ -13824,6 +13824,141 @@ FOOTNOTE_DEC_10 = (
 )
 
 
+def _for_dec_10_0930() -> list[IPO]:
+    """10 December, 09:30 open-slot pass over the 9-Dec-evening cards.
+
+    Premiums re-read from the investorgain board stamped 10-Dec 08:37
+    (Svatantra 05:55). Three moved: Lalbaba 55 -> 65, Atomberg 26 -> 29,
+    Encube 223 -> 213. No subscription figure is newer than the 9-Dec
+    17:06 day close -- bidding on the two openers starts at 10:00 -- so
+    the books are carried and said to be carried. Derived with
+    dataclasses.replace so no card is rewritten by hand and drifts."""
+    from dataclasses import replace
+
+    def upd(ipo, **kw):
+        extra = kw.pop("extra", "")
+        out = replace(ipo, **kw)
+        return replace(out, note=out.note + extra) if extra else out
+
+    out = []
+    for i in IPOS_2026_12_10:
+        n = i.name
+        if n.startswith("Encube"):
+            i = upd(
+                i,
+                call="LISTS TODAY (~10:00) — final 85.96x, QIB 237.95x; premium ₹223 → ₹213 (~+29.8%). Nothing was applied for",
+                gmp="₹213 (10-Dec 08:37; was ₹223)",
+                gmp_pct=32.42,
+                expected="~+29.8%",
+                extra=(
+                    " <strong>10 Dec 09:30 read.</strong> Premium <b>&#8377;213 = 32.42%, "
+                    "~+29.8% after the haircut</b>, down &#8377;10 overnight and ahead of "
+                    "the listing print. Not applied for; nothing to do. The listing price "
+                    "will be graded on the next page."
+                ),
+            )
+        elif n.startswith("Lalbaba"):
+            i = upd(
+                i,
+                call="WATCH — opens today; premium ₹55 → ₹65 (~+12.8%), but still ~70x post-issue earnings",
+                gmp="₹65 (10-Dec 08:37; was ₹55)",
+                gmp_pct=15.40,
+                expected="~+12.8%",
+                book="opens today — bidding starts 10:00; no figure read",
+                extra=(
+                    " <strong>10 Dec 09:30 read.</strong> The premium rose again, "
+                    "<b>&#8377;55 &rarr; &#8377;65 (15.40%, ~+12.8% after the haircut)</b> "
+                    "&mdash; &#8377;36 in three sessions from &#8377;29. The thing held "
+                    "against it, ~70x post-issue FY26 earnings, has not moved. "
+                    "<b>No apply-as until the day-1 book exists</b>; if it is taken at all it is a "
+                    "listing-day sell. The premium has risen into the open on every read so far; "
+                    "premiums that rise into an opening are also the ones that fall back on it."
+                ),
+            )
+        elif n.startswith("Atomberg"):
+            i = upd(
+                i,
+                gmp="₹29 (10-Dec 08:37; was ₹26)",
+                gmp_pct=22.83,
+                expected="~+20.2%",
+                call="WATCH — anchor book today; premium ₹26 → ₹29 (~+20.2%); the 68% OFS and the unread P&L still block an apply-as",
+                extra=(
+                    " <strong>10 Dec 09:30 read.</strong> Premium <b>&#8377;29 = 22.83%, "
+                    "~+20.2% after the haircut</b>, now the largest on the board with Encube "
+                    "listing. Anchor book is today; bidding 11&ndash;15 Dec. Still no profit "
+                    "figure read here, so still no apply-as."
+                ),
+            )
+        elif n.startswith("OYO"):
+            i = upd(
+                i,
+                gmp="₹0.6 (10-Dec 08:30; was ₹0.2)",
+                gmp_pct=4.62,
+                expected="~+2.0% — on a ₹0.6 premium, inside the error band",
+                extra=" <strong>10 Dec 09:30 read.</strong> Premium &#8377;0.6 on &#8377;13 (4.62%). Sixty paise is not a signal. Still no call.",
+            )
+        elif n.startswith("Gujarat"):
+            i = upd(i, gmp="₹0.5 (10-Dec 08:37; was ₹1)", gmp_pct=0.33, expected="~−2.3%")
+        elif n.startswith("Integris"):
+            i = upd(i, gmp="₹4 (10-Dec 08:37; was ₹3)", gmp_pct=0.85, expected="~−1.8%")
+        elif n.startswith("TMC"):
+            i = upd(i, gmp="₹4 (10-Dec 08:37; was ₹5)", gmp_pct=0.62, expected="~−2.0%")
+        elif n.startswith("Mehta"):
+            i = upd(
+                i,
+                gmp="₹24 (10-Dec 08:37; unchanged)",
+                extra=(
+                    " <strong>10 Dec 09:30 read.</strong> Premium unchanged at <b>&#8377;24 "
+                    "(10.00%, ~+7.4%)</b>. The latest book on any board is still the "
+                    "<b>9-Dec 17:06 day-2 close, 5.81x</b>, <em>not</em> today&rsquo;s; "
+                    "bidding shuts at 17:00 and the final will be read after it. Apply stands: "
+                    "one retail lot, sell on listing 15 Dec."
+                ),
+            )
+        elif n.startswith(("Social", "Milestone", "Veritas", "InCred")):
+            i = upd(i, gmp=i.gmp.split(" (")[0] + " (10-Dec 08:37; unchanged)")
+        out.append(i)
+    return out
+
+
+IPOS_2026_12_10_0930 = _for_dec_10_0930()
+
+LEAD_DEC_10_0930 = (
+    "<strong>10 December, 09:30 &mdash; the open-slot read over last night&rsquo;s page.</strong> "
+    "Premiums are re-read from the investorgain board stamped <b>10-Dec 08:37</b>; "
+    "<b>no subscription figure is newer than the 9-Dec 17:06 day close</b>, because bidding on "
+    "today&rsquo;s two openers starts at 10:00. Every book quoted below is a carried "
+    "day-close, not an intraday and not a final. "
+    "<strong>Three premiums moved.</strong> <b>Lalbaba &#8377;55 &rarr; &#8377;65</b> (15.40%, "
+    "~+12.8%): the largest premium among the issues still to open or bid, and still ~70x "
+    "post-issue earnings &mdash; WATCH, no apply-as. <b>Atomberg &#8377;26 &rarr; &#8377;29</b> "
+    "(22.83%, ~+20.2%), anchor book today, still WATCH on a 68% OFS and an unread P&amp;L. "
+    "<b>Encube &#8377;223 &rarr; &#8377;213</b> (32.42%, ~+29.8%) ahead of its listing; nothing "
+    "was applied for. "
+    "<strong>Mehta Hitech is unchanged and is still the one APPLY:</strong> &#8377;24 "
+    "(~+7.4%), one retail lot, listing-day sell, and it closes at 17:00 today &mdash; the "
+    "5.81x is yesterday&rsquo;s close. Social Worth (&#8377;7, ~+1.3%), Milestone (&#8377;5), "
+    "Veritas (&#8377;3) and InCred (&#8377;2) are unchanged; Milestone closes today at a 0.21x "
+    "day-2 book. "
+    "<strong>&#9888; The auto-generated board above still says no mainboard IPO is open.</strong> "
+    "It is wrong again; every figure on this card was read by hand. The remaining cards are "
+    "carried from the 9-Dec-evening page unchanged except where they say otherwise."
+)
+
+FOOTNOTE_DEC_10_0930 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped "
+    "<b>10-Dec 08:37</b> (OYO 08:30; Svatantra 05:55, no band or premium); investorgain "
+    "subscription board, last stamp <b>9-Dec 17:06</b> &mdash; a day close, not intraday, not "
+    "final. <strong>Haircut applied:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87), and the spread around it is wider than the haircut. Encube 32.42% "
+    "&rarr; ~+29.8%; Atomberg 22.83% &rarr; ~+20.2%; Lalbaba 15.40% &rarr; ~+12.8%; Mehta "
+    "10.00% &rarr; ~+7.4%; Social Worth 3.91% &rarr; ~+1.3%. Matangi (218.26x book, flat "
+    "listing) stays the standing evidence that subscription multiples do not forecast listing "
+    "gains. <strong>Odds are judgements</strong>, except the zero-premium rate (&minus;6.6% "
+    "average, above issue 29% of the time), which is measured."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -13911,7 +14046,8 @@ BY_DAY = {
     # Written on 9 Dec's closing boards for the 10 Dec session. Grades Monomark,
     # Swara and -- two sessions late -- Matangi against what this page expected
     # of them, and corrects Encube's QIB figure to the board's own 237.95x.
-    "2026-12-10": (IPOS_2026_12_10, LEAD_DEC_10, FOOTNOTE_DEC_10),
+    # 09:30 open-slot pass supersedes the 9-Dec-evening page; IPOS_2026_12_10 / LEAD_DEC_10 stay above.
+    "2026-12-10": (IPOS_2026_12_10_0930, LEAD_DEC_10_0930, FOOTNOTE_DEC_10_0930),
 }
 
 
