@@ -13959,6 +13959,199 @@ FOOTNOTE_DEC_10_0930 = (
 )
 
 
+def _for_dec_11() -> list[IPO]:
+    """11 December, written overnight on the 10-Dec closing boards.
+
+    Premiums from the investorgain board stamped 10-Dec 23:35-23:37;
+    books from the 10-Dec 17:06 day close (17:54 for the two that shut).
+    Grades Encube's listing against the ~+29.8% this page expected.
+    Derived with dataclasses.replace off the 10-Dec 09:30 cards so no card
+    is rewritten by hand and drifts."""
+    from dataclasses import replace
+
+    def upd(ipo, **kw):
+        extra = kw.pop("extra", "")
+        out = replace(ipo, **kw)
+        return replace(out, note=out.note + extra) if extra else out
+
+    out = []
+    for i in IPOS_2026_12_10_0930:
+        n = i.name
+        if n.startswith("Encube"):
+            i = upd(
+                i,
+                call="GRADED — listed ₹945 on NSE (+43.84%) and ₹950 on BSE (+44.60%) against an expected ~+29.8%. Nothing was applied for",
+                tone="pass",
+                gmp="₹213 (10-Dec 09:37 — the board stopped at listing)",
+                expected="~+29.8% expected · +43.8% actual",
+                extra=(
+                    " <strong>11 Dec grade.</strong> <b>Listed &#8377;945 on NSE (+43.84%) and "
+                    "&#8377;950 on BSE (+44.60%)</b> against a &#8377;657 issue, then traded "
+                    "&#8377;908&ndash;&#8377;972 on NSE through the morning. <b>The haircut "
+                    "expected ~+29.8%; the listing beat it by about fourteen points</b> &mdash; "
+                    "the premium understated this one, the opposite of its usual error. "
+                    "A 237.95x QIB book on a pure offer-for-sale is the shape that has "
+                    "listed strongest on these pages. Nothing was applied for, so nothing was "
+                    "earned; the grade is recorded so the haircut is judged on its misses in "
+                    "both directions."
+                ),
+            )
+        elif n.startswith("Mehta"):
+            i = upd(
+                i,
+                call="APPLIED-FOR CALL STOOD — closed at 83.03x FINAL (NII 227.90x); premium ₹24 → ₹21 (~+6.2%); allotment today, listing 15 Dec",
+                gmp="₹21 (10-Dec 23:37; was ₹24)",
+                gmp_pct=8.75,
+                expected="~+6.2%",
+                book="FINAL 83.03x — QIB 65.14x · NII 227.90x · retail 35.41x (10-Dec 17:54)",
+                extra=(
+                    " <strong>11 Dec read.</strong> The book went <b>5.81x &rarr; 83.03x on the "
+                    "last day</b>, NII 227.90x, retail 35.41x. At 35x retail one lot is roughly a "
+                    "one-in-thirty-five chance of allotment. The premium <i>fell</i> &#8377;3 into "
+                    "the close &mdash; a fourteen-fold jump in the book bought no extra premium, "
+                    "which is Matangi&rsquo;s lesson again. Allotment is today; if a lot is "
+                    "allotted, the plan is a listing-day sell on 15 Dec."
+                ),
+            )
+        elif n.startswith("Milestone"):
+            i = upd(
+                i,
+                call="CLOSED at 1.06x FINAL — cleared by a QIB book of 2.87x; premium ₹5 → ₹1 (~−2.2%). SKIP stood",
+                gmp="₹1 (10-Dec 23:37; was ₹5)",
+                gmp_pct=0.45,
+                expected="~−2.2%",
+                book="FINAL 1.06x — QIB 2.87x · NII 0.31x · retail 0.34x (10-Dec 17:54)",
+            )
+        elif n.startswith("Lalbaba"):
+            i = upd(
+                i,
+                call="WATCH — day-1 book 0.41x, premium ₹65 → ₹83 (~+17.1%); still ~70x post-issue earnings",
+                gmp="₹83 (10-Dec 23:37; was ₹65)",
+                gmp_pct=19.67,
+                expected="~+17.1%",
+                book="day 1 0.41x — QIB 0.06x · NII 0.65x · retail 0.51x (10-Dec 17:06)",
+                extra=(
+                    " <strong>11 Dec read.</strong> Premium up again, <b>&#8377;65 &rarr; "
+                    "&#8377;83</b>, &#8377;54 in four sessions, on a day-1 book of 0.41x with "
+                    "institutions at 0.06x. <b>The premium is running far ahead of the "
+                    "book</b>, and the valuation has not moved. Still WATCH; closes 14 Dec."
+                ),
+            )
+        elif n.startswith("Social"):
+            i = upd(
+                i,
+                call="SKIP — day-1 book 0.32x (NII 0.01x); premium ₹7 → ₹2 (~−1.5%)",
+                tone="fail",
+                gmp="₹2 (10-Dec 23:37; was ₹7)",
+                gmp_pct=1.12,
+                expected="~−1.5%",
+                book="day 1 0.32x — QIB 1.05x · NII 0.01x · retail 0.04x (10-Dec 17:06)",
+            )
+        elif n.startswith("Veritas"):
+            i = upd(
+                i,
+                call="SKIP — closes today; day-2 book 0.32x, premium ₹3 (~−1.8%)",
+                book="day 2 0.32x — QIB 1.00x · NII 0.04x · retail 0.06x (10-Dec 17:06)",
+                gmp="₹3 (10-Dec 23:37; unchanged)",
+            )
+        elif n.startswith("InCred"):
+            i = upd(
+                i,
+                call="SKIP — closes today; day-2 book 0.71x, premium ₹2 → ₹1.25 (~−1.6%)",
+                gmp="₹1.25 (10-Dec 23:37; was ₹2)",
+                gmp_pct=0.96,
+                expected="~−1.6%",
+                book="day 2 0.71x — QIB 2.19x · NII 0.15x · retail 0.13x (10-Dec 17:06)",
+            )
+        elif n.startswith("Atomberg"):
+            i = upd(
+                i,
+                call="WATCH — opens today; premium ₹29 → ₹40 (~+28.9%); the 68% OFS and the unread P&L still block an apply-as",
+                gmp="₹40 (10-Dec 23:37; was ₹29)",
+                gmp_pct=31.50,
+                expected="~+28.9%",
+                book="opens today — no figure read",
+                extra=(
+                    " <strong>11 Dec read.</strong> Premium <b>&#8377;29 &rarr; &#8377;40 "
+                    "(31.50%, ~+28.9%)</b>, the largest on the board. That is not a reason to "
+                    "apply without the profit figure, which this page has still not read. "
+                    "Bidding 11&ndash;15 Dec."
+                ),
+            )
+        elif n.startswith("OYO"):
+            i = upd(i, gmp="₹0.6 (10-Dec 23:35; unchanged)", book="opens today — no figure read")
+        elif n.startswith("Integris"):
+            i = upd(
+                i,
+                call="LISTS TODAY — premium ₹4 → ₹12 (~−0.1%) on a final 1.97x book; nothing was applied for",
+                gmp="₹12 (10-Dec 23:37; was ₹4)",
+                gmp_pct=2.54,
+                expected="~−0.1%",
+            )
+        elif n.startswith("TMC"):
+            i = upd(
+                i,
+                call="LISTS TODAY — premium ₹4 → ₹14 (~−0.4%) on a final 3.50x book; nothing was applied for",
+                dates="opened 4 Dec · closed 8 Dec · allotment 9 Dec · listing 11 Dec",
+                gmp="₹14 (10-Dec 23:37; was ₹4)",
+                gmp_pct=2.18,
+                expected="~−0.4%",
+                extra=(
+                    " <strong>11 Dec correction.</strong> The 10-Dec card said this lists on "
+                    "15 December. The board&rsquo;s own listing column reads <b>11 Dec</b>, "
+                    "with its two batch-mates, and the earlier date is withdrawn."
+                ),
+            )
+        elif n.startswith("Travelstack"):
+            i = upd(i, call="LISTS TODAY — closed undersubscribed at 0.96x with no premium; nothing was applied for")
+        elif n.startswith("Shree Balajee"):
+            i = upd(i, call="LISTS TODAY (NSE Emerge) — final 2.61x, no premium; SKIP stood")
+        elif n.startswith("Gujarat"):
+            i = upd(i, gmp="₹0.5 (10-Dec 23:37; unchanged)")
+        out.append(i)
+    return out
+
+
+IPOS_2026_12_11 = _for_dec_11()
+
+LEAD_DEC_11 = (
+    "<strong>11 December, written overnight on the 10-Dec closing boards.</strong> "
+    "Premiums from the investorgain board stamped <b>10-Dec 23:37</b>; books from the "
+    "<b>10-Dec 17:06</b> day close, and <b>17:54</b> for the two issues that shut. "
+    "<strong>Encube is graded:</strong> it listed <b>&#8377;945 on NSE (+43.84%)</b> and "
+    "&#8377;950 on BSE against the ~+29.8% this page expected. The haircut was about fourteen "
+    "points too cautious, and nothing was applied for. "
+    "<strong>Mehta Hitech closed at 83.03x</strong> (NII 227.90x, retail 35.41x), up from 5.81x "
+    "the day before, while its premium <i>fell</i> &#8377;24 &rarr; &#8377;21 (~+6.2%). "
+    "Allotment is today and listing is 15 Dec. "
+    "<strong>Three issues list today</strong>: Integris (&#8377;12, ~&minus;0.1%), TMC "
+    "Transformers (&#8377;14, ~&minus;0.4%) and Travelstack (no premium, 0.96x). Nothing was "
+    "applied for in any of them. The 10-Dec card dated TMC&rsquo;s listing to 15 Dec, and that "
+    "date is corrected here. "
+    "<strong>Two issues open today</strong>: Atomberg, whose premium went &#8377;29 &rarr; "
+    "&#8377;40 (~+28.9%), stays WATCH on an unread P&amp;L, and OYO stays at &#8377;0.6 with "
+    "no call. Lalbaba&rsquo;s premium rose to &#8377;83 on a day-1 book of 0.41x, which is "
+    "WATCH. Social Worth&rsquo;s premium fell to &#8377;2 and the call moves to SKIP. Veritas "
+    "(0.32x) and InCred (0.71x) close today as SKIPs. "
+    "<strong>&#9888; The auto-generated board above still says no mainboard IPO is "
+    "open.</strong> It is wrong for a seventh session. Every figure on these cards was read "
+    "by hand."
+)
+
+FOOTNOTE_DEC_11 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped "
+    "<b>10-Dec 23:35&ndash;23:37</b>; investorgain subscription board, <b>10-Dec 17:06</b> "
+    "(Mehta and Milestone finals 17:54). Encube&rsquo;s listing prices are from the exchange "
+    "debut reports of 10 Dec (NSE &#8377;945, BSE &#8377;950). "
+    "<strong>Haircut applied:</strong> 2.6 points off every premium (295 listings, "
+    "r&nbsp;=&nbsp;0.87). Atomberg 31.50% &rarr; ~+28.9%; Lalbaba 19.67% &rarr; ~+17.1%; "
+    "Mehta 8.75% &rarr; ~+6.2%. Encube is the latest miss: it was expected at ~+29.8% and "
+    "listed at +43.8%. The spread around the haircut is wider than the haircut itself. "
+    "<strong>The odds are judgements</strong>, except the zero-premium rate, which is measured "
+    "(&minus;6.6% average, above issue 29% of the time)."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -14048,6 +14241,8 @@ BY_DAY = {
     # of them, and corrects Encube's QIB figure to the board's own 237.95x.
     # 09:30 open-slot pass supersedes the 9-Dec-evening page; IPOS_2026_12_10 / LEAD_DEC_10 stay above.
     "2026-12-10": (IPOS_2026_12_10_0930, LEAD_DEC_10_0930, FOOTNOTE_DEC_10_0930),
+    # Written on 10 Dec's closing boards for the 11 Dec session; grades Encube.
+    "2026-12-11": (IPOS_2026_12_11, LEAD_DEC_11, FOOTNOTE_DEC_11),
 }
 
 
