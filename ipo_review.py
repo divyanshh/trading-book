@@ -14163,6 +14163,181 @@ FOOTNOTE_DEC_11 = (
 )
 
 
+def _for_dec_11_0930() -> list[IPO]:
+    """11 December, 09:30 open-slot pass over the overnight cards.
+
+    Premiums re-read from the investorgain board stamped 11-Dec 08:37:
+    every one is unchanged from 10-Dec 23:37. Books are the 10-Dec 17:06
+    day close -- bidding starts 10:00 -- so they are carried and said to
+    be carried. What is new is reading: Atomberg's P&L and OYO's earnings,
+    both open today, are now read, and Svatantra Microfin has a band.
+    Derived with dataclasses.replace so no card is rewritten by hand."""
+    from dataclasses import replace
+
+    def upd(ipo, **kw):
+        extra = kw.pop("extra", "")
+        out = replace(ipo, **kw)
+        return replace(out, note=out.note + extra) if extra else out
+
+    out = []
+    for i in IPOS_2026_12_11:
+        n = i.name
+        if n.startswith("Atomberg"):
+            i = upd(
+                i,
+                call="LISTING-ONLY CANDIDATE — opens today; P&L now read: FY26 loss ₹148.88 Cr. Premium ₹40 (~+28.9%). Decide on the day-2 book",
+                gmp="₹40 (11-Dec 08:37; unchanged)",
+                apply_as="if taken: retail, 1 lot (118 sh ≈ ₹14,986) — decide 14 Dec on the day-2 book",
+                horizon="listing day only (18 Dec) — sell on listing",
+                book="opens today — bidding starts 10:00; no figure read",
+                stats=i.stats + (
+                    ("FY26 (restated)", "revenue ₹1,293.8 Cr (+34.8%) · net loss ₹148.88 Cr (FY25 −₹117.41 Cr) · EBITDA −₹33 Cr"),
+                    ("H1 FY27", "revenue ₹963.61 Cr (+47.8%) · profit ₹15.9 Cr only after ₹93 Cr exceptional income"),
+                    ("valuation", "≈5.4x FY26 revenue; loss-making every year since 2012"),
+                    ("odds (judgement)", "about 4 in 5 that it lists above issue; about 1 in 2 that it clears +20%"),
+                ),
+                extra=(
+                    " <strong>11 Dec 09:30 read.</strong> The P&amp;L the overnight page could not "
+                    "quote is now read: <b>FY26 revenue &#8377;1,293.8 Cr (+34.8%), net loss "
+                    "&#8377;148.88 Cr, wider than FY25&rsquo;s &#8377;117.41 Cr</b>; the H1 FY27 "
+                    "profit of &#8377;15.9 Cr exists only because of &#8377;93 Cr of exceptional "
+                    "income. Accumulated losses &#8377;688.93 Cr; two e-commerce customers are ~26% "
+                    "of revenue. This is not a business to hold. It can still be a listing trade: "
+                    "the premium is <b>&#8377;40 = 31.50%, ~+28.9% after the 2.6-point haircut</b>, "
+                    "unchanged overnight and the largest on the board. <b>Odds, as judgement: about "
+                    "4 in 5 that it lists above issue, about 1 in 2 that it clears +20%.</b> "
+                    "<b>No apply-as is given today</b>: the day-2 book (14 Dec) and whether the "
+                    "premium survives this morning&rsquo;s gap-down decide it. If taken: one retail "
+                    "lot, sold on listing. Sources: multibagg, finology, univest, 11 Dec."
+                ),
+            )
+        elif n.startswith("OYO"):
+            i = upd(
+                i,
+                call="LEAN SKIP — opens today; ₹0.6 premium (~+2.0%) is noise; 23x FY26 profit but ~73x without a ₹678 Cr tax credit",
+                tone="warn",
+                gmp="₹0.6 (11-Dec 08:31; unchanged)",
+                apply_as="nothing",
+                horizon="—",
+                book="opens today — bidding starts 10:00; anchor ₹1,507 Cr from 32 (LIC, GIC, Khazanah) on 10 Dec",
+                stats=(
+                    ("valuation", "≈ ₹22,957 Cr (~US$2.5 bn) at the upper band"),
+                    ("FY26 (restated)", "revenue ₹9,358 Cr (+49.7%) · profit ₹994.18 Cr incl. ₹677.64 Cr deferred-tax credit · PBT ₹398.93 Cr"),
+                    ("multiple", "23.1x reported profit · ~72.6x without the tax credit"),
+                    ("quota", "75% QIB · 15% NII · 10% retail"),
+                    ("odds (judgement)", "about 1 in 2 that it lists above issue"),
+                ),
+                extra=(
+                    " <strong>11 Dec 09:30 read.</strong> Earnings now read: FY26 profit "
+                    "&#8377;994.18 Cr, of which &#8377;677.64 Cr is a deferred-tax credit; "
+                    "<b>~72.6x the profit that remains</b>. Debt ~&#8377;8,476 Cr and a Zostel claim "
+                    "to up to 7% of the equity. The anchor book was &#8377;1,507 Cr from 32 "
+                    "investors led by LIC, GIC and Khazanah. Premium <b>&#8377;0.6 on &#8377;13 "
+                    "(4.62%, ~+2.0% after the haircut)</b> &mdash; inside the error band, and close "
+                    "to the zero-premium base rate (&minus;6.6% average, above issue 29% of the "
+                    "time). <b>Odds, as judgement: about 1 in 2 above issue. LEAN SKIP.</b> "
+                    "Sources: Business Standard, theterminal, univest, 7&ndash;10 Dec."
+                ),
+            )
+        elif n.startswith("Lalbaba"):
+            i = upd(
+                i,
+                gmp="₹83 (11-Dec 08:37; unchanged)",
+                book="day 1 0.41x — QIB 0.06x · NII 0.65x · retail 0.51x (10-Dec 17:06; day 2 bidding from 10:00, not read)",
+                extra=" <strong>11 Dec 09:30 read.</strong> Premium unchanged at &#8377;83 (~+17.1%). No new book figure before 10:00. Still WATCH, no apply-as; closes 14 Dec.",
+            )
+        elif n.startswith("Mehta"):
+            i = upd(
+                i,
+                gmp="₹21 (11-Dec 08:37; unchanged)",
+                extra=" <strong>11 Dec 09:30 read.</strong> Premium unchanged at &#8377;21 (~+6.2%). Allotment is today; check the registrar after it posts. If allotted: sell on listing, 15 Dec.",
+            )
+        elif n.startswith(("Veritas", "InCred", "Social", "Integris", "TMC", "Gujarat", "Milestone")):
+            i = upd(i, gmp=i.gmp.split(" (")[0] + " (11-Dec 08:37; unchanged)")
+        out.append(i)
+
+    out.append(
+        IPO(
+            name="Svatantra Microfin",
+            call="NO CALL YET — band set ₹104–110; no premium on the board (₹0); an MFI lender in a stressed cycle at ~12x earnings",
+            tone="warn",
+            dates="anchor 15 Dec · opens 16 Dec · closes 18 Dec · listing 23 Dec",
+            band="₹104–110 · lot 136 ≈ ₹14,960",
+            size="₹2,115 Cr",
+            split="fresh ₹1,365 Cr (cut from ₹1,500 Cr) + OFS ₹750 Cr (Multiples, Violicina)",
+            gmp="₹0 (11-Dec 08:36; none ever posted)",
+            gmp_pct=0.0,
+            expected="~−6.6% (zero-premium base rate)",
+            apply_as="nothing",
+            horizon="—",
+            book="not open — bidding 16–18 Dec",
+            stats=(
+                ("valuation", "≈ ₹10,200 Cr post-issue (~US$1.1 bn) · ~0.45x AUM"),
+                ("AUM", "≈ ₹22,850 Cr (30 Sep, per DRHP reporting)"),
+                ("multiple", "EPS ₹9.13 → ~12x · P/B ~1.87x · RoNW ~15.6% (one review, unverified)"),
+                ("use of fresh money", "Tier-1 capital"),
+                ("odds (measured base rate)", "a zero premium has listed above issue 29% of the time"),
+            ),
+            flags=(
+                ("no grey-market premium", "warn"),
+                ("35% offer for sale", "warn"),
+                ("microfinance asset quality not read", "warn"),
+            ),
+            note=(
+                "<strong>New card, 11 Dec 09:30.</strong> Ananya Birla&rsquo;s microfinance lender "
+                "set its band overnight: <b>&#8377;104&ndash;110, lot 136, &#8377;2,115 Cr</b> "
+                "(&#8377;1,365 Cr fresh for Tier-1 capital, &#8377;750 Cr OFS), 16&ndash;18 Dec, "
+                "listing 23 Dec. One review puts it at ~12x earnings against a 14.5x peer average. "
+                "<b>The premium is &#8377;0 and has never been anything else</b>; the measured "
+                "zero-premium record is &minus;6.6% on average, above issue 29% of the time. "
+                "Asset quality (GNPA, write-offs) has not been read here, and in this lending "
+                "cycle that is the number that decides it. <b>No call until a premium and the "
+                "asset-quality figures exist.</b> Sources: Business Standard, chanakyanipothi, "
+                "investorgain, 11 Dec."
+            ),
+        )
+    )
+    return out
+
+
+IPOS_2026_12_11_0930 = _for_dec_11_0930()
+
+LEAD_DEC_11_0930 = (
+    "<strong>11 December, 09:30 &mdash; the open-slot read over last night&rsquo;s page.</strong> "
+    "Premiums re-read from the investorgain board stamped <b>11-Dec 08:37</b>: <b>none moved</b> "
+    "overnight. <b>No subscription figure is newer than the 10-Dec 17:06 day close</b>; bidding "
+    "starts at 10:00, so every book below is carried, not intraday and not final. The market opens "
+    "into a ~1.4% GIFT Nifty gap-down, and premiums have not yet re-priced for it. "
+    "<strong>Atomberg opens today and its P&amp;L is now read:</strong> FY26 net loss "
+    "&#8377;148.88 Cr on &#8377;1,293.8 Cr revenue, and H1 FY27 profit only after &#8377;93 Cr of "
+    "exceptional income. Premium <b>&#8377;40 (31.50%, ~+28.9%)</b>. It is a LISTING-ONLY "
+    "CANDIDATE: about 4 in 5 to list above issue, decided on the 14-Dec day-2 book. If taken, one "
+    "retail lot, sold on listing 18 Dec. "
+    "<strong>OYO opens today: LEAN SKIP.</strong> Its earnings are 23x reported but ~73x without a "
+    "&#8377;678 Cr tax credit, and its &#8377;0.6 premium (~+2.0%) is noise, about 1 in 2. "
+    "<strong>Svatantra Microfin is new</strong> (&#8377;104&ndash;110, 16&ndash;18 Dec). Its premium "
+    "is zero, so NO CALL. "
+    "Lalbaba stays WATCH (&#8377;83, day-1 0.41x). Mehta Hitech&rsquo;s allotment is today. "
+    "Veritas and InCred close today as SKIPs. Integris, TMC and Travelstack list today, and "
+    "nothing was applied for. "
+    "<strong>&#9888; The auto-generated board above still says no mainboard IPO is open.</strong> "
+    "That is wrong for an eighth session, so every figure here was read by hand."
+)
+
+FOOTNOTE_DEC_11_0930 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped "
+    "<b>11-Dec 08:31&ndash;08:37</b>; investorgain subscription board, last stamp <b>10-Dec "
+    "17:06</b>, a day close that is neither intraday nor final. Atomberg financials from multibagg, "
+    "finology and univest; OYO from Business Standard, theterminal and univest; Svatantra from "
+    "Business Standard and chanakyanipothi. <strong>Haircut applied:</strong> 2.6 points off every "
+    "premium (295 listings, r&nbsp;=&nbsp;0.87): Atomberg 31.50% &rarr; ~+28.9%; Lalbaba 19.67% "
+    "&rarr; ~+17.1%; Mehta 8.75% &rarr; ~+6.2%; OYO 4.62% &rarr; ~+2.0%. The spread around the "
+    "haircut is wider than the haircut itself, and Encube beat it by fourteen points yesterday. "
+    "<strong>Odds are judgements</strong>, except the zero-premium rate (&minus;6.6% average, above "
+    "issue 29% of the time), which is measured."
+)
+
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -14253,7 +14428,8 @@ BY_DAY = {
     # 09:30 open-slot pass supersedes the 9-Dec-evening page; IPOS_2026_12_10 / LEAD_DEC_10 stay above.
     "2026-12-10": (IPOS_2026_12_10_0930, LEAD_DEC_10_0930, FOOTNOTE_DEC_10_0930),
     # Written on 10 Dec's closing boards for the 11 Dec session; grades Encube.
-    "2026-12-11": (IPOS_2026_12_11, LEAD_DEC_11, FOOTNOTE_DEC_11),
+    # 09:30 open-slot pass supersedes the overnight page; IPOS_2026_12_11 / LEAD_DEC_11 stay above.
+    "2026-12-11": (IPOS_2026_12_11_0930, LEAD_DEC_11_0930, FOOTNOTE_DEC_11_0930),
 }
 
 
