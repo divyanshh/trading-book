@@ -14337,6 +14337,287 @@ FOOTNOTE_DEC_11_0930 = (
     "issue 29% of the time), which is measured."
 )
 
+def _for_dec_14() -> list[IPO]:
+    """14 December, written on Friday 11 Dec's closing boards for Monday.
+
+    Premiums from the investorgain board stamped 11-Dec 17:28-17:37; books
+    from the 11-Dec 17:08 day close (17:50 for the two that shut). Grades
+    the three 11-Dec listings against what this page expected, and adds
+    the three issues that set terms on Friday. Derived with
+    dataclasses.replace off the 11-Dec 09:30 cards so nothing drifts."""
+    from dataclasses import replace
+
+    def upd(ipo, **kw):
+        extra = kw.pop("extra", "")
+        out = replace(ipo, **kw)
+        return replace(out, note=out.note + extra) if extra else out
+
+    out = []
+    for i in IPOS_2026_12_11_0930:
+        n = i.name
+        if n.startswith("Atomberg"):
+            i = upd(
+                i,
+                call="LISTING-ONLY CANDIDATE — day-1 book 2.42x (retail 4.94x); premium ₹40 → ₹49 (~+36.0%). Decide today on the day-2 book",
+                gmp="₹49 (11-Dec 17:37)",
+                gmp_pct=38.58,
+                expected="~+36.0%",
+                apply_as="if taken: retail, 1 lot (118 sh ≈ ₹14,986) — decide 14 Dec on the day-2 book",
+                book="day 1 2.42x — QIB 0.97x · NII 2.74x · retail 4.94x (11-Dec 17:08)",
+                extra=(
+                    " <strong>14 Dec read.</strong> Day one closed at <b>2.42x: retail 4.94x, "
+                    "NII 2.74x, QIB 0.97x</b>. The premium <b>rose from &#8377;40 to &#8377;49 "
+                    "(38.58%, ~+36.0% after the haircut)</b> through a session that opened on a "
+                    "gap down, the largest on the board. The business case is unchanged: loss-making "
+                    "every year, not one to hold. <b>As a listing trade it has strengthened.</b> "
+                    "The decision is still taken on the day-2 book today: if the institutional book "
+                    "clears and the premium holds, one retail lot, sold on listing 18 Dec. Closes 15 Dec."
+                ),
+            )
+        elif n.startswith("OYO"):
+            i = upd(
+                i,
+                call="SKIP — day-1 book 0.44x (NII 0.15x); premium ₹0.6 → ₹0.4 (~+0.5%), inside the error band",
+                tone="fail",
+                gmp="₹0.4 (11-Dec 17:30)",
+                gmp_pct=3.08,
+                expected="~+0.5%",
+                book="day 1 0.44x — QIB 0.55x · NII 0.15x · retail 0.52x (11-Dec 17:08)",
+                extra=(
+                    " <strong>14 Dec read.</strong> Day one closed at <b>0.44x</b>, the "
+                    "high-net-worth book at 0.15x. The premium slipped to <b>&#8377;0.4 "
+                    "(3.08%, ~+0.5%)</b>. Nothing on Friday argues for the issue. <b>LEAN SKIP "
+                    "becomes SKIP.</b> Closes 15 Dec."
+                ),
+            )
+        elif n.startswith("Lalbaba"):
+            i = upd(
+                i,
+                call="WATCH — closes today; day-2 book 1.59x (NII 2.83x, QIB 0.07x); premium ₹85 (~+17.5%), still ~70x earnings",
+                gmp="₹85 (11-Dec 17:37)",
+                gmp_pct=20.14,
+                expected="~+17.5%",
+                book="day 2 1.59x — QIB 0.07x · NII 2.83x · retail 1.97x (11-Dec 17:08; closes today)",
+                extra=(
+                    " <strong>14 Dec read.</strong> Day two closed at <b>1.59x: NII 2.83x, retail "
+                    "1.97x, but QIB 0.07x</b>. The premium edged up to <b>&#8377;85 (20.14%, "
+                    "~+17.5%)</b>. An institutional book that has barely started on the last day "
+                    "is the reason this stays WATCH with no apply-as. <b>It closes today</b>; if the "
+                    "QIB book does not fill by the afternoon, the call ends as a SKIP."
+                ),
+            )
+        elif n.startswith("Social"):
+            i = upd(
+                i,
+                call="SKIP — closes today; day-2 book 0.39x (NII 0.05x); premium ₹2 (~−1.5%)",
+                gmp="₹2 (11-Dec 17:37)",
+                gmp_pct=1.12,
+                book="day 2 0.39x — QIB 1.20x · NII 0.05x · retail 0.07x (11-Dec 17:08; closes today)",
+                extra=" <strong>14 Dec read.</strong> Day two closed at 0.39x; the premium is &#8377;2 (~&minus;1.5%). SKIP stands; it closes today.",
+            )
+        elif n.startswith("Veritas"):
+            i = upd(
+                i,
+                call="CLOSED at 1.1x FINAL — cleared by a 3.13x QIB book; premium gone to ₹0. SKIP stood",
+                tone="fail",
+                gmp="₹0 (11-Dec 17:37)",
+                gmp_pct=0.0,
+                expected="~−6.6% (zero-premium base rate)",
+                book="FINAL 1.1x — QIB 3.13x · NII 0.55x · retail 0.17x (11-Dec 17:50)",
+                extra=" <strong>14 Dec read.</strong> Closed at <b>1.1x</b>, carried by the QIB book; retail 0.17x. The premium is now zero. SKIP stood; listing 16 Dec.",
+            )
+        elif n.startswith("InCred"):
+            i = upd(
+                i,
+                call="CLOSED at 4.5x FINAL — QIB 13.05x; premium ₹1.25 → ₹0.85 (~−2.0%). SKIP stood",
+                tone="fail",
+                gmp="₹0.85 (11-Dec 17:37)",
+                gmp_pct=0.65,
+                expected="~−2.0%",
+                book="FINAL 4.5x — QIB 13.05x · NII 1.82x · retail 0.91x (11-Dec 17:50)",
+                extra=" <strong>14 Dec read.</strong> Closed at <b>4.5x</b> on a 13.05x QIB book; retail did not fill (0.91x). Premium &#8377;0.85 (~&minus;2.0%). SKIP stood; allotment today, listing 16 Dec.",
+            )
+        elif n.startswith("Mehta"):
+            i = upd(
+                i,
+                gmp="₹21 (11-Dec 17:37; unchanged)",
+                extra=" <strong>14 Dec read.</strong> Premium unchanged at &#8377;21 (~+6.2%). Allotment was on 11 Dec; <b>lists tomorrow, 15 Dec</b>. If allotted: sell on listing.",
+            )
+        elif n.startswith("Milestone"):
+            i = upd(i, gmp="₹1 (11-Dec 17:37; unchanged)",
+                    extra=" <strong>14 Dec read.</strong> Unchanged at &#8377;1 (~&minus;2.2%); lists 15 Dec. Nothing applied for.")
+        elif n.startswith("Gujarat"):
+            i = upd(i, call="LISTS TODAY — final 2.98x; premium ₹0.5 (~−2.3%). Nothing was applied for",
+                    gmp="₹0.5 (11-Dec 17:37; unchanged)",
+                    extra=" <strong>14 Dec read.</strong> Lists today on a &#8377;0.5 premium (~&minus;2.3%). Nothing was applied for.")
+        elif n.startswith("TMC"):
+            i = upd(
+                i,
+                call="GRADED — listed ₹700 on NSE (+9.03%) and ₹685 on BSE (+6.71%) against an expected ~−0.4%. Nothing was applied for",
+                tone="warn",
+                expected="~−0.4% expected · +9.0% actual",
+                extra=(
+                    " <strong>14 Dec grade.</strong> <b>Listed &#8377;700 on NSE (+9.03%) and "
+                    "&#8377;685 on BSE (+6.71%)</b> against a &#8377;642 issue, and rose further in "
+                    "early trade. <b>The haircut expected about &minus;0.4%; it missed by nine "
+                    "points, the wrong way for a SKIP.</b> A 2.18% premium on a 3.50x book said "
+                    "nothing worth having, and it was wrong. Recorded, not explained away. "
+                    "Sources: Business Today, Zee Business, 11 Dec."
+                ),
+            )
+        elif n.startswith("Integris"):
+            i = upd(
+                i,
+                call="GRADED — listed ₹480 on NSE (+1.48%) and ₹475 on BSE (+0.42%) against an expected ~−0.1%. Nothing was applied for",
+                tone="warn",
+                expected="~−0.1% expected · +1.5% actual",
+                extra=(
+                    " <strong>14 Dec grade.</strong> <b>Listed &#8377;480 on NSE (+1.48%) and "
+                    "&#8377;475 on BSE</b> against &#8377;473, then traded above &#8377;500 during "
+                    "the day. <b>The listing itself landed within two points of the haircut</b>; "
+                    "the day&rsquo;s run afterwards is not something a listing-day call is graded on. "
+                    "Sources: Business Today, miscw, Groww, 11 Dec."
+                ),
+            )
+        elif n.startswith("Travelstack"):
+            i = upd(
+                i,
+                call="GRADED — opened ₹173.90 against ₹175 (−0.63%), a flat listing that sold off; no premium had been posted",
+                expected="~−6.6% base rate · −0.6% actual",
+                extra=(
+                    " <strong>14 Dec grade.</strong> <b>Opened at &#8377;173.90 against a "
+                    "&#8377;175 issue (&minus;0.63%)</b>, flat on both exchanges, then sold off. "
+                    "A zero premium and a 0.96x book pointed below issue, and it went there. "
+                    "Nothing was applied for. Sources: Zee Business, univest, 11 Dec."
+                ),
+            )
+        elif n.startswith("Shree Balajee"):
+            i = upd(i, call="LISTED 11 DEC (NSE Emerge) — final 2.61x, no premium; SKIP stood; not graded (an SME)")
+        out.append(i)
+
+    out.append(
+        IPO(
+            name="Sillverton Industries",
+            call="NO CALL YET — band ₹68–72; no premium on the board; a speciality-paper maker, 40% offer for sale",
+            tone="warn",
+            dates="anchor 15 Dec · opens 16 Dec · closes 18 Dec · allotment 21 Dec · listing 23 Dec",
+            band="₹68–72 · lot 208 ≈ ₹14,976",
+            size="₹425 Cr",
+            split="fresh ₹255.8 Cr + OFS ₹169.2 Cr (promoters)",
+            gmp="none posted (11-Dec 17:34)",
+            gmp_pct=0.0,
+            expected="~−6.6% (zero-premium base rate)",
+            apply_as="nothing",
+            horizon="—",
+            book="not open — bidding 16–18 Dec",
+            stats=(
+                ("valuation", "≈ ₹2,023 Cr at the upper band"),
+                ("business", "speciality paper, Uttar Pradesh"),
+                ("lead manager", "Pantomath Capital Advisors (sole)"),
+                ("odds (measured base rate)", "a zero premium has listed above issue 29% of the time"),
+            ),
+            flags=(
+                ("no grey-market premium", "warn"),
+                ("40% offer for sale by promoters", "warn"),
+                ("financials not read", "warn"),
+            ),
+            note=(
+                "<strong>New card, 14 Dec.</strong> Set terms on Friday: <b>&#8377;68&ndash;72, "
+                "lot 208, &#8377;425 Cr</b> (&#8377;255.8 Cr fresh, &#8377;169.2 Cr sold by the "
+                "promoters), 16&ndash;18 Dec, listing 23 Dec, about &#8377;2,023 Cr at the top of "
+                "the band. <b>No premium has been posted.</b> The financials have not been read "
+                "here. <b>No call until a premium and the P&amp;L exist.</b> Sources: Business "
+                "Today, chittorgarh, 11 Dec."
+            ),
+        )
+    )
+    out.append(
+        IPO(
+            name="APPL Containers",
+            call="NO CALL YET — band ₹774–819 on one source only; no premium; nothing read",
+            tone="warn",
+            dates="opens 17 Dec · closes 21 Dec · listing 24 Dec (investorgain)",
+            band="₹774–819 (one source)",
+            size="₹306.72 Cr",
+            split="not read",
+            gmp="none posted (11-Dec 17:28)",
+            gmp_pct=0.0,
+            expected="~−6.6% (zero-premium base rate)",
+            apply_as="nothing",
+            horizon="—",
+            book="not open — bidding 17–21 Dec",
+            flags=(("terms from a single source", "warn"), ("no grey-market premium", "warn")),
+            note=(
+                "<strong>New card, 14 Dec.</strong> On the board for 17&ndash;21 Dec at "
+                "<b>&#8377;819, &#8377;306.72 Cr</b>; the &#8377;774&ndash;819 band is from one "
+                "source only, and the offer structure and financials have not been read. "
+                "<b>No call.</b> Sources: investorgain, ipomarket, 11 Dec."
+            ),
+        )
+    )
+    out.append(
+        IPO(
+            name="Anjali LabTech",
+            call="NO CALL YET — dated 18–22 Dec on the board, ₹1,225 Cr; no band set",
+            tone="warn",
+            dates="opens 18 Dec · closes 22 Dec · listing 28 Dec (investorgain; unconfirmed)",
+            band="not set",
+            size="₹1,225 Cr",
+            split="not read",
+            gmp="none (11-Dec 11:20)",
+            gmp_pct=0.0,
+            expected="—",
+            apply_as="nothing",
+            horizon="—",
+            book="not open",
+            flags=(("no price band", "warn"),),
+            note=(
+                "<strong>New card, 14 Dec.</strong> A Surat maker of lab-grown diamonds; the "
+                "board dates it 18&ndash;22 Dec at &#8377;1,225 Cr, but <b>no band has been "
+                "announced</b> and no other source confirms the dates. <b>No call.</b> Source: "
+                "investorgain, 11 Dec."
+            ),
+        )
+    )
+    return out
+
+
+IPOS_2026_12_14 = _for_dec_14()
+
+LEAD_DEC_14 = (
+    "<strong>14 December &mdash; written on Friday&rsquo;s closing boards for Monday.</strong> "
+    "Premiums from the investorgain board stamped <b>11-Dec 17:28&ndash;17:37</b>; books from the "
+    "<b>11-Dec 17:08</b> day close, and 17:50 for the two that shut. Nothing below is intraday. "
+    "<strong>Atomberg strengthened:</strong> day one 2.42x (retail 4.94x) and the premium up from "
+    "&#8377;40 to <b>&#8377;49 (~+36.0%)</b>. It stays a LISTING-ONLY CANDIDATE, decided on today&rsquo;s "
+    "day-2 book; if taken, one retail lot, sold on listing 18 Dec. "
+    "<strong>Lalbaba closes today: WATCH</strong> on a 1.59x book whose QIB part is 0.07x; premium "
+    "&#8377;85 (~+17.5%). "
+    "<strong>OYO is now a SKIP</strong> (0.44x, &#8377;0.4). Social Worth stays SKIP and closes today. "
+    "Veritas (1.1x) and InCred (4.5x) closed as SKIPs. Gujarat Victory lists today; Mehta Hitech "
+    "and Milestone list tomorrow. "
+    "<strong>Graded: TMC listed +9.0% against an expected ~&minus;0.4%, a miss the wrong way for a "
+    "SKIP.</strong> Integris listed +1.5% against ~&minus;0.1%; Travelstack opened &minus;0.6%. "
+    "<strong>New: Sillverton (&#8377;68&ndash;72, 16&ndash;18 Dec), APPL Containers (17&ndash;21 "
+    "Dec) and Anjali LabTech (18&ndash;22 Dec, no band)</strong>, plus Svatantra (16&ndash;18 Dec). "
+    "None has a premium, so none has a call. "
+    "<strong>&#9888; The auto-generated board above still says no mainboard IPO is open.</strong> "
+    "That is wrong, so every figure here was read by hand."
+)
+
+FOOTNOTE_DEC_14 = (
+    "<strong>Sources and times.</strong> investorgain live GMP board, rows stamped "
+    "<b>11-Dec 17:28&ndash;17:37</b>; investorgain subscription board, <b>11-Dec 17:08</b> for open "
+    "issues and <b>17:50</b> for Veritas and InCred&rsquo;s finals. Listings from Business Today, "
+    "Zee Business, miscw, univest and Groww, 11 Dec. Sillverton from Business Today and "
+    "chittorgarh; APPL Containers from investorgain and ipomarket only. <strong>Haircut "
+    "applied:</strong> 2.6 points off every premium (295 listings, r&nbsp;=&nbsp;0.87): Atomberg "
+    "38.58% &rarr; ~+36.0%; Lalbaba 20.14% &rarr; ~+17.5%; Mehta 8.75% &rarr; ~+6.2%; OYO 3.08% "
+    "&rarr; ~+0.5%. The spread around the haircut is wider than the haircut itself, and TMC beat "
+    "it by nine points on Friday. <strong>Odds are judgements</strong>, except the zero-premium "
+    "rate (&minus;6.6% average, above issue 29% of the time), which is measured."
+)
+
 
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
@@ -14430,6 +14711,9 @@ BY_DAY = {
     # Written on 10 Dec's closing boards for the 11 Dec session; grades Encube.
     # 09:30 open-slot pass supersedes the overnight page; IPOS_2026_12_11 / LEAD_DEC_11 stay above.
     "2026-12-11": (IPOS_2026_12_11_0930, LEAD_DEC_11_0930, FOOTNOTE_DEC_11_0930),
+    # Written on 11 Dec's closing boards for the 14 Dec session; grades TMC,
+    # Integris and Travelstack, and adds Sillverton, APPL Containers and Anjali LabTech.
+    "2026-12-14": (IPOS_2026_12_14, LEAD_DEC_14, FOOTNOTE_DEC_14),
 }
 
 
