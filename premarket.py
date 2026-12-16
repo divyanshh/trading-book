@@ -2886,6 +2886,66 @@ PREMARKET_2026_12_16 = """<h2 id="pre-session-read">Pre-session read</h2>
 """
 
 
+PREMARKET_2026_12_17 = """<h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Thursday 17 December, written off Wednesday&rsquo;s close. <strong>The Nifty 50 fell 0.90% to 25,666.70, after opening at 25,791.15, reaching 25,880.40 and closing 29.70 points off its low of 25,637.00.</strong> <b>Thirteen of the fifty advanced and thirty-seven declined, on volume 1.92% lighter.</b> <b>Two of the seventeen indices on our board closed higher: FMCG +0.28% and Metal +0.06%.</b> <b>PSU Bank fell 3.75%, IT 2.71% and Bank 1.30%.</b> <b>India VIX rose 2.33% to 14.58.</b> For the third day running the index failed near 26,000, and this time it closed below its 21-day average.</p>
+<p class="sub"><strong>&#9888; Both gates are still shut, for the sixth session running.</strong> <b>Breadth reads 46.33% of the scanned universe above its own 20-day average, against a five-session mean of 50.60%: 4.27 points under.</b> <b>&#9888; That reading is identical to the previous session&rsquo;s to two decimals, which is suspect and is being checked;</b> the gate is shut on either session&rsquo;s figure. <b>Our computed trend board still reads DOWNTREND: five distribution days and no follow-through day.</b> MarketSmith still reads Confirmed Uptrend with one distribution day, and now says plainly that a downgrade is possible if support breaks. <b>Nothing new is to be armed off Wednesday&rsquo;s scan.</b> <b>MarketSmith&rsquo;s pre-open mail for Thursday arrives between 08:39 and 09:03 and is not in this page</b>; their Wednesday evening mail is read in full at the foot. <b>Nothing on this page may be read as an instruction to buy.</b></p>
+
+<h3 class="sub" id="pre-divergence">&#9888; Below the 21-day average for the first time in this run</h3>
+<p class="note"><strong>MarketSmith puts the Nifty 0.35% below its 21-day average</strong>, against 0.68% above it on Tuesday. <b>It is still 5.21% above its 50-day and 2.73% below its 52-week high.</b> <b>They name support at Wednesday&rsquo;s low, 25,637, and resistance at 25,880&ndash;26,000</b>, the level the index has now been turned back from three sessions in a row.</p>
+<p class="note"><strong>&#9888; The masthead line still shows the index above its 20-day average.</strong> <b>That figure was taken before Wednesday&rsquo;s session and has not been refreshed</b>; the closing read above is the one to use.</p>
+<p class="note"><strong>Participation fell again.</strong> <b>Inside the Nifty 50, exactly half the members close above their own 20-day average, against 94% thirty sessions ago.</b> Thirty-nine of the fifty still close above their 50-day. <b>Volume was slightly lighter than Tuesday&rsquo;s</b>, so by the usual test Wednesday was a heavy fall but not a fresh distribution day; MarketSmith&rsquo;s count stays at one.</p>
+<p class="note"><strong>Why it does not change Thursday&rsquo;s decision.</strong> <b>Both gates were already shut and the session made neither closer to opening.</b></p>
+
+<h3 class="sub" id="pre-rotation">What Wednesday actually did, across the full board</h3>
+<p class="sub">All seventeen indices read from the exchange archive and stamped 16 December. <b>Two closed higher and fifteen lower.</b></p>
+<div class="scroll"><table><thead><tr><th class="l">index</th><th>16 Dec move</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>FMCG &middot; Metal</b></td><td class="pass"><b>+0.28% &middot; +0.06%</b></td><td class="l"><b>the only two up</b>; Nestle +2.03%, Tata Steel +1.41%, JSW Steel +0.77% among the Nifty leaders</td></tr>
+<tr><td class="l">Media &middot; Healthcare &middot; Realty</td><td class="bad">&minus;0.17% &middot; &minus;0.37% &middot; &minus;0.48%</td><td class="l"><b>Sun Pharma +2.04% and at a 52-week high</b>, Max Healthcare +0.92%</td></tr>
+<tr><td class="l">Energy &middot; Pharma</td><td class="bad">&minus;0.49% &middot; &minus;0.61%</td><td class="l">Pharma still +9.41% over twenty sessions, the strongest on the board</td></tr>
+<tr><td class="l"><b>Midcap 150</b> &middot; Consumer Durables</td><td class="bad"><b>&minus;0.73%</b> &middot; &minus;0.79%</td><td class="l">Midcap 150 still Under Pressure</td></tr>
+<tr><td class="l">Next 50 &middot; Smallcap 100</td><td class="bad">&minus;0.84% &middot; &minus;0.84%</td><td class="l">Smallcap 100 still a Rally Attempt that has <b>never confirmed</b></td></tr>
+<tr><td class="l"><b>Nifty 50</b></td><td class="bad"><b>&minus;0.90%</b></td><td class="l"><b>25,666.70 on 13 advancing and 37 declining, volume &minus;1.92%</b></td></tr>
+<tr><td class="l">Financial Services &middot; Auto &middot; Bank</td><td class="bad">&minus;1.01% &middot; &minus;1.27% &middot; &minus;1.30%</td><td class="l">ICICI Bank &minus;2.05%, Bajaj Auto &minus;2.63%</td></tr>
+<tr><td class="l"><b>IT</b></td><td class="bad"><b>&minus;2.71%</b></td><td class="l">HCL Tech &minus;4.37%, Infosys &minus;3.12%, TCS &minus;2.58%; <b>&minus;6.24% over five sessions</b></td></tr>
+<tr><td class="l"><b>PSU Bank</b></td><td class="bad"><b>&minus;3.75%</b></td><td class="l"><b>the day&rsquo;s worst</b>; SBI &minus;4.06%</td></tr>
+<tr><td class="l">India VIX</td><td class="l">14.58, <b>+2.33%</b></td><td class="l"><b>deliberately kept off the sector chart</b>, it is not a sector</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Our sector board and MarketSmith&rsquo;s still differ on Bank</strong>: <b>ours reads Under Pressure, theirs Confirmed Uptrend.</b> They list Metal, Media and Energy as under pressure and the other eight sectors as confirmed uptrends.</p>
+<p class="note"><strong>The cleanest sector trends.</strong> <b>Pharma and Healthcare remain the leaders over twenty sessions</b>, even on a red day. MarketSmith&rsquo;s strongest industry groups over five days: <b>Internet&ndash;Content +6.47%, Education +5.75%, Retail&ndash;Internet +5.38%</b>. <b>Ethical drugs climbed to fourth from twenty-third in their group ranking</b>; generic and diversified medical groups, specialty retail and specialty financial services are also climbing.</p>
+
+<h3 class="sub" id="pre-gates">&#9888; Both gates shut &mdash; no new entries on Thursday</h3>
+<div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">verdict</th></tr></thead><tbody>
+<tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>46.33%</b> above their 20-day average, against a five-session mean of <b>50.60%</b> &mdash; <b>4.27 points below it</b>. &#9888; Identical to the previous session&rsquo;s row; under check</td><td class="l bad"><span>SHUT</span></td></tr>
+<tr><td class="l"><b>The index trend</b></td><td class="l"><b>Our computed board reads DOWNTREND: five distribution days counted, no follow-through day since.</b> <b>MarketSmith reads CONFIRMED UPTREND with one, and warns of a downgrade if support breaks</b></td><td class="l bad"><span>SHUT</span></td></tr>
+</tbody></table></div>
+<p class="note"><strong>Both gates have to be open before anything new is armed, and on Thursday morning neither is.</strong> <b>The resting triggers already at the broker are not affected</b>; cancelling resting entries quietly is its own standing prohibition. <b>Protection does not pause with entries</b>: trailing, exits and reconciliation run as normal.</p>
+<p class="note"><strong>The four broad indices.</strong> <b>Nifty 50 Confirmed Uptrend, two distribution days. Next 50 Confirmed Uptrend, four. Midcap 150 Under Pressure. NIFTY Smallcap 100 a Rally Attempt.</b></p>
+
+<h3 class="sub" id="pre-entries">What Wednesday did at the broker, and what rests into Thursday</h3>
+<p class="sub">Read from the brokers during and after the session, not from our own records.</p>
+<p class="note"><strong>One resting entry fired at the open.</strong> <b>It filled at the trigger in the third account and was refused for funds in the other three.</b> <b>The automatic rescue funded and bought it at once in the main and second accounts</b>; this time the replacement buys filled rather than resting below the market. <b>The fourth account could not sell its parking units until the account holder completed a depository authorisation</b>, the same block as Tuesday; once that cleared at about 10:50, the rescue bought it there too. <b>By mid-morning the name was held in all four accounts, each with its stop resting at the broker.</b></p>
+<p class="note"><strong>One owner-directed exit.</strong> <b>One of the third account&rsquo;s own holdings, moved under management on Tuesday, was sold in full at the open at its owner&rsquo;s request</b>, at a gain. Its wide placeholder stop was withdrawn with it.</p>
+<p class="note"><strong>&#9888; Risk per position re-checked against the budget.</strong> <b>The owner restated on Wednesday that no position may carry more open risk than the per-trade budget, measured from the actual fill to the stop.</b> <b>Earlier rescues had bought some names in a larger size than the budget allows.</b> <b>Ten small sales trimmed those positions back to the budget in the main and second accounts</b>, and the stops were re-rested for what remained. <b>Some of those lots sat on the other exchange and needed a code change before they could be sold</b>; that change went live mid-morning. The third and fourth accounts were already inside the budget.</p>
+<p class="note"><strong>The parking fund&rsquo;s book was corrected.</strong> <b>Our record of parking units now matches the broker in all four accounts</b>, closing Tuesday&rsquo;s open item. <b>Idle cash was parked at about 15:15</b>; only the fourth account had any to park.</p>
+<p class="note"><strong>A late reconciliation at 15:41 found every position with a live stop at the broker.</strong> <b>The remaining resting entries carry into Thursday.</b> Any of them that fires will be refused for funds and rescued from the parking fund, one at a time, first fill first. <b>None is cancelled to make room</b>, and none is added to.</p>
+<p class="note"><strong>&#9888; The account breaks that remain, said out loud.</strong> <b>The fourth account holds every name bought since it joined, but none of the older book</b>, by design, and lacks a few entries that were resting before it joined. <b>In the third account one of Tuesday&rsquo;s names is still held in a smaller size.</b></p>
+
+<h3 class="sub" id="pre-scan">What Wednesday evening&rsquo;s scan actually found</h3>
+<p class="note"><strong>All six scanners were run from Wednesday&rsquo;s close.</strong> <b>The daily scan produced 50 actionable names. The weekly scan produced none. Both fund scans produced none, from 23 each. The reversal scan produced none.</b> <b>Four of the six found nothing.</b></p>
+<p class="note"><strong>&#9888; Read the actionable count on this page as 50, not the 100 in the masthead above.</strong> <b>Two of the six scanners again returned the same names.</b> The masthead adds both runs. <b>Nothing has been changed in the scanner.</b></p>
+<p class="note"><strong>&#9888; Names already held, and names already resting as entries, appear in the setup tables</strong> with an entry, a stop and a size as though they were new. <b>None of the table is to be bought</b>, and with both gates shut none of the rest is either.</p>
+<p class="note"><strong>&#9888; The report counts three open trades with no stop recorded.</strong> <b>The 15:41 broker reconciliation found every held position with a live stop</b>, so these are expected to be parking-fund rows, which carry no stop by design; they are being checked by name.</p>
+<p class="note"><strong>&#9888; The earnings diary has not been re-read for Thursday.</strong> With both gates shut there is no new entry to run it for. It is flagged so that its absence is not mistaken for an all-clear.</p>
+
+<h3 class="sub" id="pre-ms">MarketSmith, Wednesday 16 December &mdash; read in full</h3>
+<p class="note"><strong>&ldquo;Trade deal cheer fades as inflation, banks and technology drag Nifty below key support.&rdquo;</strong> <b>Status unchanged: Confirmed Uptrend, one distribution day; a downgrade to Uptrend Under Pressure is possible if distribution days rise or support breaks.</b> The follow-through day that started this uptrend was on 15 October. <b>They blame fading trade-deal hopes, retail inflation above the central bank&rsquo;s band, a technology sell-off on Wall Street, fears of a US rate rise and the repeated failures near 26,000.</b></p>
+<p class="note"><strong>Leaders and laggards in the Nifty 50.</strong> <b>Sun Pharma +2.04%, Nestle +2.03%, Tata Steel +1.41%, Max Healthcare +0.92%, JSW Steel +0.77%</b>, against <b>HCL Tech &minus;4.37%, SBI &minus;4.06%, Infosys &minus;3.12%, Bajaj Auto &minus;2.63%, TCS &minus;2.58%, Reliance &minus;2.44%</b>.</p>
+<p class="note"><strong>Their sector read.</strong> Fourteen of sixteen sectors fell. <b>Metal, Media and Energy are in an uptrend under pressure</b>; Bank, Pharma, Financial Services, FMCG, Realty, Auto, Consumer Durables and IT are in confirmed uptrends.</p>
+<p class="note"><strong>Their buy watchlist is unchanged:</strong> Rossell Techsys, Marine Electricals, Quality Power, Inox India, Jyoti CNC, Ramkrishna Forgings, BHEL, BSE, Aegis Vopak and Fine Organic. <b>Their model portfolio fell 1.14%</b>; Corona Remedies +1.00% the best of it, IGIL &minus;4.02% the worst. <b>They added Torrent Pharma during the session.</b> We do not buy from their lists in any case.</p>
+<p class="note"><strong>Company news they carried.</strong> A &#8377;111.52 crore nuclear-power order for RPP Infra; Hindalco&rsquo;s memorandum with Rio Tinto; Tata Motors&rsquo; &#8377;4,000 crore Sanand plan; an Inox Air Products contract with SAIL; Midwest Energy&rsquo;s &#8377;2,500 crore rare-earth magnet plan; a &#8377;260 crore battery-storage order for Pace Digitek; and Ajax Engineering&rsquo;s &#8377;913 crore purchase of Veerya Attachments. <b>Their insight piece, &ldquo;Don&rsquo;t marry the listing, date the base&rdquo;, compares this week&rsquo;s two large issues.</b></p>
+"""
+
+
 BY_DAY: dict[str, str] = {
     "2026-11-12": PREMARKET_2026_11_12,
     "2026-11-16": PREMARKET_2026_11_16,
@@ -2911,6 +2971,7 @@ BY_DAY: dict[str, str] = {
     "2026-12-14": PREMARKET_2026_12_14,
     "2026-12-15": PREMARKET_2026_12_15,
     "2026-12-16": PREMARKET_2026_12_16,
+    "2026-12-17": PREMARKET_2026_12_17,
 }
 
 
