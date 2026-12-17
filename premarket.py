@@ -2946,6 +2946,61 @@ PREMARKET_2026_12_17 = """<h2 id="pre-session-read">Pre-session read</h2>
 """
 
 
+PREMARKET_2026_12_18 = """<h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Friday 18 December, written off Thursday&rsquo;s close. <strong>The Nifty 50 slipped 0.03% to 25,660.25, after opening lower at 25,596.20 and falling to 25,455.90, then closing 204.35 points off that low and 19.40 under its high of 25,679.65.</strong> <b>Nineteen of the fifty advanced, thirty declined and one was unchanged, on volume 0.37% lighter.</b> <b>Ten of the seventeen indices on our board closed higher, led by Pharma +1.37%; IT fell 2.10%.</b> <b>India VIX fell 2.85% to 14.16.</b> The index held Wednesday&rsquo;s low on an intraday basis only after breaking it, and closed still below its 21-day average.</p>
+<p class="sub"><strong>&#9888; Breadth is still shut, for the seventh session running.</strong> <b>40.20% of the scanned universe closes above its own 20-day average, against a five-session mean of 48.99%: 8.79 points under, the widest gap of this run.</b> <b>Our computed trend board for the Nifty now reads Confirmed Uptrend</b>, so the trend half is open; <b>one gate shut is enough to keep every new entry off.</b> MarketSmith still reads Confirmed Uptrend with one distribution day. <b>Nothing new is to be armed off Thursday&rsquo;s scan.</b> <b>MarketSmith&rsquo;s pre-open mail for Friday arrives between 08:39 and 09:03 and is not in this page</b>; their Thursday evening mail is read in full at the foot. <b>Nothing on this page may be read as an instruction to buy.</b></p>
+
+<h3 class="sub" id="pre-divergence">&#9888; The masthead and the trend board, read together</h3>
+<p class="note"><strong>The masthead shows MarketSmith&rsquo;s status as UNKNOWN.</strong> <b>That is our reader failing to parse Thursday&rsquo;s pre-open mail, not MarketSmith changing its view</b>: their evening mail, read below, still says Confirmed Uptrend with one distribution day.</p>
+<p class="note"><strong>Our own trend board moved from DOWNTREND on Wednesday&rsquo;s page to Confirmed Uptrend on this one.</strong> <b>The session itself did not earn that</b>: a flat close on lighter volume is neither a follow-through nor a fresh distribution day. <b>The change comes from the index series being rebuilt from the exchange archive</b>, which now counts two distribution days and dates the last follow-through to 25 November. It is being checked; with breadth shut it changes nothing on Friday.</p>
+<p class="note"><strong>Participation narrowed again.</strong> <b>Inside the Nifty 50, 40% of the members close above their own 20-day average, against 98% thirty sessions ago.</b> Thirty-eight of the fifty still close above their 50-day. <b>MarketSmith puts the index 0.36% below its 21-day, 4.99% above its 50-day and 2.76% under its 52-week high.</b> They name Thursday&rsquo;s low, 25,455.90, as support and the day&rsquo;s high, then the 21-day, as resistance.</p>
+
+<h3 class="sub" id="pre-rotation">What Thursday actually did, across the full board</h3>
+<p class="sub">All seventeen indices read from the exchange archive and stamped 17 December. <b>Ten closed higher and seven lower.</b></p>
+<div class="scroll"><table><thead><tr><th class="l">index</th><th>17 Dec move</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>Pharma &middot; Healthcare</b></td><td class="pass"><b>+1.37% &middot; +1.27%</b></td><td class="l"><b>the day&rsquo;s leaders</b>; Max Healthcare +1.85%, Dr Reddy&rsquo;s +1.76%</td></tr>
+<tr><td class="l">Energy &middot; PSU Bank &middot; Bank</td><td class="pass">+0.78% &middot; +0.58% &middot; +0.52%</td><td class="l">ICICI Bank +1.60%; PSU Bank bounced after Wednesday&rsquo;s &minus;3.75%</td></tr>
+<tr><td class="l">Media &middot; FMCG</td><td class="pass">+0.36% &middot; +0.35%</td><td class="l">ITC +1.91%, Trent +2.08%</td></tr>
+<tr><td class="l">Midcap 150 &middot; Smallcap 100</td><td class="pass">+0.39% &middot; +0.92% <span class="l">(per MarketSmith)</span></td><td class="l"><b>the broader market outperformed the index</b></td></tr>
+<tr><td class="l"><b>Nifty 50</b></td><td class="bad"><b>&minus;0.03%</b></td><td class="l"><b>25,660.25 on 19 advancing and 30 declining, volume &minus;0.37%</b></td></tr>
+<tr><td class="l">Consumer Durables &middot; Financial Services</td><td class="bad">&minus;0.05% &middot; &minus;0.06%</td><td class="l">Shriram Finance &minus;1.84%</td></tr>
+<tr><td class="l">Realty &middot; Auto &middot; Metal</td><td class="bad">&minus;0.28% &middot; &minus;0.36% &middot; &minus;0.48%</td><td class="l">Bajaj Auto &minus;1.61%</td></tr>
+<tr><td class="l"><b>IT</b></td><td class="bad"><b>&minus;2.10%</b></td><td class="l"><b>the day&rsquo;s worst for a second session</b>; Infosys &minus;2.89%, TCS &minus;2.62%, HCL Tech &minus;1.95%</td></tr>
+<tr><td class="l">India VIX</td><td class="l">14.16, <b>&minus;2.85%</b></td><td class="l"><b>deliberately kept off the sector chart</b>, it is not a sector</td></tr>
+</tbody></table></div>
+<p class="note"><strong>The cleanest sector trends.</strong> <b>Pharma and Healthcare lead again, on the day and over twenty sessions.</b> MarketSmith&rsquo;s ethical-drugs group now ranks fifth, from twenty-third a quarter ago; generic drugs, medical products and the airline group are also climbing. <b>Their strongest groups over five days are unchanged: Internet&ndash;Content +6.47%, Education +5.75%, Retail&ndash;Internet +5.38%.</b></p>
+<p class="note"><strong>Foreign money kept coming in.</strong> <b>The latest exchange figure, for Wednesday, shows foreign institutions net buyers of &#8377;1,984 crore and domestic institutions net sellers of &#8377;426 crore</b>; the five-session foreign sum is back to +&#8377;11,006 crore. Nothing here gates an entry.</p>
+
+<h3 class="sub" id="pre-gates">&#9888; Breadth shut &mdash; no new entries on Friday</h3>
+<div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">verdict</th></tr></thead><tbody>
+<tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>40.20%</b> above their 20-day average, against a five-session mean of <b>48.99%</b> &mdash; <b>8.79 points below it</b>. &#9888; The same figure as Wednesday&rsquo;s row, to two decimals; under check</td><td class="l bad"><span>SHUT</span></td></tr>
+<tr><td class="l"><b>The index trend</b></td><td class="l"><b>Our computed board reads Confirmed Uptrend</b>, two distribution days, last follow-through 25 November (see the note above). <b>MarketSmith reads Confirmed Uptrend with one</b></td><td class="l pass"><span>OPEN</span></td></tr>
+</tbody></table></div>
+<p class="note"><strong>Both gates have to be open before anything new is armed, and on Friday morning one is not.</strong> <b>The resting triggers already at the broker are not affected</b>; cancelling resting entries quietly is its own standing prohibition. <b>Protection does not pause with entries</b>: trailing, exits and reconciliation run as normal.</p>
+<p class="note"><strong>The four broad indices.</strong> <b>Nifty 50 and Next 50 Confirmed Uptrend; Midcap 150 Confirmed Uptrend; NIFTY Smallcap 100 Under Pressure</b>, on our board.</p>
+
+<h3 class="sub" id="pre-entries">What Thursday did at the broker, and what happens at Friday&rsquo;s open</h3>
+<p class="sub">Read from the brokers during and after the session, not from our own records.</p>
+<p class="note"><strong>No resting entry fired on Thursday, in any account.</strong> <b>Nothing was refused, nothing needed a rescue, and every position kept a live stop at the broker.</b> <b>There was no idle cash to park at 15:15</b> in any account.</p>
+<p class="note"><strong>&#9888; One position closed below its structural stop on Thursday and is sold at Friday&rsquo;s open</strong> in the three accounts that hold it. <b>The protective order resting at the broker sits lower</b>, as a catastrophe line; the close-based exit is what takes it out. <b>The loss is larger than the per-trade budget</b> because Thursday&rsquo;s close fell well through the level rather than just under it. It will be checked by hand a few minutes after the open.</p>
+<p class="note"><strong>&#9888; One exit that was due on Thursday morning did not happen.</strong> <b>A different position had closed below its stop on Wednesday, but the morning exit held it</b>, apparently because its stop had been raised that morning. <b>It recovered during Thursday and now trades above its stop</b>, so nothing is owed on it. The cause is being confirmed.</p>
+<p class="note"><strong>Holdings owned by the account holder.</strong> <b>Two of the third account&rsquo;s own holdings are now marked in our record as held for the holder</b>, so they are no longer counted as our positions. <b>One of them closed below its placeholder stop on Wednesday and Thursday</b>; whether it is sold at the open is the holder&rsquo;s decision and has been put to them.</p>
+<p class="note"><strong>&#9888; The account breaks that remain, said out loud.</strong> <b>The fourth account holds every name bought since it joined, but none of the older book</b>, by design. <b>In the third account one name is still held in a smaller size.</b> A buy of parking units placed by hand in the third account at 12:18 is being confirmed with its owner.</p>
+
+<h3 class="sub" id="pre-scan">What Thursday evening&rsquo;s scan actually found</h3>
+<p class="note"><strong>All six scanners were re-run from Thursday&rsquo;s close.</strong> <b>The daily scan produced 47 actionable names from 1,158 scanned. The weekly scan, both fund scans and the reversal scan produced none.</b></p>
+<p class="note"><strong>&#9888; Read the actionable count as 47, not the 95 in the masthead.</strong> <b>Two of the six scanners again returned largely the same names</b>, and the masthead adds both runs. <b>Nothing has been changed in the scanner.</b></p>
+<p class="note"><strong>&#9888; Names already held, and names already resting as entries, appear in the setup tables</strong> with an entry, a stop and a size as though they were new. <b>None of the table is to be bought</b>, and with breadth shut none of the rest is either.</p>
+<p class="note"><strong>&#9888; The report counts three open trades with no stop recorded.</strong> <b>These are parking-fund rows, which carry no stop by design</b>; every held stock had a live stop at the broker at Thursday&rsquo;s reconciliation.</p>
+
+<h3 class="sub" id="pre-ms">MarketSmith, Thursday 17 December &mdash; read in full</h3>
+<p class="note"><strong>&ldquo;Nifty shrugs off early slide as banks and pharma counter IT selloff, ending nearly flat.&rdquo;</strong> <b>Status unchanged: Confirmed Uptrend, one distribution day; a downgrade to Uptrend Under Pressure is possible if distribution days rise or support breaks.</b> The follow-through day behind this uptrend was on 15 October. <b>They credit value buying near 25,450, optimism over the India&ndash;EU trade agreement, continued foreign buying and a rebound in global technology stocks</b>; a weak rupee, firm crude and global tightening worries capped it.</p>
+<p class="note"><strong>Leaders and laggards in the Nifty 50.</strong> <b>Trent +2.08%, ITC +1.91%, Max Healthcare +1.85%, Dr Reddy&rsquo;s +1.76%, ICICI Bank +1.60%, Eternal and Coal India +1.33%</b>, against <b>Infosys &minus;2.89%, TCS &minus;2.62%, BSE &minus;2.11%, HCL Tech &minus;1.95%, Shriram Finance &minus;1.84%, Bajaj Auto &minus;1.61%, IndiGo &minus;1.55%</b>.</p>
+<p class="note"><strong>Their sector read.</strong> Ten of sixteen sectors rose. <b>Metal, Media and Energy remain in an uptrend under pressure</b>; Bank, Pharma, Financial Services, FMCG, Realty, Auto, Consumer Durables and IT are in confirmed uptrends.</p>
+<p class="note"><strong>Their buy watchlist is unchanged:</strong> Rossell Techsys, Marine Electricals, Quality Power, Inox India, Jyoti CNC, Ramkrishna Forgings, BHEL, BSE, Aegis Vopak and Fine Organic. <b>Their model portfolio rose 1.29%</b>, with Indo-MIM +6.61% and Ather +6.09% the best and Shriram Pistons &minus;2.95% the worst; <b>no changes were made.</b> We do not buy from their lists in any case.</p>
+<p class="note"><strong>Company news they carried.</strong> Tata Motors&rsquo; passenger-vehicle arm raises prices by up to &#8377;35,000 from January; Jana Small Finance Bank receives &#8377;66.7 crore under credit-guarantee claims. <b>Their new insight piece decodes the India&ndash;EU trade deal clause by clause.</b></p>
+"""
+
 BY_DAY: dict[str, str] = {
     "2026-11-12": PREMARKET_2026_11_12,
     "2026-11-16": PREMARKET_2026_11_16,
@@ -2972,6 +3027,7 @@ BY_DAY: dict[str, str] = {
     "2026-12-15": PREMARKET_2026_12_15,
     "2026-12-16": PREMARKET_2026_12_16,
     "2026-12-17": PREMARKET_2026_12_17,
+    "2026-12-18": PREMARKET_2026_12_18,
 }
 
 
