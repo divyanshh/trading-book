@@ -15665,6 +15665,21 @@ def _for_dec_21() -> list[IPO]:
                     "23 Dec, listing 28 Dec."
                 ),
             )
+        for old, new in (
+            ("now dated 27 November", "dated 27 November"),
+            ("The boards now differ", "The boards differed"),
+            ("has now slipped", "had slipped"),
+            ("is now negative", "was then negative"),
+            ("The premium now measures something", "The premium then measured something"),
+            ("could not quote is now read:", "could not quote was read:"),
+            ("Earnings now read:", "Earnings read:"),
+            ("Financials now read:", "Financials read:"),
+            ("is still ₹0, and now that is a reading", "was still ₹0, and that was a reading"),
+            ("it is now the least arguable", "it was the least arguable"),
+            ("The SKIP is now backed", "The SKIP was backed"),
+            ("board is now dated", "board was dated"),
+        ):
+            i = replace(i, note=i.note.replace(old, new))
         out.append(i)
 
     out.append(
