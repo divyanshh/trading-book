@@ -3060,6 +3060,62 @@ PREMARKET_2026_12_21 = """<h2 id="pre-session-read">Pre-session read</h2>
 <p class="note"><strong>Company news they carried.</strong> PVR Inox partners M3M for eleven premium screens in Noida and Gurugram; Juniper Hotels approves a QIP of up to &#8377;250 crore; Embassy Office Parks REIT approves a demerger of seven entities; Capacite Infraprojects wins a &#8377;981 crore CPWD order; Belrise Industries agrees a &#8377;899 crore Spanish acquisition; Lupin sells its Brazilian arm for $40 million. <b>Net direct-tax collection is up 12.16% year on year at &#8377;19.01 lakh crore.</b></p>
 """
 
+PREMARKET_2026_12_22 = """<h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Tuesday 22 December, written off Monday&rsquo;s close. <strong>The Nifty 50 fell 0.65% to 25,562.55, giving back all of Friday&rsquo;s gain: it opened almost flat at 25,730.15, touched 25,761.15 and slid to 25,532.85, closing near the bottom of the range.</strong> <b>Brent back above $90, US bond yields near 5% and a firm dollar set the tone; PSU banks fell about 4% after a cyber-security breach at Bank of Maharashtra.</b> <b>Only one of the seventeen indices on our board closed higher, IT at +0.15%; PSU Bank fell 4.30%.</b> <b>India VIX rose 1.66% to 13.62.</b> <b>Volume was 21.57% lighter than Friday&rsquo;s</b>, so the fall is not a distribution day on MarketSmith&rsquo;s count.</p>
+<p class="sub"><strong>Breadth is read, not a gate, from Monday.</strong> <b>39.46% of the scanned universe closes above its own 20-day average, against a five-session mean of 44.50%</b>: the ninth session running below that mean, and the gap widened again after Friday&rsquo;s narrowing. <b>On the owner&rsquo;s decision of 21 December, breadth no longer holds back an entry on its own; whether the market is fit to buy into is the owner&rsquo;s call.</b> <b>Our trend board for the Nifty reads Confirmed Uptrend</b>; <b>it puts the index 0.82% under its 20-day average</b>, and MarketSmith 0.85% under its 21-day. <b>MarketSmith&rsquo;s pre-open mail for Tuesday arrives between 08:39 and 09:03 and is not in this page</b>; their Monday evening mail is read in full at the foot. <b>Nothing on this page may be read as an instruction to buy.</b></p>
+
+<h3 class="sub" id="pre-divergence">&#9888; The masthead and the trend board, read together</h3>
+<p class="note"><strong>The masthead again shows MarketSmith&rsquo;s status as UNKNOWN.</strong> <b>That is our reader failing to parse the pre-open mail, not MarketSmith changing its view</b>: their Monday evening mail, read below, says Confirmed Uptrend with one distribution day.</p>
+<p class="note"><strong>Our board counts two distribution days to MarketSmith&rsquo;s one</strong>, and dates the last follow-through to 25 November where MarketSmith dates theirs to 15 October. <b>Monday was a down day on lighter volume, so neither count rises.</b></p>
+<p class="note"><strong>Participation inside the index narrowed again.</strong> <b>36% of the Nifty 50 members close above their own 20-day average, down from 44% on Friday and against 98% thirty sessions ago.</b> Thirty-five of the fifty close above their 50-day. <b>MarketSmith puts the index 3.84% above its 50-day and 3.07% under its 52-week high.</b></p>
+
+<h3 class="sub" id="pre-rotation">What Monday actually did, across the full board</h3>
+<p class="sub">All seventeen indices read from the exchange archive and stamped 21 December. <b>One closed higher and sixteen lower.</b></p>
+<div class="scroll"><table><thead><tr><th class="l">index</th><th>21 Dec move</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>IT</b></td><td class="pass"><b>+0.15%</b></td><td class="l"><b>the only index up</b>; Infosys +1.47%</td></tr>
+<tr><td class="l">Realty &middot; Media &middot; Auto</td><td class="bad">&minus;0.07% &middot; &minus;0.45% &middot; &minus;0.54%</td><td class="l">Realty barely moved</td></tr>
+<tr><td class="l"><b>Nifty 50</b></td><td class="bad"><b>&minus;0.65%</b></td><td class="l"><b>25,562.55; volume &minus;21.57%</b>. Titan +1.70%, Bharat Electronics +1.66%, Trent +1.22%</td></tr>
+<tr><td class="l">Energy &middot; Smallcap 100 &middot; Financial Services</td><td class="bad">&minus;0.70% &middot; &minus;0.91% &middot; &minus;0.93%</td><td class="l">Jio Financial &minus;2.67%</td></tr>
+<tr><td class="l">Next 50 &middot; FMCG &middot; Consumer Durables</td><td class="bad">&minus;1.04% &middot; &minus;1.11% &middot; &minus;1.20%</td><td class="l"></td></tr>
+<tr><td class="l">Midcap 150 &middot; Healthcare &middot; Pharma</td><td class="bad">&minus;1.29% &middot; &minus;1.37% &middot; &minus;1.47%</td><td class="l"><b>Dr. Reddy&rsquo;s &minus;4.24%, Cipla &minus;4.02%</b>: the leading group sold hardest among the large caps</td></tr>
+<tr><td class="l">Bank &middot; Metal</td><td class="bad">&minus;1.57% &middot; &minus;1.61%</td><td class="l">Adani Enterprises &minus;5.03%, UltraTech &minus;2.71%</td></tr>
+<tr><td class="l"><b>PSU Bank</b></td><td class="bad"><b>&minus;4.30%</b></td><td class="l"><b>the day&rsquo;s worst</b>, on the Bank of Maharashtra breach; it led Friday&rsquo;s board</td></tr>
+<tr><td class="l">India VIX</td><td class="l">13.62, <b>+1.66%</b></td><td class="l"><b>deliberately kept off the sector chart</b>, it is not a sector</td></tr>
+</tbody></table></div>
+<p class="note"><strong>The cleanest sector trends.</strong> <b>Healthcare is still the strongest index over twenty sessions (+8.91%) despite Monday&rsquo;s fall.</b> By share of members above their 20-day average, <b>aerospace and defence (91%), metal fabrication (89%) and machinery (81%)</b> lead the industry groups. MarketSmith&rsquo;s ethical-drugs group ranks fourth, from twenty-third a quarter ago, and medical supplies twelfth from twenty-sixth.</p>
+<p class="note"><strong>Foreign money turned seller.</strong> <b>The exchange figure for Monday shows foreign institutions net sellers of &#8377;9,430 crore and domestic institutions net buyers of &#8377;7,655 crore</b>; the five-session foreign sum swings to &minus;&#8377;778 crore from +&#8377;8,207 crore on Friday. Nothing here gates an entry.</p>
+
+<h3 class="sub" id="pre-gates">What the readings say on Tuesday morning</h3>
+<div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">status</th></tr></thead><tbody>
+<tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>39.46%</b> above their 20-day average, against a five-session mean of <b>44.50%</b> &mdash; <b>5.04 points below it</b>, wider than Friday&rsquo;s 0.99</td><td class="l bad"><span>WEAK &middot; read only</span></td></tr>
+<tr><td class="l"><b>The index trend</b></td><td class="l"><b>Our computed board reads Confirmed Uptrend</b>, two distribution days, last follow-through 25 November. <b>MarketSmith reads Confirmed Uptrend with one</b></td><td class="l pass"><span>OPEN</span></td></tr>
+<tr><td class="l"><b>The Nifty against its 20-day average</b></td><td class="l"><b>0.82% under it</b> on our board; MarketSmith puts it 0.85% under its 21-day</td><td class="l bad"><span>UNDER</span></td></tr>
+</tbody></table></div>
+<p class="note"><strong>What changed on Monday.</strong> <b>The owner removed breadth as an automatic bar to entry and narrowed which names may be entered at all.</b> The trend half still applies. <b>Resting triggers at the broker that no longer fit the narrower rule were cancelled on the owner&rsquo;s word</b>, not quietly; one or two remain. <b>Protection does not pause</b>: trailing, exits and reconciliation run as normal.</p>
+<p class="note"><strong>The four broad indices.</strong> <b>Nifty 50, Next 50 and Midcap 150 Confirmed Uptrend; NIFTY Smallcap 100 in a Rally Attempt</b>, on our board. <b>Metal and PSU Bank read Downtrend; Energy and Media a Rally Attempt; Consumer Durables Under Pressure.</b></p>
+
+<h3 class="sub" id="pre-entries">What Monday did at the broker, and what happens at Tuesday&rsquo;s open</h3>
+<p class="sub">Read from the brokers during and after the session, not from our own records.</p>
+<p class="note"><strong>&#9888; Eight holdings closed below their structural stops on Monday and are sold at Tuesday&rsquo;s open by the close-based exit</strong>, in every account that holds them. <b>Two of the eight are still in profit on the trade; the other six exit at a loss.</b> The fall was broad, and the pharma names in the book were hit hardest.</p>
+<p class="note"><strong>One position was sold during Monday&rsquo;s session, by rule</strong>, after it broke its level intraday. <b>One earlier exit is not to be re-entered</b>, on the owner&rsquo;s word.</p>
+<p class="note"><strong>The book&rsquo;s loss is already in its marked value.</strong> <b>Selling at Tuesday&rsquo;s open turns a paper loss into a booked one; it does not add a new one</b>, unless the open gaps lower again. A study of our own past stop-outs, run on Monday evening, found <b>no reliable edge in waiting a session</b> for a broken name to recover, so the exit stands as written.</p>
+<p class="note"><strong>Cash.</strong> <b>Idle cash in every account was parked at 15:16.</b></p>
+
+<h3 class="sub" id="pre-scan">What Monday evening&rsquo;s scan actually found</h3>
+<p class="note"><strong>All six scanners ran from Monday&rsquo;s close, across 1,189 names.</strong> <b>The daily scan produced 46 actionable names. The weekly scan produced one. Both fund scans and the reversal scan produced none.</b></p>
+<p class="note"><strong>&#9888; Read the actionable count as 47, not the 93 in the masthead.</strong> <b>Two of the six scanners again returned the same names</b>, and the masthead adds both runs. <b>Nothing has been changed in the scanner.</b></p>
+<p class="note"><strong>&#9888; Names already held, and names about to be sold at the open, appear in the setup tables</strong> with an entry, a stop and a size as though they were new. <b>None of the table is to be bought</b> without the full per-name audit.</p>
+<p class="note"><strong>&#9888; The report counts three open trades with no stop recorded.</strong> <b>These are parking-fund rows, which carry no stop by design</b>; every held stock had a live stop at the broker at Monday&rsquo;s reconciliation.</p>
+
+<h3 class="sub" id="pre-ms">MarketSmith, Monday 21 December &mdash; read in full</h3>
+<p class="note"><strong>&ldquo;PSU bank selloff on D-Street: Crude, bond yields and a firm dollar push Nifty down to 25,563.&rdquo;</strong> <b>Status unchanged: Confirmed Uptrend, one distribution day; a downgrade to Uptrend Under Pressure is possible if distribution days rise or the Nifty breaks key support.</b> The follow-through day behind this uptrend was on 15 October. <b>The fall came on lighter volume, so it is not a distribution day.</b> They count 12 advancing and 18 declining among the reported constituents. <b>Midcaps fell 1.29% and smallcaps 0.91%</b>; the Sensex slipped 0.45%.</p>
+<p class="note"><strong>Leaders and laggards in the Nifty 50.</strong> <b>Titan +1.70%, Bharat Electronics +1.66%, Infosys +1.47%, Trent +1.22%, Bharti Airtel +0.72%</b>, against <b>Adani Enterprises &minus;5.03%, Dr. Reddy&rsquo;s &minus;4.24%, Cipla &minus;4.02%, UltraTech &minus;2.71%, Jio Financial &minus;2.67%</b>.</p>
+<p class="note"><strong>Their sector read.</strong> <b>Bank, Pharma, Financial Services, FMCG, Realty, Auto, Consumer Durables and IT in confirmed uptrends; Media and Energy under pressure; Metal in a downtrend.</b> <b>Groups climbing fastest over the quarter:</b> ethical drugs (fourth, from twenty-third), specialty retail (sixth from twenty-fifth), materials-handling machinery, internet retail (ninth from thirty-fourth), dairy, medical supplies (twelfth from twenty-sixth), generic drugs (thirteenth from sixty-second), specialty financial services, medical products (fifteenth from seventy-second), lodging, computer services, diversified medical, biotech, internet content and money-centre banks (twenty-fourth from 129th).</p>
+<p class="note"><strong>Their buy watchlist is unchanged:</strong> Aditya Infotech, Shivalik Bimetal, Rossell Techsys, Sedemac Mechatronics, Paras Defence, Aegis Logistics, Centum Electronics, Astra Microwave, Data Patterns, BHEL and Global Health. We do not buy from their lists in any case.</p>
+<p class="note"><strong>Their model portfolio fell 1.08% on the day.</strong> <b>They added Paras Defence.</b> Titan +1.70% and Welspun Corp +1.25% were the best; ACE &minus;4.54% and Navin Fluorine &minus;2.93% the worst.</p>
+<p class="note"><strong>Company news they carried.</strong> ABB India wins a &#8377;271 crore railway order for 153 electric locomotives; Shyam Metalics approves &#8377;1,800 crore of capex; PTC Industries receives a HAL order for titanium alloys; Zydus buys Hospira Australia&rsquo;s half of an oncology joint venture; Skipper wins &#8377;1,520 crore of orders; Sterling and Wilson wins two orders over &#8377;2,520 crore; NTPC revives G R Infraprojects&rsquo; battery-storage contract; Garden Reach is lowest bidder for 22 Coast Guard interceptor boats (about &#8377;1,029 crore).</p>
+"""
+
 BY_DAY: dict[str, str] = {
     "2026-11-12": PREMARKET_2026_11_12,
     "2026-11-16": PREMARKET_2026_11_16,
@@ -3088,6 +3144,7 @@ BY_DAY: dict[str, str] = {
     "2026-12-17": PREMARKET_2026_12_17,
     "2026-12-18": PREMARKET_2026_12_18,
     "2026-12-21": PREMARKET_2026_12_21,
+    "2026-12-22": PREMARKET_2026_12_22,
 }
 
 
