@@ -3234,9 +3234,9 @@ PREMARKET_2026_12_24 = """<h2 id="pre-session-read">Pre-session read</h2>
 <p class="note"><strong>Company news they carried.</strong> BEL wins a &#8377;1,035 crore defence order; NBCC &#8377;1,867.7 crore of work; Knowledge Marine &#8377;443.4 crore; Capacite &#8377;321 crore; Aeroflex plans a &#8377;201 crore preferential issue; ONGC reports discoveries in Assam; GE Shipping is buying two tankers.</p>
 """
 
-PREMARKET_2026_12_26 = """<h2 id="pre-session-read">Pre-session read</h2>
-<p class="lead">Friday 26 December, written off Thursday&rsquo;s close; Friday 25 December was a market holiday. <strong>The Nifty 50 fell 0.96% to 25,280.40, giving back Wednesday&rsquo;s gain and more: it opened at 25,490.45, made its high at 25,496.25 within minutes and closed near the day&rsquo;s low of 25,253.00.</strong> <b>Every one of the seventeen indices we read closed lower</b>, led down by IT, FMCG and Realty, on thin holiday trade after hot US inflation data revived rate fears.</p>
-<p class="sub"><strong>Breadth is read, not a gate.</strong> <b>32.07% of the scanned universe closes above its own 20-day average, against a five-session mean of 38.76%</b>: down from 34.64% on Wednesday, and the twelfth session running below that mean. <b>Our trend board for the Nifty still reads Confirmed Uptrend.</b> <b>New entries stay paused by the owner.</b> MarketSmith&rsquo;s pre-open note for Friday is not in this page. <b>Nothing on this page is an instruction to buy.</b></p>
+PREMARKET_2026_12_28 = """<h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Monday 28 December, written off Thursday&rsquo;s close; Friday 25 December was a market holiday and the weekend followed, so this is the first session since. <strong>The Nifty 50 fell 0.96% to 25,280.40, giving back Wednesday&rsquo;s gain and more: it opened at 25,490.45, made its high at 25,496.25 within minutes and closed near the day&rsquo;s low of 25,253.00.</strong> <b>Every one of the seventeen indices we read closed lower</b>, led down by IT, FMCG and Realty, on thin holiday trade after hot US inflation data revived rate fears.</p>
+<p class="sub"><strong>Breadth is read, not a gate.</strong> <b>32.07% of the scanned universe closes above its own 20-day average, against a five-session mean of 38.76%</b>: down from 34.64% on Wednesday, and the twelfth session running below that mean. <b>Our trend board for the Nifty still reads Confirmed Uptrend.</b> <b>New entries stay paused by the owner.</b> MarketSmith&rsquo;s pre-open note for Monday is not in this page. <b>Nothing on this page is an instruction to buy.</b></p>
 
 <h3 class="sub" id="pre-divergence">&#9888; The masthead and the trend board, read together</h3>
 <p class="note"><strong>The masthead again shows MarketSmith&rsquo;s status as UNKNOWN.</strong> <b>That is our reader failing to parse their mail, not MarketSmith changing its view</b>: their Thursday evening mail, read below, says Confirmed Uptrend with one distribution day.</p>
@@ -3261,7 +3261,7 @@ PREMARKET_2026_12_26 = """<h2 id="pre-session-read">Pre-session read</h2>
 <p class="note"><strong>The cleanest sector trends.</strong> <b>Pharma (+8.20%) and Healthcare (+6.98%) are still the strongest indices over twenty sessions</b>, and the only two positive over five, with the Smallcap 100 third over the month at +1.91%. <b>Realty (&minus;5.87%), IT (&minus;5.40%) and Media (&minus;4.64%) are the weakest over the month.</b></p>
 <p class="note"><strong>Foreign flows.</strong> <b>Foreign institutions were net sellers of &#8377;1,855 crore on Thursday and domestic institutions net buyers of &#8377;2,211 crore.</b> <b>The five-session foreign sum is &minus;&#8377;9,679 crore.</b></p>
 
-<h3 class="sub" id="pre-gates">What the readings say on Friday morning</h3>
+<h3 class="sub" id="pre-gates">What the readings say on Monday morning</h3>
 <div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">status</th></tr></thead><tbody>
 <tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>32.07%</b> above their 20-day average, against a five-session mean of <b>38.76%</b> &mdash; <b>6.69 points below it</b>, wider than Wednesday&rsquo;s 5.32</td><td class="l bad"><span>WEAK &middot; read only</span></td></tr>
 <tr><td class="l"><b>The index trend</b></td><td class="l"><b>Our computed board reads Confirmed Uptrend</b>, two distribution days, last follow-through 25 November. <b>MarketSmith reads Confirmed Uptrend with one</b></td><td class="l pass"><span>OPEN</span></td></tr>
@@ -3271,19 +3271,19 @@ PREMARKET_2026_12_26 = """<h2 id="pre-session-read">Pre-session read</h2>
 <p class="note"><strong>Nothing changed on Thursday.</strong> <b>Entries stayed paused, and no resting buy trigger was re-placed.</b> <b>Protection does not pause</b>: trailing, exits and reconciliation ran as normal.</p>
 <p class="note"><strong>The four broad indices.</strong> <b>Nifty 50 Confirmed Uptrend; Midcap 150 in a Rally Attempt; Next 50 and NIFTY Smallcap 100 Under Pressure</b>, on our board. <b>MarketSmith moved Consumer Durables to Under Pressure on Thursday</b>, beside Bank, Media and IT; Metal is in a downtrend on theirs and Energy in a rally attempt.</p>
 
-<h3 class="sub" id="pre-entries">What Thursday did at the broker, and what happens at Friday&rsquo;s open</h3>
+<h3 class="sub" id="pre-entries">What Thursday did at the broker, and what happens at Monday&rsquo;s open</h3>
 <p class="sub">Read from the brokers during and after the session, not from our own records.</p>
 <p class="note"><strong>Nothing was sold at Thursday&rsquo;s open</strong>: no holding had closed below its structural stop on Wednesday.</p>
 <p class="note"><strong>No new position was opened on Thursday.</strong> <b>Entries remain paused.</b></p>
 <p class="note"><strong>Cash.</strong> <b>Nothing was parked at 15:15</b>: idle cash in every account was below the working buffer kept back.</p>
-<p class="note"><strong>Friday&rsquo;s open.</strong> <b>One holding closed below its structural stop on Thursday and is sold at Friday&rsquo;s open by the close-based exit</b>, in every account that holds it. Every other holding keeps its live stop at the broker.</p>
+<p class="note"><strong>Monday&rsquo;s open.</strong> <b>One holding closed below its structural stop on Thursday and is sold at Monday&rsquo;s open by the close-based exit</b>, in every account that holds it. Every other holding keeps its live stop at the broker.</p>
 
 <h3 class="sub" id="pre-scan">What Thursday evening&rsquo;s scan actually found</h3>
 <p class="note"><strong>All six scanners ran from Thursday&rsquo;s close.</strong> <b>The daily scan covered 1,209 names and produced 49 actionable names</b>, against 38 on Wednesday; the weekly scan, the two fund scans and the reversal scan produced none.</p>
 <p class="note"><strong>&#9888; Read the actionable count as 49, not the 98 in the masthead.</strong> <b>The masthead adds the same 49 names twice</b>, once from a second scanner that returned the same rows. <b>Nothing has been changed in the scanner.</b></p>
 <p class="note"><strong>&#9888; Names already held appear in the setup tables</strong> with an entry, a stop and a size as though they were new. <b>None of the table is to be bought</b>, and with entries paused nothing from it will be placed.</p>
 <p class="note"><strong>&#9888; The report counts three open trades with no stop recorded.</strong> <b>These are parking-fund rows, which carry no stop by design.</b></p>
-<p class="note"><strong>No pre-open quote exists for 25 December</strong>, a holiday; the pre-open read on the page is blank for that reason.</p>
+<p class="note"><strong>No pre-open quote exists since Thursday</strong>: 25 December was a holiday and 26&ndash;27 a weekend, so the pre-open read on the page is blank for that reason.</p>
 
 <h3 class="sub" id="pre-ms">MarketSmith, Thursday 24 December &mdash; read in full</h3>
 <p class="note"><strong>&ldquo;Inflation shock on D-Street: Hot US data drags Nifty down nearly 1% to 25,280.&rdquo;</strong> <b>Status unchanged: Confirmed Uptrend, one distribution day; a downgrade is possible if distribution days rise or the Nifty breaks support.</b> The follow-through day behind this uptrend was on 15 October. <b>They put the Nifty 1.82% under its 21-day, 1.97% above its 50-day and 4.14% under its 52-week high.</b> <b>The Midcap 100 fell 0.94% and the Smallcap 100 0.45%</b>; both lost about 1.7% for the week, a second weekly decline.</p>
@@ -3324,8 +3324,8 @@ BY_DAY: dict[str, str] = {
     "2026-12-22": PREMARKET_2026_12_22,
     "2026-12-23": PREMARKET_2026_12_23,
     "2026-12-24": PREMARKET_2026_12_24,
-    # 25 Dec was an NSE holiday; the 26th is built on the 24th's close.
-    "2026-12-26": PREMARKET_2026_12_26,
+    # 25 Dec was an NSE holiday and 26-27 a weekend; the 28th is built on the 24th's close.
+    "2026-12-28": PREMARKET_2026_12_28,
 }
 
 
