@@ -16549,6 +16549,179 @@ FOOTNOTE_DEC_24 = (
     "&rarr; ~+4.8%; Sagar Defence 0.51% &rarr; ~&minus;2.1%."
 )
 
+def _for_dec_26() -> list[IPO]:
+    """26 December, written on Thursday 24 Dec's closing boards for Friday.
+
+    Listing prints for Carlsberg, APPL, Ujin and Hotel Polo from ipomarket's
+    listing table, read 25-Dec 00:3x (no stamp on the page; one source).
+    Closing books: HDFC Sky 17:04 and a 17:54 snapshot (Supreet), HDFC Sky
+    16:59 (Krishna Buildspace), NSE data to 19:00 via press (Sagar Defence).
+    ipomarket's FAQ says premium publication stopped on 22 Dec, so no
+    premium after that date exists to read. Derived off the 24-Dec cards."""
+    from dataclasses import replace
+
+    def upd(ipo, **kw):
+        extra = kw.pop("extra", "")
+        more = kw.pop("more_stats", ())
+        out = replace(ipo, **kw)
+        if more:
+            out = replace(out, stats=out.stats + more)
+        return replace(out, note=out.note + extra) if extra else out
+
+    def listed(ipo, issue, price, gain, expected, call, tone, flags, extra):
+        return upd(
+            ipo,
+            call=call,
+            tone=tone,
+            expected=f"{expected} was expected · it listed at {gain}",
+            horizon="closed — listed 24 Dec",
+            stats=(("issue price", issue),
+                   ("listing price", f"{price} (ipomarket)"),
+                   ("listing gain", gain),
+                   ("haircut said", expected)),
+            flags=flags + (("one source for the listing print (ipomarket)", "warn"),),
+            extra=extra,
+        )
+
+    out = []
+    for i in IPOS_2026_12_24:
+        n = i.name
+        if n.startswith("Carlsberg"):
+            i = listed(
+                i, "₹425", "₹509", "+19.76%", "~+20.5%",
+                "LISTED 24 Dec — +19.76% (₹509 on ₹425); the haircut said ~+20.5%", "pass",
+                (("listed well above the issue price", "pass"),
+                 ("the haircut was right to within 0.8 points", "pass")),
+                " <strong>26 Dec grade.</strong> Listed Thursday 24 Dec at <b>&#8377;509 against "
+                "&#8377;425, +19.76%</b> (ipomarket; a second source was not read). The last premium, "
+                "&#8377;98 (23.10%), less the 2.6-point haircut said ~+20.5%: a 0.8-point miss. "
+                "<b>Whether we were allotted was not read.</b>",
+            )
+        elif n.startswith("APPL"):
+            i = listed(
+                i, "₹819", "₹850", "+3.79%", "~+0.5%",
+                "LISTED 24 Dec — +3.79% (₹850 on ₹819); LEAN SKIP; the haircut said ~+0.5%", "warn",
+                (("listed above the issue price", "pass"),
+                 ("the haircut understated it by 3.3 points", "warn")),
+                " <strong>26 Dec grade.</strong> Listed Thursday 24 Dec at <b>&#8377;850 against "
+                "&#8377;819, +3.79%</b> (ipomarket). The premium, &#8377;25 (3.05%), had said ~+0.5% "
+                "after the haircut. A small gain the LEAN SKIP passed up; it does not change the call.",
+            )
+        elif n.startswith("Ujin"):
+            i = listed(
+                i, "₹153", "₹166", "+8.50%", "~+1.6%",
+                "LISTED 24 Dec — +8.50% (₹166 on ₹153); LEAN SKIP; the haircut said ~+1.6%", "warn",
+                (("listed above the issue price", "pass"),
+                 ("⚠ the haircut understated it by 6.9 points", "fail")),
+                " <strong>26 Dec grade.</strong> Listed Thursday 24 Dec at <b>&#8377;166 against "
+                "&#8377;153, +8.50%</b> (ipomarket). The premium, &#8377;6 (4.2%), had said ~+1.6% "
+                "after the haircut. <b>The LEAN SKIP missed an 8.5% listing</b> on a 9.6x book with "
+                "QIB 14.38x; the institutional book read better than the premium.",
+            )
+        elif n.startswith("Hotel Polo"):
+            i = listed(
+                i, "₹268", "₹240", "−10.45%", "~−6.6%",
+                "LISTED 24 Dec — −10.45% (₹240 on ₹268); SKIP was right", "pass",
+                (("listed below the issue price, as the zero-premium base rate said", "pass"),
+                 ("nothing was applied for — the SKIP saved the loss", "pass")),
+                " <strong>26 Dec grade.</strong> Listed Thursday 24 Dec at <b>&#8377;240 against "
+                "&#8377;268, &minus;10.45%</b> (ipomarket). No premium had been posted; the measured "
+                "zero-premium base rate is &minus;6.6%. SKIP was right.",
+            )
+        elif n.startswith("Anjali"):
+            i = upd(
+                i,
+                call="CLOSED — about 103–109x; last premium ₹271 (~+47.7%, 22 Dec). If allotted, sell on listing Mon 28 Dec",
+                extra=(
+                    " <strong>26 Dec read.</strong> No new premium exists: ipomarket says it stopped "
+                    "publishing premiums on 22 Dec. <b>Lists Monday 28 Dec</b>; whether we were "
+                    "allotted was not read. If allotted, sell on listing."
+                ),
+            )
+        elif n.startswith("Sagar Defence"):
+            i = upd(
+                i,
+                call="CLOSED 24 Dec at 1.74x (QIB 1.4x, retail 2.81x); SKIP stood. Lists 30 Dec",
+                book="final 1.74x — QIB 1.4x · NII 1.73x · retail 2.81x · employees 3.67x (NSE data to 19:00, via press)",
+                horizon="closed — allotment 28 Dec · listing 30 Dec",
+                extra=(
+                    " <strong>26 Dec read.</strong> Closed Thursday at <b>1.74x</b> (NSE data to 19:00, "
+                    "read through press reports): QIB 1.4x, NII 1.73x, retail 2.81x. On a &#8377;3,409 Cr "
+                    "issue at 106.5x post-issue earnings with a &#8377;1 premium, <b>the SKIP stands</b>. "
+                    "Allotment 28 Dec, listing 30 Dec; graded on the 31 Dec page."
+                ),
+            )
+        elif n.startswith("Supreet"):
+            i = upd(
+                i,
+                call="CLOSED 24 Dec at 45.2x (QIB 29.0x, NII 125.6x, retail 20.1x); premium ₹15 (~+8.0%). If allotted, sell on listing 30 Dec",
+                tone="good",
+                book="final 45.23x — QIB 29.01x · NII 125.58x · retail 20.06x (HDFC Sky 17:04; a 17:54 snapshot agrees)",
+                horizon="listing day only — 30 Dec",
+                extra=(
+                    " <strong>26 Dec read.</strong> The book went from 2.59x to <b>45.23x</b> on the last "
+                    "day (HDFC Sky 17:04; a 17:54 snapshot reads 45.24x): QIB 29.01x, NII 125.58x, retail "
+                    "20.06x. Covered heavily in every category on an all-fresh issue at 15.5x earnings. The "
+                    "last premium, &#8377;15 (22 Dec), says ~+8.0%. <b>Whether we applied was not read.</b> "
+                    "Allotment 28 Dec, listing 30 Dec; if allotted, sell on listing."
+                ),
+            )
+        elif n.startswith("Krishna"):
+            i = upd(
+                i,
+                call="CLOSED 24 Dec at 6.50x (QIB 1.90x, NII 10.02x, retail 7.61x); premium ₹10 (~+4.8%). Lists 30 Dec",
+                book="final 6.50x — QIB 1.90x · NII 10.02x · retail 7.61x (HDFC Sky, 16:59)",
+                horizon="listing day only — 30 Dec",
+                extra=(
+                    " <strong>26 Dec read.</strong> Closed Thursday at <b>6.50x</b> (HDFC Sky, 16:59): QIB "
+                    "1.90x, NII 10.02x, retail 7.61x. Institutions were the thinnest leg. The last premium, "
+                    "&#8377;10, says ~+4.8%. <b>Whether we applied was not read.</b> Allotment 28 Dec, "
+                    "listing 30 Dec."
+                ),
+            )
+        elif n.startswith("Transline"):
+            i = upd(
+                i,
+                extra=(
+                    " <strong>26 Dec read.</strong> Unchanged: opens Monday 28 Dec, closes 30 Dec. "
+                    "Oswal Cables (&#8377;100&ndash;106) and Shriram Food Industry (&#8377;52&ndash;57) "
+                    "open the same day and are not carded."
+                ),
+            )
+        out.append(i)
+    return out
+
+
+IPOS_2026_12_26 = _for_dec_26()
+
+LEAD_DEC_26 = (
+    "<strong>26 December &mdash; written on Thursday&rsquo;s closing boards for Friday.</strong> "
+    "Listing prints from ipomarket&rsquo;s table (one source, no time stamp); closing books from "
+    "HDFC Sky and NSE data reported in the press. ipomarket says it stopped publishing premiums on "
+    "22 Dec, so every premium below is that day&rsquo;s or earlier. "
+    "<strong>Graded, all listed 24 Dec:</strong> Carlsberg &#8377;509 on &#8377;425 (+19.76%) "
+    "against ~+20.5% expected; APPL &#8377;850 on &#8377;819 (+3.79%) against ~+0.5%; Ujin "
+    "&#8377;166 on &#8377;153 (+8.50%) against ~+1.6%, a LEAN SKIP that missed; Hotel Polo &#8377;240 "
+    "on &#8377;268 (&minus;10.45%), a SKIP that was right. "
+    "<strong>Closed 24 Dec:</strong> Supreet Chemicals <b>45.2x</b> (QIB 29.0x), premium &#8377;15 "
+    "(~+8.0%); Krishna Buildspace 6.50x (QIB 1.90x), premium &#8377;10 (~+4.8%); Sagar Defence "
+    "1.74x, SKIP. All three are allotted 28 Dec and list 30 Dec. <strong>Anjali LabTech</strong> "
+    "lists Monday 28 Dec (premium &#8377;271, ~+47.7%). Transline, Oswal Cables and Shriram Food "
+    "open 28 Dec."
+)
+
+FOOTNOTE_DEC_26 = (
+    "<strong>Sources and times.</strong> ipomarket listing table and calendar, read 25 Dec "
+    "00:3x IST (no time stamp); HDFC Sky closing pages (Supreet 17:04, Krishna Buildspace 16:59); "
+    "a 17:54 Supreet snapshot; NSE data to 19:00 for Sagar Defence, read through press reports. "
+    "&#9888; <b>All four listing prints come from one source</b> and were not cross-checked against "
+    "NSE/BSE. <b>No allotment or application record was read</b> for any issue. SME issues were not "
+    "read. <strong>Haircut applied:</strong> 2.6 points off every premium: Anjali 50.28% &rarr; "
+    "~+47.7%; Supreet 10.56% &rarr; ~+8.0%; Krishna Buildspace 7.35% &rarr; ~+4.8%; Sagar Defence "
+    "0.51% &rarr; ~&minus;2.1%. On the four graded, the haircut was within a point on Carlsberg and "
+    "understated APPL (3.3 points) and Ujin (6.9 points)."
+)
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -16658,6 +16831,8 @@ BY_DAY = {
     "2026-12-23": (IPOS_2026_12_23, LEAD_DEC_23, FOOTNOTE_DEC_23),
     # Written on Wednesday 23 Dec's closing boards for Thursday 24 Dec; grades Sillverton and Svatantra.
     "2026-12-24": (IPOS_2026_12_24, LEAD_DEC_24, FOOTNOTE_DEC_24),
+    # Written on Thursday 24 Dec's closing boards for Friday 26 Dec; grades Carlsberg, APPL, Ujin and Hotel Polo.
+    "2026-12-26": (IPOS_2026_12_26, LEAD_DEC_26, FOOTNOTE_DEC_26),
 }
 
 

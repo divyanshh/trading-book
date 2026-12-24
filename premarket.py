@@ -3234,6 +3234,65 @@ PREMARKET_2026_12_24 = """<h2 id="pre-session-read">Pre-session read</h2>
 <p class="note"><strong>Company news they carried.</strong> BEL wins a &#8377;1,035 crore defence order; NBCC &#8377;1,867.7 crore of work; Knowledge Marine &#8377;443.4 crore; Capacite &#8377;321 crore; Aeroflex plans a &#8377;201 crore preferential issue; ONGC reports discoveries in Assam; GE Shipping is buying two tankers.</p>
 """
 
+PREMARKET_2026_12_26 = """<h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Friday 26 December, written off Thursday&rsquo;s close; Friday 25 December was a market holiday. <strong>The Nifty 50 fell 0.96% to 25,280.40, giving back Wednesday&rsquo;s gain and more: it opened at 25,490.45, made its high at 25,496.25 within minutes and closed near the day&rsquo;s low of 25,253.00.</strong> <b>Every one of the seventeen indices we read closed lower</b>, led down by IT, FMCG and Realty, on thin holiday trade after hot US inflation data revived rate fears.</p>
+<p class="sub"><strong>Breadth is read, not a gate.</strong> <b>32.07% of the scanned universe closes above its own 20-day average, against a five-session mean of 38.76%</b>: down from 34.64% on Wednesday, and the twelfth session running below that mean. <b>Our trend board for the Nifty still reads Confirmed Uptrend.</b> <b>New entries stay paused by the owner.</b> MarketSmith&rsquo;s pre-open note for Friday is not in this page. <b>Nothing on this page is an instruction to buy.</b></p>
+
+<h3 class="sub" id="pre-divergence">&#9888; The masthead and the trend board, read together</h3>
+<p class="note"><strong>The masthead again shows MarketSmith&rsquo;s status as UNKNOWN.</strong> <b>That is our reader failing to parse their mail, not MarketSmith changing its view</b>: their Thursday evening mail, read below, says Confirmed Uptrend with one distribution day.</p>
+<p class="note"><strong>The price-computed reading of the market still says bearish</strong> while the distribution-day board stays in an uptrend. <b>The Nifty is now 1.75% under its 20-day average on our board</b>, against 1.23% on Wednesday.</p>
+<p class="note"><strong>Thursday was a down day on lower volume</strong> (&minus;8.42% by MarketSmith&rsquo;s count), <b>so it is not a distribution day on either board</b>: ours stays at two, MarketSmith&rsquo;s at one. <b>The Midcap 150 moved up to a Rally Attempt; the Smallcap 100 slipped to Under Pressure; the Next 50 stays Under Pressure.</b></p>
+<p class="note"><strong>Participation inside the index narrowed again.</strong> <b>26% of the Nifty 50 members close above their own 20-day average, down from 32% on Wednesday and against 90% thirty sessions ago.</b> Twenty-nine of the fifty close above their 50-day. <b>Eight members rose and forty-two fell.</b></p>
+
+<h3 class="sub" id="pre-rotation">What Thursday actually did, across the full board</h3>
+<p class="sub">All seventeen indices read from the exchange archive and stamped 24 December. <b>None closed higher.</b></p>
+<div class="scroll"><table><thead><tr><th class="l">index</th><th>24 Dec move</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>Bank</b></td><td class="bad"><b>&minus;0.02%</b></td><td class="l"><b>the day&rsquo;s best</b>, effectively flat</td></tr>
+<tr><td class="l">Metal &middot; PSU Bank &middot; Financial Services</td><td class="bad">&minus;0.20% &middot; &minus;0.22% &middot; &minus;0.37%</td><td class="l">Hindalco +0.20%, one of eight Nifty risers</td></tr>
+<tr><td class="l">Energy &middot; Smallcap 100 &middot; Media</td><td class="bad">&minus;0.42% &middot; &minus;0.45% &middot; &minus;0.46%</td><td class="l">the small caps fell less than half as far as the Nifty</td></tr>
+<tr><td class="l">Pharma &middot; Healthcare</td><td class="bad">&minus;0.55% &middot; &minus;0.64%</td><td class="l">still the strongest indices over twenty sessions</td></tr>
+<tr><td class="l">Next 50 &middot; Midcap 150</td><td class="bad">&minus;0.88% &middot; &minus;0.92%</td><td class="l"></td></tr>
+<tr><td class="l"><b>Nifty 50</b></td><td class="bad"><b>&minus;0.96%</b></td><td class="l"><b>25,280.40; volume &minus;8.42%</b>; 8 members up, 42 down. Adani Enterprises +1.19% and Grasim +0.66% led</td></tr>
+<tr><td class="l">Consumer Durables &middot; Auto &middot; Realty</td><td class="bad">&minus;1.17% &middot; &minus;1.63% &middot; &minus;1.94%</td><td class="l"></td></tr>
+<tr><td class="l">FMCG</td><td class="bad">&minus;2.09%</td><td class="l">HUL &minus;2.92%, ITC &minus;2.44%</td></tr>
+<tr><td class="l"><b>IT</b></td><td class="bad"><b>&minus;2.38%</b></td><td class="l"><b>the day&rsquo;s worst</b>: Tech Mahindra &minus;3.61%, the weakest Nifty member</td></tr>
+<tr><td class="l">India VIX</td><td class="l">12.66, <b>&minus;3.19%</b></td><td class="l"><b>deliberately kept off the sector chart</b>, it is not a sector</td></tr>
+</tbody></table></div>
+<p class="note"><strong>The cleanest sector trends.</strong> <b>Pharma (+8.20%) and Healthcare (+6.98%) are still the strongest indices over twenty sessions</b>, and the only two positive over five, with the Smallcap 100 third over the month at +1.91%. <b>Realty (&minus;5.87%), IT (&minus;5.40%) and Media (&minus;4.64%) are the weakest over the month.</b></p>
+<p class="note"><strong>Foreign flows.</strong> <b>Foreign institutions were net sellers of &#8377;1,855 crore on Thursday and domestic institutions net buyers of &#8377;2,211 crore.</b> <b>The five-session foreign sum is &minus;&#8377;9,679 crore.</b></p>
+
+<h3 class="sub" id="pre-gates">What the readings say on Friday morning</h3>
+<div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">status</th></tr></thead><tbody>
+<tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>32.07%</b> above their 20-day average, against a five-session mean of <b>38.76%</b> &mdash; <b>6.69 points below it</b>, wider than Wednesday&rsquo;s 5.32</td><td class="l bad"><span>WEAK &middot; read only</span></td></tr>
+<tr><td class="l"><b>The index trend</b></td><td class="l"><b>Our computed board reads Confirmed Uptrend</b>, two distribution days, last follow-through 25 November. <b>MarketSmith reads Confirmed Uptrend with one</b></td><td class="l pass"><span>OPEN</span></td></tr>
+<tr><td class="l"><b>The Nifty against its 20-day average</b></td><td class="l"><b>1.75% under it</b> on our board; MarketSmith puts it 1.82% under its 21-day and 1.97% above its 50-day</td><td class="l bad"><span>UNDER</span></td></tr>
+<tr><td class="l"><b>New entries</b></td><td class="l"><b>Paused by the owner since Tuesday 22 December</b>, until the owner says otherwise</td><td class="l bad"><span>PAUSED</span></td></tr>
+</tbody></table></div>
+<p class="note"><strong>Nothing changed on Thursday.</strong> <b>Entries stayed paused, and no resting buy trigger was re-placed.</b> <b>Protection does not pause</b>: trailing, exits and reconciliation ran as normal.</p>
+<p class="note"><strong>The four broad indices.</strong> <b>Nifty 50 Confirmed Uptrend; Midcap 150 in a Rally Attempt; Next 50 and NIFTY Smallcap 100 Under Pressure</b>, on our board. <b>MarketSmith moved Consumer Durables to Under Pressure on Thursday</b>, beside Bank, Media and IT; Metal is in a downtrend on theirs and Energy in a rally attempt.</p>
+
+<h3 class="sub" id="pre-entries">What Thursday did at the broker, and what happens at Friday&rsquo;s open</h3>
+<p class="sub">Read from the brokers during and after the session, not from our own records.</p>
+<p class="note"><strong>Nothing was sold at Thursday&rsquo;s open</strong>: no holding had closed below its structural stop on Wednesday.</p>
+<p class="note"><strong>No new position was opened on Thursday.</strong> <b>Entries remain paused.</b></p>
+<p class="note"><strong>Cash.</strong> <b>Nothing was parked at 15:15</b>: idle cash in every account was below the working buffer kept back.</p>
+<p class="note"><strong>Friday&rsquo;s open.</strong> <b>One holding closed below its structural stop on Thursday and is sold at Friday&rsquo;s open by the close-based exit</b>, in every account that holds it. Every other holding keeps its live stop at the broker.</p>
+
+<h3 class="sub" id="pre-scan">What Thursday evening&rsquo;s scan actually found</h3>
+<p class="note"><strong>All six scanners ran from Thursday&rsquo;s close.</strong> <b>The daily scan covered 1,209 names and produced 49 actionable names</b>, against 38 on Wednesday; the weekly scan, the two fund scans and the reversal scan produced none.</p>
+<p class="note"><strong>&#9888; Read the actionable count as 49, not the 98 in the masthead.</strong> <b>The masthead adds the same 49 names twice</b>, once from a second scanner that returned the same rows. <b>Nothing has been changed in the scanner.</b></p>
+<p class="note"><strong>&#9888; Names already held appear in the setup tables</strong> with an entry, a stop and a size as though they were new. <b>None of the table is to be bought</b>, and with entries paused nothing from it will be placed.</p>
+<p class="note"><strong>&#9888; The report counts three open trades with no stop recorded.</strong> <b>These are parking-fund rows, which carry no stop by design.</b></p>
+<p class="note"><strong>No pre-open quote exists for 25 December</strong>, a holiday; the pre-open read on the page is blank for that reason.</p>
+
+<h3 class="sub" id="pre-ms">MarketSmith, Thursday 24 December &mdash; read in full</h3>
+<p class="note"><strong>&ldquo;Inflation shock on D-Street: Hot US data drags Nifty down nearly 1% to 25,280.&rdquo;</strong> <b>Status unchanged: Confirmed Uptrend, one distribution day; a downgrade is possible if distribution days rise or the Nifty breaks support.</b> The follow-through day behind this uptrend was on 15 October. <b>They put the Nifty 1.82% under its 21-day, 1.97% above its 50-day and 4.14% under its 52-week high.</b> <b>The Midcap 100 fell 0.94% and the Smallcap 100 0.45%</b>; both lost about 1.7% for the week, a second weekly decline.</p>
+<p class="note"><strong>Their sector read.</strong> <b>Pharma, Financial Services, FMCG, Realty and Auto in confirmed uptrends; Bank, Media, IT and Consumer Durables under pressure, Consumer Durables newly so; Metal in a downtrend; Energy in a rally attempt.</b> <b>Over five sessions</b> medical systems led, up 10.85%, ahead of oil and gas pipelines (+4.44%) and advertising (+3.98%). <b>Groups climbing fastest:</b> ethical drugs (third, from twenty-fourth), internet retail (sixth from thirty-sixth), specialty retail (eighth from twenty-eighth), generic drugs (ninth from sixty-third) and aerospace and defence (twenty-first from seventy-seventh).</p>
+<p class="note"><strong>Their buy watchlist</strong> carries Aditya Infotech, Shivalik Bimetal, Rossell Techsys, Sedemac, Aegis Logistics, Centum, Astra Microwave, Data Patterns, BHEL and Global Health. We do not buy from their lists in any case.</p>
+<p class="note"><strong>Their model portfolio fell 0.97% for the week and added Paras Defence.</strong> Tips Music +3.17% and Titan +2.43% were the best; Coforge &minus;6.44% the worst.</p>
+<p class="note"><strong>Company news they carried.</strong> Bondada wins a &#8377;5,601 crore BharatNet order; Zaggle a five-year deal with Gujarat Energy; Sudarshan Chemical plans a &#8377;210 crore buyback at up to &#8377;1,250; Puravankara a &#8377;800 crore launch; Pace Digitek a &#8377;367.3 crore battery-storage order; Swan Defence an order from Wilson ASA.</p>
+"""
+
 BY_DAY: dict[str, str] = {
     "2026-11-12": PREMARKET_2026_11_12,
     "2026-11-16": PREMARKET_2026_11_16,
@@ -3265,6 +3324,8 @@ BY_DAY: dict[str, str] = {
     "2026-12-22": PREMARKET_2026_12_22,
     "2026-12-23": PREMARKET_2026_12_23,
     "2026-12-24": PREMARKET_2026_12_24,
+    # 25 Dec was an NSE holiday; the 26th is built on the 24th's close.
+    "2026-12-26": PREMARKET_2026_12_26,
 }
 
 
