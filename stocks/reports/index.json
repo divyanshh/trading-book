@@ -1,5 +1,12 @@
 [
  {
+  "as_of": "2026-12-28",
+  "generated_at": "2026-12-24T19:10:58.917568+00:00",
+  "bytes": 1054629,
+  "summary": "Entries permitted\nstate BEAR \u00b7 breadth 32.07% vs prior-5 mean 38.76% [informational \u2014 not a gate since 2026-12-21] \u00b7 follow-through gate OPEN \u00b7 Nifty -1.75% vs 20MA \u00b7 1 distribution days per MarketSmith \u00b7 no follow-through day \u00b7 MarketSmith UNKNOWN \u00b7 prices through 2026-12-24 \u2014 TODAY'S SESSION IS NOT IN THIS SCAN \u00b7 read at 2026-12-24 18:45 IST.\nMarket breadth: The last ten readings 10 shown\nInstitutional flows: 30 session(s), from nse:fiidiiTradeReact. NSE publishes the latest session only and carries all four legs; the history behind it is backfilled from a source that publishes nets alone, which is why the buy and sell columns stop. 30 shown\nLarge caps in an uptrend: 29 of 50 priced index members above their 50-day average. Candles are the last 40 sessions. 29 shown\nTIS setups: SWING 25 shown, WEEKLY 10 shown, ETF 0 shown, ETF_WEEKLY 0 shown\nOther scanners: STRIKE 25 shown, REVERSAL 0 shown\nWhat ran: 149 names moved 3% or more; showing 15. 15 shown, Themes: sectors with two or more of the 149 movers. This is what the list is read for 30 shown\nRegime by index: Broad indices 4 shown, Sectors 13 shown\nWhat the gate refused: never triggered 167 \u00b7 stopped 53 \u00b7 open 168 \u00b7 no bars yet 19 388 shown\nWhat is holding up: Holding up 8 shown, Taking the damage 8 shown\nAt their 52-week highs: Showing 40 of 327. 'in scan' is tonight's verdict from whichever scanner saw it first; 'not seen' means no scanner derived levels. 40 shown\nNews: \nOpen trades: 76 open, 55 with a stop that has moved, 3 with NO stop recorded. 'locked' is where the stop sits relative to entry in units of the original risk 76 shown\nHow the market opened: \nMarketSmith: MarketSmith's Buy Watchlist. Our universe holds tickers and the mail publishes company names, so a blank 'in our universe' is an unmatched name, not an absent one 15 shown, Model portfolio moves 9 shown\nIPOs \u2014 mainboard: \nExchange filings: \nBroker coverage: ",
+  "path": "/api/v1/reports/2026-12-28.html"
+ },
+ {
   "as_of": "2026-12-26",
   "generated_at": "2026-12-24T18:50:15.026249+00:00",
   "bytes": 1058560,
