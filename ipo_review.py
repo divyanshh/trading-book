@@ -16722,6 +16722,190 @@ FOOTNOTE_DEC_28 = (
     "understated APPL (3.3 points) and Ujin (6.9 points)."
 )
 
+def _for_dec_29() -> list[IPO]:
+    """29 December, written on Monday 28 Dec's boards for Tuesday.
+
+    Anjali's prints are from the exchanges' own closing files for 28 Dec.
+    Day-1 books and premiums: Alphave, 17:05-17:10 on 28 Dec (one tracker).
+    Financials: Chittorgarh (Oswal) and secondary reviews (Transline,
+    Shriram); no offer document was read. Derived off the 28-Dec cards."""
+    from dataclasses import replace
+
+    out = []
+    for i in IPOS_2026_12_28:
+        n = i.name
+        if n.startswith("Anjali"):
+            i = replace(
+                i,
+                call="LISTED 28 Dec — ₹807.40 on NSE (+49.80%), closed ₹837.35; the haircut said ~+47.7%",
+                tone="pass",
+                expected="~+47.7% was expected · it listed at +49.80%",
+                horizon="closed — listed 28 Dec",
+                stats=(("issue price", "₹539"),
+                       ("listing price", "₹807.40 NSE · ₹805.40 BSE (exchange files)"),
+                       ("listing gain", "+49.80% NSE · +49.42% BSE"),
+                       ("first close", "₹837.35 NSE (+55.35% on issue)"),
+                       ("haircut said", "~+47.7%")),
+                flags=(("listed well above the issue price", "pass"),
+                       ("the haircut was right to within 2.1 points", "pass")),
+                note=i.note + (
+                    " <strong>29 Dec grade.</strong> Listed Monday 28 Dec at <b>&#8377;807.40 on NSE against "
+                    "&#8377;539, +49.80%</b>, and &#8377;805.40 on BSE (+49.42%), both from the exchanges&rsquo; "
+                    "own files. It never traded below the open, reached &#8377;853.00 and <b>closed at "
+                    "&#8377;837.35</b>. The last premium less the 2.6-point haircut said ~+47.7%: a 2.1-point "
+                    "miss, on the low side. <b>Whether we were allotted was not read.</b>"
+                ),
+            )
+        elif n.startswith("Supreet"):
+            i = replace(
+                i,
+                call="CLOSED 24 Dec at 45.2x; premium slipped to ₹9 (~+3.7%) from ₹15. Lists 30 Dec; if allotted, sell on listing",
+                tone="warn",
+                gmp="₹9 (Alphave, 28-Dec 16:20)", gmp_pct=6.34, expected="~+3.7%",
+                flags=i.flags + (("premium down from ₹15 to ₹9", "warn"),),
+                note=i.note + (
+                    " <strong>29 Dec read.</strong> Alphave shows a premium of <b>&#8377;9 (6.3%, ~+3.7% "
+                    "after the haircut)</b>, down from &#8377;15 on 22 Dec, which was a different tracker. "
+                    "The big book has not held the premium up. Allotment was due Monday 28 Dec and "
+                    "<b>no result was read</b>. Lists Wednesday 30 Dec; if allotted, sell on listing."
+                ),
+            )
+        elif n.startswith("Krishna"):
+            i = replace(
+                i,
+                call="CLOSED 24 Dec at 6.5x (QIB 1.90x); premium down to ₹2 (~−1.1%) from ₹10. Lists 30 Dec",
+                gmp="₹2 (Alphave, 28-Dec 17:10)", gmp_pct=1.47, expected="~−1.1%",
+                flags=i.flags + (("premium down from ₹10 to ₹2", "fail"),),
+                note=i.note + (
+                    " <strong>29 Dec read.</strong> Alphave shows <b>&#8377;2 (1.5%, ~&minus;1.1% after the "
+                    "haircut)</b>, down from &#8377;10 on 22 Dec on a different tracker: a flat listing is "
+                    "the base case. Allotment was due Monday 28 Dec and no result was read. Lists 30 Dec."
+                ),
+            )
+        elif n.startswith("Sagar Defence"):
+            i = replace(
+                i,
+                gmp="₹0.5 (Alphave, 28-Dec 17:10)", expected="~−2.1%",
+                note=i.note + (
+                    " <strong>29 Dec read.</strong> Premium &#8377;0.5, as good as nothing. "
+                    "<b>The SKIP stands.</b> Lists 30 Dec."
+                ),
+            )
+        elif n.startswith("Transline"):
+            i = replace(
+                i,
+                call="OPEN, closes 30 Dec — LEAN SKIP. Day 1: 1.63x on NII; premium fell to ₹5 (~−0.7%); all offer for sale",
+                gmp="₹5 (Alphave, 28-Dec 17:10); ₹11.25 at 10:55 the same day", gmp_pct=1.89, expected="~−0.7%",
+                apply_as="nothing yet; re-read on the last day's book",
+                horizon="listing day only — 4 Jan 2027",
+                book="day 1 1.63x — QIB 0.66x · NII 5.23x · retail 0.63x (Alphave, 28-Dec 17:05)",
+                stats=(("dates", "28–30 Dec · allot 31 Dec · list 4 Jan 2027"),
+                       ("FY26", "revenue ₹488 Cr (+31.6%) · PAT ₹70.3 Cr (+45.4%)"),
+                       ("Q1 FY27", "revenue ₹46.9 Cr · loss of ₹2.3 Cr (called seasonal)"),
+                       ("valuation", "about 33.8x FY26 earnings; ~₹2,376 Cr market cap"),
+                       ("cash from operations", "negative three years running: −₹37.7 · −₹80.2 · −₹7.6 Cr")),
+                flags=(("100% offer for sale: the company gets nothing", "warn"),
+                       ("operations have burned cash three years running", "fail"),
+                       ("premium halved on day 1", "fail"),
+                       ("covered on day 1, by NII", "pass")),
+                note=(
+                    "<strong>29 Dec read, day 1.</strong> Bids reached <b>1.63x</b> by 17:05 (QIB 0.66x, NII "
+                    "5.23x, retail 0.63x); Kotak Neo&rsquo;s report says 1x, an earlier snapshot. The &#8377;429.07 Cr "
+                    "issue at &#8377;252&ndash;265 is <b>all offer for sale</b>. Profit grew 45% in FY26, but "
+                    "operations used cash in each of the last three years, three clients were 43% of revenue, and "
+                    "the June quarter made a loss. <b>The premium fell from &#8377;11.25 at 10:55 to &#8377;5 at "
+                    "17:10</b>, ~&minus;0.7% after the haircut. SBI Securities and Anand Rathi say subscribe for "
+                    "the long term; Marwadi says avoid. <b>LEAN SKIP</b>; the final call waits for the closing "
+                    "book on 30 Dec."
+                ),
+            )
+        out.append(i)
+    out.append(IPO(
+        name="Oswal Cables",
+        call="OPEN, closes 30 Dec — LEAN SKIP. Day 1: 0.42x, institutions 0.17x; premium ₹4 (~+1.2%)",
+        tone="warn",
+        dates="opens 28 Dec · closes 30 Dec · allotment 31 Dec · listing 4 Jan 2027 (NSE, BSE)",
+        band="₹100–106 · lot 141 ≈ ₹14,946 at the cap",
+        size="₹435 Cr",
+        split="₹300 Cr fresh · ₹135 Cr offer for sale",
+        gmp="₹4 (Alphave, 28-Dec 17:10)", gmp_pct=3.77, expected="~+1.2%",
+        apply_as="nothing yet; re-read on the last day's book",
+        horizon="listing day only — 4 Jan 2027",
+        book="day 1 0.42x — QIB 0.17x · NII 0.41x · retail 0.56x (Alphave, 28-Dec 17:05)",
+        stats=(("FY26", "income ₹626 Cr (−1.9%) · PAT ₹28.9 Cr (−2.8%)"),
+               ("half year to Sep 2026", "income ₹657 Cr · PAT ₹44.2 Cr, more than all of FY26"),
+               ("valuation", "69.3x FY26 earnings before the issue; 26.0x after it on the half year annualised"),
+               ("debt", "₹314 Cr at Sep 2026 (₹118 Cr at Mar 2025) · 1.73x equity"),
+               ("fresh money", "₹178.7 Cr new plant · ₹48 Cr debt")),
+        flags=(("the September half earned more than all of FY26", "pass"),
+               ("debt has more than doubled in eighteen months", "fail"),
+               ("institutions at 0.17x on day 1", "warn")),
+        note=(
+            "<strong>29 Dec read, day 1.</strong> Conductors and high-voltage cables, sold in 24 countries. "
+            "FY26 was flat to down, then <b>the half year to September earned &#8377;44.2 Cr, more than the whole "
+            "of FY26</b>; the 26x valuation rests on that half repeating. Debt rose from &#8377;118 Cr to "
+            "&#8377;314 Cr in eighteen months. Bids reached <b>0.42x</b> by 17:05 (HDFC Sky and Chittorgarh read "
+            "0.33x at 17:04). Anand Rathi and Ventura say subscribe; Marwadi and SMC Global say avoid on price. "
+            "<b>LEAN SKIP</b>; the final call waits for the institutional book on 30 Dec."
+        ),
+    ))
+    out.append(IPO(
+        name="Shriram Food Industry",
+        call="OPEN, closes 30 Dec — SKIP. Thin-margin rice trader that lost its China market; no premium on the board we read",
+        tone="fail",
+        dates="opens 28 Dec · closes 30 Dec · allotment 31 Dec · listing 4 Jan 2027 (NSE, BSE)",
+        band="₹52–57 · lot 260 ≈ ₹14,820 at the cap",
+        size="~₹150.4 Cr",
+        split="₹120.8 Cr fresh · ₹29.6 Cr offer for sale",
+        gmp="none (Alphave, 28-Dec 17:10); another site carries ₹4.5", gmp_pct=0.0, expected="~−6.6%",
+        apply_as="nothing",
+        horizon="—",
+        book="day 1 2.82x — QIB 15.60x · NII 8.04x · retail 0.48x (Alphave, 28-Dec 17:05)",
+        stats=(("FY26", "revenue ₹1,346 Cr (−1.0%) · PAT ₹32.4 Cr (−24.3%)"),
+               ("PAT margin", "2.4%"),
+               ("valuation", "18.5x FY26 earnings after the issue; peers average 10.9x"),
+               ("quota", "retail at least 70%; institutions about 1%"),
+               ("fresh money", "₹70 Cr repays debt")),
+        flags=(("profit fell 24% in FY26", "fail"),
+               ("China, 16.6% of FY26 sales, closed to it in March 2026", "fail"),
+               ("the 15.6x QIB figure is on about 1% of the issue", "warn")),
+        note=(
+            "<strong>29 Dec read, day 1.</strong> A Nagpur rice exporter; about 83% of revenue is trading other "
+            "mills&rsquo; rice. FY26 profit fell 24%, and other income of &#8377;29.5 Cr was equal to roughly 70% of "
+            "pre-tax profit. It costs 18.5x earnings against about 10.9x for peers. <b>The 15.60x institutional "
+            "figure means little</b>: that quota is about 1% of the issue, while <b>retail, at least 70% of it, "
+            "stood at 0.48x</b>. SBI Securities and Swastika both say avoid. No premium on Alphave; the measured "
+            "zero-premium base rate is &minus;6.6%. <b>SKIP.</b>"
+        ),
+    ))
+    return out
+
+
+IPOS_2026_12_29 = _for_dec_29()
+
+LEAD_DEC_29 = (
+    "<strong>29 December &mdash; written on Monday&rsquo;s boards for Tuesday.</strong> "
+    "<strong>Graded: Anjali LabTech listed at &#8377;807.40 on NSE, +49.80%</strong> on &#8377;539, against "
+    "~+47.7% expected, and closed at &#8377;837.35. "
+    "<strong>Open, all closing Wednesday 30 Dec, day 1 at 17:05:</strong> Transline 1.63x, premium &#8377;5 "
+    "(~&minus;0.7%), LEAN SKIP; Oswal Cables 0.42x, premium &#8377;4 (~+1.2%), LEAN SKIP; Shriram Food 2.82x "
+    "with retail at 0.48x and no premium, SKIP. "
+    "<strong>Listing Wednesday 30 Dec:</strong> Supreet Chemicals, premium down to &#8377;9 (~+3.7%); Krishna "
+    "Buildspace, down to &#8377;2 (~&minus;1.1%); Sagar Defence, &#8377;0.5, SKIP. <b>No mainboard issue opens or "
+    "lists on Tuesday.</b>"
+)
+
+FOOTNOTE_DEC_29 = (
+    "<strong>Sources and times.</strong> Anjali: the NSE and BSE closing files for 28 Dec. Day-1 books and "
+    "premiums: Alphave, 28 Dec 16:20&ndash;17:10. Oswal financials: Chittorgarh. Transline and Shriram financials "
+    "and broker views: published reviews and NewsDrum. &#9888; <b>Every premium comes from one tracker</b>, and not "
+    "the one used until 22 Dec, so part of each fall may be the change of source. Regulators have told brokers to "
+    "stop quoting premiums. <b>No offer document and no allotment result was read.</b> SME issues were not read. "
+    "<strong>Haircut applied:</strong> 2.6 points off every premium: Supreet 6.34% &rarr; ~+3.7%; Krishna "
+    "Buildspace 1.47% &rarr; ~&minus;1.1%; Sagar Defence 0.5% &rarr; ~&minus;2.1%; Transline 1.89% &rarr; "
+    "~&minus;0.7%; Oswal Cables 3.77% &rarr; ~+1.2%. Shriram uses the zero-premium base rate."
+)
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -16833,6 +17017,8 @@ BY_DAY = {
     "2026-12-24": (IPOS_2026_12_24, LEAD_DEC_24, FOOTNOTE_DEC_24),
     # Written on Thursday 24 Dec's closing boards for Monday 28 Dec (25th holiday, 26-27 weekend); grades Carlsberg, APPL, Ujin and Hotel Polo.
     "2026-12-28": (IPOS_2026_12_28, LEAD_DEC_28, FOOTNOTE_DEC_28),
+    # Written on Monday 28 Dec's boards for Tuesday 29 Dec; grades Anjali, cards Oswal Cables and Shriram Food.
+    "2026-12-29": (IPOS_2026_12_29, LEAD_DEC_29, FOOTNOTE_DEC_29),
 }
 
 
