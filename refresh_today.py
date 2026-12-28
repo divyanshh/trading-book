@@ -97,6 +97,30 @@ def regenerable(day: str) -> bool:
     return False
 
 
+STAMP = re.compile(r"(?:Generated|Re-rendered) (\d{4}-\d\d-\d\d \d\d:\d\d) IST")
+MORNING_BOOK = "This is the book for "
+
+
+def keep_published(day: str, fetched: str, target: Path) -> str:
+    """Why the published page must stay, or "" when the fetched one may replace it.
+
+    Two ways a refresh did harm rather than good. On 2026-12-28 the evening
+    build re-made that day's report from the day's own close, and this script
+    put it over the page written before the open: Thursday's read sat on top of
+    Monday's tables. And a re-fetch of the very same build drops any correction
+    made by hand in the override.
+    """
+    if not target.exists():
+        return ""
+    published = target.read_text(encoding="utf-8")
+    if MORNING_BOOK in published and MORNING_BOOK not in fetched:
+        return "the service now holds an after-close build; the page is the morning book"
+    old, new = STAMP.search(published), STAMP.search(fetched)
+    if old and new and new.group(1) <= old.group(1):
+        return f"nothing newer than the published build of {old.group(1)}"
+    return ""
+
+
 def refresh(day: str) -> int:
     """Re-fetch ``day`` over the published copy. Returns 0 always."""
     if not regenerable(day):
@@ -115,6 +139,11 @@ def refresh(day: str) -> int:
         return 0
     if len(page.encode("utf-8")) < STUB_BYTES:
         print(f"refresh {day}: {len(page)} bytes is a stub; left as is")
+        return 0
+
+    reason = keep_published(day, page, target)
+    if reason:
+        print(f"refresh {day}: {reason}; left as is")
         return 0
 
     # **No staleness check, deliberately.** The obvious one -- compare the
