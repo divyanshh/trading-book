@@ -16906,6 +16906,107 @@ FOOTNOTE_DEC_29 = (
     "~&minus;0.7%; Oswal Cables 3.77% &rarr; ~+1.2%. Shriram uses the zero-premium base rate."
 )
 
+def _for_dec_30() -> list[IPO]:
+    """30 December, written on Tuesday 29 Dec's boards for Wednesday.
+
+    Day-2 books: HDFC Sky 17:05 on 29 Dec and Alphave after the close.
+    Premiums: Alphave, 29 Dec 15:30-21:20. Nothing listed on 29 Dec, so
+    nothing is graded. Derived off the 29-Dec cards."""
+    from dataclasses import replace
+
+    out = []
+    for i in IPOS_2026_12_29:
+        n = i.name
+        if n.startswith("Supreet"):
+            i = replace(
+                i,
+                call="LISTS TODAY, 30 Dec — premium ₹8 (~+3.0%), 42.7x to 45.2x book. If allotted, sell on listing",
+                gmp="₹8 (Alphave, 29-Dec 15:30)", gmp_pct=5.63, expected="~+3.0%",
+                note=i.note + (
+                    " <strong>30 Dec read.</strong> Premium <b>&#8377;8 (5.6%, ~+3.0% after the haircut)</b>, "
+                    "from &#8377;9 a day earlier. <b>Lists today.</b> No allotment result was read; if allotted, "
+                    "sell on listing. Graded on the 31 December page."
+                ),
+            )
+        elif n.startswith("Krishna"):
+            i = replace(
+                i,
+                call="LISTS TODAY, 30 Dec — premium ₹2 (~−1.1%); a flat listing is the base case",
+                gmp="₹2 (Alphave, 29-Dec 15:30)",
+                note=i.note + (
+                    " <strong>30 Dec read.</strong> Premium unchanged at &#8377;2, ~&minus;1.1% after the haircut. "
+                    "<b>Lists today.</b> If allotted, sell on listing."
+                ),
+            )
+        elif n.startswith("Sagar Defence"):
+            i = replace(
+                i,
+                call="LISTS TODAY, 30 Dec — premium ₹0.5, as good as none; the SKIP stands",
+                gmp="₹0.5 (Alphave, 29-Dec 15:30)",
+                note=i.note + " <strong>30 Dec read.</strong> Unchanged. <b>Lists today</b>; nothing was applied for on our call.",
+            )
+        elif n.startswith("Transline"):
+            i = replace(
+                i,
+                call="CLOSES TODAY — LEAN SKIP. Day 2: 3.30x, institutions 0.79x; premium down to ₹2.75 (~−1.6%)",
+                gmp="₹2.75 (Alphave, 29-Dec 20:55)", gmp_pct=1.04, expected="~−1.6%",
+                book="day 2 3.30x — QIB 0.79x · NII 9.12x · retail 2.24x (HDFC Sky, 29-Dec 17:05)",
+                note=i.note + (
+                    " <strong>30 Dec read, day 2.</strong> Bids reached <b>3.30x</b> (QIB 0.79x, NII 9.12x, retail "
+                    "2.24x). Institutions still had not covered their part, and <b>the premium has gone from "
+                    "&#8377;11.25 on Monday morning to &#8377;2.75</b>, below zero after the haircut. <b>LEAN SKIP</b>. "
+                    "It would take institutions well past 1x on the last day to change that."
+                ),
+            )
+        elif n.startswith("Oswal Cables"):
+            i = replace(
+                i,
+                call="CLOSES TODAY — LEAN SKIP. Day 2: 1.40x, institutions 0.46x; premium ₹2 (~−0.7%)",
+                gmp="₹2 (Alphave, 29-Dec 21:20)", gmp_pct=1.89, expected="~−0.7%",
+                book="day 2 1.40x — QIB 0.46x · NII 1.83x · retail 1.75x (HDFC Sky, 29-Dec 17:05)",
+                note=i.note + (
+                    " <strong>30 Dec read, day 2.</strong> Covered at <b>1.40x</b> (HDFC Sky 17:05; Alphave reads 1.35x "
+                    "later), but <b>institutions stood at 0.46x</b> and the premium halved to &#8377;2, ~&minus;0.7% "
+                    "after the haircut. <b>LEAN SKIP</b> stands."
+                ),
+            )
+        elif n.startswith("Shriram Food"):
+            i = replace(
+                i,
+                call="CLOSES TODAY — SKIP. Day 2: 5.72x; retail 2.23x; still no premium",
+                gmp="none (Alphave, 29-Dec evening)", gmp_pct=0.0,
+                book="day 2 5.72x — QIB 15.81x · NII 13.84x · retail 2.23x (HDFC Sky, 29-Dec 17:05)",
+                note=i.note + (
+                    " <strong>30 Dec read, day 2.</strong> 5.72x in all and retail, the bulk of the issue, now covered "
+                    "at 2.23x. The company has not changed and there is still no premium. <b>SKIP.</b>"
+                ),
+            )
+        out.append(i)
+    return out
+
+
+IPOS_2026_12_30 = _for_dec_30()
+
+LEAD_DEC_30 = (
+    "<strong>30 December &mdash; written on Tuesday&rsquo;s boards for Wednesday.</strong> "
+    "<strong>Closing today, day 2 at 17:05:</strong> Transline 3.30x with institutions at 0.79x, premium down to "
+    "&#8377;2.75 (~&minus;1.6%), LEAN SKIP; Oswal Cables 1.40x with institutions at 0.46x, premium &#8377;2 "
+    "(~&minus;0.7%), LEAN SKIP; Shriram Food 5.72x, no premium, SKIP. "
+    "<strong>Listing today:</strong> Supreet Chemicals, premium &#8377;8 (~+3.0%); Krishna Buildspace, &#8377;2 "
+    "(~&minus;1.1%); Sagar Defence, &#8377;0.5, SKIP. "
+    "<b>Nothing listed on Tuesday, so nothing is graded.</b> No new mainboard issue is on the board."
+)
+
+FOOTNOTE_DEC_30 = (
+    "<strong>Sources and times.</strong> Day-2 books: HDFC Sky, 29 Dec 17:05, one page per issue. Premiums: "
+    "Alphave, 29 Dec 15:30 for the three listing today, 20:55 and 21:20 for Transline and Oswal Cables. &#9888; "
+    "<b>Every premium comes from one tracker</b>, and regulators have told brokers to stop quoting them. "
+    "<b>No offer document and no allotment result was read.</b> SME issues were not read. "
+    "<strong>Haircut applied:</strong> 2.6 points off every premium: Supreet 5.63% &rarr; ~+3.0%; Krishna "
+    "Buildspace 1.47% &rarr; ~&minus;1.1%; Sagar Defence 0.5% &rarr; ~&minus;2.1%; Transline 1.04% &rarr; "
+    "~&minus;1.6%; Oswal Cables 1.89% &rarr; ~&minus;0.7%. Shriram uses the zero-premium base rate, &minus;6.6%."
+)
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -17019,6 +17120,8 @@ BY_DAY = {
     "2026-12-28": (IPOS_2026_12_28, LEAD_DEC_28, FOOTNOTE_DEC_28),
     # Written on Monday 28 Dec's boards for Tuesday 29 Dec; grades Anjali, cards Oswal Cables and Shriram Food.
     "2026-12-29": (IPOS_2026_12_29, LEAD_DEC_29, FOOTNOTE_DEC_29),
+    # Written on Tuesday 29 Dec's boards for Wednesday 30 Dec; three close and three list that day; nothing to grade.
+    "2026-12-30": (IPOS_2026_12_30, LEAD_DEC_30, FOOTNOTE_DEC_30),
 }
 
 

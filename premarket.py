@@ -3348,6 +3348,59 @@ PREMARKET_2026_12_29 = """<h2 id="pre-session-read">Pre-session read</h2>
 <p class="note"><strong>Company news they carried.</strong> Sona BLW approved &#8377;149 crore of new capacity for its driveline business; IRCTC declared an interim dividend of &#8377;6 a share; a Sudeep Pharma arm signed a binding outline deal worth $300&ndash;400 million with a South Korean battery-materials maker; Ceigall India won approval to raise &#8377;1,000 crore; Trident named Sunil Duggal group chief executive.</p>
 """
 
+PREMARKET_2026_12_30 = """<h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Wednesday 30 December, written off Tuesday&rsquo;s close. <strong>The Nifty 50 fell 0.46% to 25,274.85 on the year&rsquo;s last monthly expiry, on 15% more volume.</strong> It gave back Monday&rsquo;s gain and MarketSmith counted a second distribution day. <b>Only Pharma and Healthcare closed higher, of the seventeen indices we read.</b></p>
+<p class="sub"><strong>Breadth is read, not a gate.</strong> <b>27.62% of the scanned universe closes above its own 20-day average</b>, down from 28.66% on Monday and the lowest of the last ten readings. <b>Our own trend board for the Nifty has moved to Under Pressure; MarketSmith still says Confirmed Uptrend.</b> <b>New entries stay paused by the owner.</b> MarketSmith&rsquo;s pre-open note for Wednesday is not in this page. <b>Nothing on this page is an instruction to buy.</b></p>
+
+<h3 class="sub" id="pre-divergence">&#9888; Our board turned before MarketSmith&rsquo;s</h3>
+<p class="note"><strong>MarketSmith: Confirmed Uptrend, two distribution days</strong>, one more than on Monday. They repeat that a downgrade is possible if the count rises or the Nifty breaks support.</p>
+<p class="note"><strong>Our computed board: Nifty 50 Under Pressure, three distribution days.</strong> It read Confirmed Uptrend on Monday. <b>Pharma and Healthcare are the only two of our seventeen indices still in a confirmed uptrend.</b> Midcap 150, Auto, FMCG, Energy, Metal and Media read Downtrend.</p>
+<p class="note"><strong>The Nifty is 1.96% under its 20-day average on our board</strong>, against 1.55% on Monday. <b>26% of its members close above their own 20-day average</b>, the same as Monday and against 86% thirty sessions ago. Fourteen of the fifty rose and thirty-six fell.</p>
+
+<h3 class="sub" id="pre-rotation">What Tuesday actually did, across the full board</h3>
+<p class="sub">All seventeen indices read from the exchange archive and stamped 29 December.</p>
+<div class="scroll"><table><thead><tr><th class="l">index</th><th>29 Dec move</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>Pharma</b> &middot; Healthcare</td><td class="pass"><b>+0.54%</b> &middot; +0.38%</td><td class="l"><b>the only two higher</b>; Sun Pharma +0.86%, Cipla &minus;1.68%</td></tr>
+<tr><td class="l">Auto &middot; Smallcap 100 &middot; Midcap 150</td><td class="bad">&minus;0.10% &middot; &minus;0.14% &middot; &minus;0.17%</td><td class="l">smaller companies fell less than the Nifty</td></tr>
+<tr><td class="l">Consumer Durables &middot; Next 50</td><td class="bad">&minus;0.20% &middot; &minus;0.24%</td><td class="l"></td></tr>
+<tr><td class="l">FMCG &middot; IT &middot; Energy &middot; Financial Services</td><td class="bad">&minus;0.35% &middot; &minus;0.37% &middot; &minus;0.41% &middot; &minus;0.41%</td><td class="l">Tata Consumer &minus;2.58%</td></tr>
+<tr><td class="l"><b>Nifty 50</b></td><td class="bad"><b>&minus;0.46%</b></td><td class="l"><b>25,274.85; high 25,428.95, low 25,141.80; volume +15.10%</b>. Trent +1.65% led; Bharat Electronics &minus;3.33% was weakest</td></tr>
+<tr><td class="l">Metal &middot; Realty &middot; Bank</td><td class="bad">&minus;0.63% &middot; &minus;0.86% &middot; &minus;0.86%</td><td class="l">State Bank of India &minus;1.52%</td></tr>
+<tr><td class="l">Media &middot; <b>PSU Bank</b></td><td class="bad">&minus;1.12% &middot; <b>&minus;1.49%</b></td><td class="l"><b>PSU Bank was the day&rsquo;s worst</b></td></tr>
+<tr><td class="l">India VIX</td><td class="l">13.10, <b>+1.18%</b></td><td class="l"><b>deliberately kept off the sector chart</b>, it is not a sector</td></tr>
+</tbody></table></div>
+<p class="note"><strong>The cleanest sector trends.</strong> <b>Pharma (+6.69%) and Healthcare (+6.17%) are the only indices up over twenty sessions</b>, and the only two up over five. Media (&minus;7.05%), Realty (&minus;7.00%) and PSU Bank (&minus;6.40%) are the weakest over the month.</p>
+<p class="note"><strong>Institutional flows.</strong> <b>Foreign institutions were net buyers of &#8377;4,731 crore on Tuesday and domestic institutions net sellers of &#8377;2,094 crore.</b> <b>The five-session foreign sum turned positive at +&#8377;1,654 crore</b>, as 21 December&rsquo;s heavy selling dropped out of the window. The flow chart further down ends on Monday.</p>
+<p class="note"><strong>Overseas.</strong> The S&amp;P 500 closed down 0.34% on Tuesday and the Nasdaq Composite down 0.61%; the Dow was flat. Brent crude was near $87 early on Wednesday, India time.</p>
+
+<h3 class="sub" id="pre-gates">What the readings say on Wednesday morning</h3>
+<div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">status</th></tr></thead><tbody>
+<tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>27.62%</b> above their 20-day average, against a prior-five mean of <b>33.43%</b> &mdash; <b>5.81 points below it</b></td><td class="l bad"><span>WEAK &middot; read only</span></td></tr>
+<tr><td class="l"><b>The index trend</b></td><td class="l"><b>MarketSmith reads Confirmed Uptrend</b> with two distribution days. <b>Our computed board reads Under Pressure</b> with three</td><td class="l bad"><span>SPLIT</span></td></tr>
+<tr><td class="l"><b>The Nifty against its averages</b></td><td class="l"><b>1.96% under its 20-day</b> on our board; MarketSmith puts it 1.69% under its 21-day and 1.54% above its 50-day</td><td class="l bad"><span>UNDER</span></td></tr>
+<tr><td class="l"><b>New entries</b></td><td class="l"><b>Paused by the owner since Tuesday 22 December</b>, until the owner says otherwise</td><td class="l bad"><span>PAUSED</span></td></tr>
+</tbody></table></div>
+
+<h3 class="sub" id="pre-entries">What Tuesday did at the broker, and what happens at Wednesday&rsquo;s open</h3>
+<p class="sub">Read from the brokers during and after the session, not from our own records.</p>
+<p class="note"><strong>Five holdings were sold at Tuesday&rsquo;s open</strong>, in each account where the stop had been broken on Monday&rsquo;s close. Every sell filled.</p>
+<p class="note"><strong>No new position was opened on Tuesday.</strong> <b>Entries remain paused.</b> Idle cash was moved to the parking fund in the afternoon.</p>
+<p class="note"><strong>Wednesday&rsquo;s open.</strong> <b>No holding closed below its structural stop on Tuesday, so nothing is due to be sold at the open.</b> Every holding keeps its live stop at the broker.</p>
+
+<h3 class="sub" id="pre-scan">What the scan of Tuesday&rsquo;s close found</h3>
+<p class="note"><strong>All six scanners ran on Tuesday&rsquo;s closing prices</strong>, early on Wednesday because Tuesday evening&rsquo;s run was cut short. <b>The daily scan covered 1,219 names and produced 55 actionable names</b>, against 54 on Monday; the weekly scan, the two fund scans and the reversal scan produced none.</p>
+<p class="note"><strong>&#9888; Actionable means the chart passed, not that the name is ready to buy.</strong> <b>Most of these names have not been audited, and the last column says so.</b> A steady count while breadth keeps falling is not a stronger market.</p>
+<p class="note"><strong>&#9888; Names already held appear in the setup tables</strong> with an entry, a stop and a size as though they were new. <b>None of the table is to be bought</b>, and with entries paused nothing from it will be placed.</p>
+<p class="note"><strong>&#9888; The opening quote shown further down is Tuesday&rsquo;s</strong>; Wednesday&rsquo;s arrives before the open.</p>
+
+<h3 class="sub" id="pre-ms">MarketSmith, Tuesday 29 December &mdash; read in full</h3>
+<p class="note"><strong>&ldquo;Bears Strike on Expiry Day as Crude Spikes and Pharma Stocks Defy the Gloom.&rdquo;</strong> <b>Status unchanged: Confirmed Uptrend, now with two distribution days.</b> They point to Brent above $91, a weaker rupee and rising US yields, with PSU banks, media and realty leading the fall. The Nifty is 4.39% under its 52-week high; further weakness could test the 50-day average, they say.</p>
+<p class="note"><strong>Their sector read.</strong> <b>Pharma, Financial Services, FMCG, Realty and Auto in confirmed uptrends; Bank, Media, IT and Consumer Durables under pressure; Energy in a rally attempt; Metal in a downtrend.</b> <b>Over five sessions</b> medical systems led, up 4.98%, ahead of computer networking (+3.12%) and oil and gas pipelines (+2.79%). <b>Groups climbing fastest over the quarter:</b> material handling (second, from eleventh), ethical drugs (third from nineteenth), internet retail (sixth from forty-seventh), specialty retail (eighth from sixteenth) and generic drugs (ninth from fifty-sixth).</p>
+<p class="note"><strong>Their buy watchlist</strong> is unchanged: Aditya Infotech, Shivalik Bimetal, Rossell Techsys, Sedemac, Paras Defence, Aegis Logistics, Centum, Astra Microwave, Data Patterns, BHEL and Global Health. We do not buy from their lists in any case.</p>
+<p class="note"><strong>Their model portfolio rose 0.36% and made no changes.</strong> Welspun Corp +2.56% and Groww +2.13% were the best; Tips Music &minus;1.80% the worst.</p>
+<p class="note"><strong>Company news they carried.</strong> Solar Industries won export defence orders worth &#8377;3,400 crore over five years; Canara HSBC Life re-appointed its chief executive; Blue Dart received a tax show-cause notice proposing &#8377;136 crore of additions.</p>
+"""
+
 BY_DAY: dict[str, str] = {
     "2026-11-12": PREMARKET_2026_11_12,
     "2026-11-16": PREMARKET_2026_11_16,
@@ -3382,6 +3435,7 @@ BY_DAY: dict[str, str] = {
     # 25 Dec was an NSE holiday and 26-27 a weekend; the 28th is built on the 24th's close.
     "2026-12-28": PREMARKET_2026_12_28,
     "2026-12-29": PREMARKET_2026_12_29,
+    "2026-12-30": PREMARKET_2026_12_30,
 }
 
 
