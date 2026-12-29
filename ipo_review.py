@@ -16920,8 +16920,12 @@ def _for_dec_30() -> list[IPO]:
         if n.startswith("Supreet"):
             i = replace(
                 i,
-                call="LISTS TODAY, 30 Dec — premium ₹8 (~+3.0%), 42.7x to 45.2x book. If allotted, sell on listing",
+                call="LISTS TODAY, 30 Dec — premium ₹8 (~+3.0%), 45.2x book. If allotted, sell on listing",
                 gmp="₹8 (Alphave, 29-Dec 15:30)", gmp_pct=5.63, expected="~+3.0%",
+                flags=tuple(
+                    ("premium down from ₹15 to ₹8", t) if label.startswith("premium down") else (label, t)
+                    for label, t in i.flags
+                ),
                 note=i.note + (
                     " <strong>30 Dec read.</strong> Premium <b>&#8377;8 (5.6%, ~+3.0% after the haircut)</b>, "
                     "from &#8377;9 a day earlier. <b>Lists today.</b> No allotment result was read; if allotted, "

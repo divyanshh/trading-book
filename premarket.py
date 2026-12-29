@@ -3388,10 +3388,10 @@ PREMARKET_2026_12_30 = """<h2 id="pre-session-read">Pre-session read</h2>
 <p class="note"><strong>Wednesday&rsquo;s open.</strong> <b>No holding closed below its structural stop on Tuesday, so nothing is due to be sold at the open.</b> Every holding keeps its live stop at the broker.</p>
 
 <h3 class="sub" id="pre-scan">What the scan of Tuesday&rsquo;s close found</h3>
-<p class="note"><strong>All six scanners ran on Tuesday&rsquo;s closing prices</strong>, early on Wednesday because Tuesday evening&rsquo;s run was cut short. <b>The daily scan covered 1,219 names and produced 55 actionable names</b>, against 54 on Monday; the weekly scan, the two fund scans and the reversal scan produced none.</p>
+<p class="note"><strong>All six scanners ran on Tuesday&rsquo;s closing prices</strong>, early on Wednesday because Tuesday evening&rsquo;s run was cut short. <b>The daily scan covered 1,219 names and produced 55 actionable names</b>, against 54 on Monday; the weekly scan, the two fund scans and the reversal scan produced none. The 58 in the headline comes from the intraday scan, which is read by hand and not traded here.</p>
 <p class="note"><strong>&#9888; Actionable means the chart passed, not that the name is ready to buy.</strong> <b>Most of these names have not been audited, and the last column says so.</b> A steady count while breadth keeps falling is not a stronger market.</p>
 <p class="note"><strong>&#9888; Names already held appear in the setup tables</strong> with an entry, a stop and a size as though they were new. <b>None of the table is to be bought</b>, and with entries paused nothing from it will be placed.</p>
-<p class="note"><strong>&#9888; The opening quote shown further down is Tuesday&rsquo;s</strong>; Wednesday&rsquo;s arrives before the open.</p>
+<p class="note"><strong>&#9888; No opening quote is shown on this page</strong>; Wednesday&rsquo;s arrives before the open.</p>
 
 <h3 class="sub" id="pre-ms">MarketSmith, Tuesday 29 December &mdash; read in full</h3>
 <p class="note"><strong>&ldquo;Bears Strike on Expiry Day as Crude Spikes and Pharma Stocks Defy the Gloom.&rdquo;</strong> <b>Status unchanged: Confirmed Uptrend, now with two distribution days.</b> They point to Brent above $91, a weaker rupee and rising US yields, with PSU banks, media and realty leading the fall. The Nifty is 4.39% under its 52-week high; further weakness could test the 50-day average, they say.</p>
