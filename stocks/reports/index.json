@@ -1,5 +1,12 @@
 [
  {
+  "as_of": "2026-12-31",
+  "generated_at": "2026-12-30T17:50:44.563480+00:00",
+  "bytes": 832048,
+  "summary": "Entries PAUSED by the owner\nPaused since 22 December \u00b7 state BEAR \u00b7 breadth 23.23% vs prior-5 mean 31.08% [informational \u2014 not a gate since 2026-12-21] \u00b7 follow-through gate OPEN \u00b7 Nifty -2.24% vs 20MA \u00b7 2 distribution days per MarketSmith \u00b7 no follow-through day \u00b7 MarketSmith CONFIRMED_UPTREND \u00b7 prices through 2026-12-30 \u00b7 read at 2026-12-30 19:13 IST. The market gates are open; no new buys until the owner resumes.\nMarket breadth: The last ten readings 10 shown\nInstitutional flows: 30 session(s), from nse:fiidiiTradeReact. NSE publishes the latest session only and carries all four legs; the history behind it is backfilled from a source that publishes nets alone, which is why the buy and sell columns stop. 30 shown\nLarge caps in an uptrend: 24 of 50 priced index members above their 50-day average. Candles are the last 40 sessions. 24 shown\nTIS setups: SWING 43 shown, WEEKLY 7 shown, ETF 0 shown, ETF_WEEKLY 0 shown\nOther scanners: STRIKE 43 shown, REVERSAL 0 shown\nWhat ran: 94 names moved 3% or more; showing 15. 15 shown, Themes: sectors with two or more of the 94 movers. This is what the list is read for 17 shown\nRegime by index: Broad indices 4 shown, Sectors 13 shown\nWhat the gate refused: never triggered 179 \u00b7 stopped 49 \u00b7 open 132 \u00b7 no bars yet 16 360 shown\nWhat is holding up: Holding up 8 shown, Taking the damage 8 shown\nAt their 52-week highs: Showing 40 of 278. 'in scan' is tonight's verdict from whichever scanner saw it first; 'not seen' means no scanner derived levels. 40 shown\nNews: \nOpen trades: 26 open, 22 with a stop that has moved, 3 with NO stop recorded. 'locked' is where the stop sits relative to entry in units of the original risk 26 shown\nHow the market opened: \nMarketSmith: MarketSmith's Buy Watchlist. Our universe holds tickers and the mail publishes company names, so a blank 'in our universe' is an unmatched name, not an absent one 13 shown, Model portfolio moves 6 shown\nIPOs \u2014 mainboard: \nExchange filings: \nBroker coverage: ",
+  "path": "/api/v1/reports/2026-12-31.html"
+ },
+ {
   "as_of": "2026-12-30",
   "generated_at": "2026-12-29T23:20:49.156120+00:00",
   "bytes": 1003482,
