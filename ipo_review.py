@@ -17011,6 +17011,152 @@ FOOTNOTE_DEC_30 = (
     "~&minus;1.6%; Oswal Cables 1.89% &rarr; ~&minus;0.7%. Shriram uses the zero-premium base rate, &minus;6.6%."
 )
 
+def _for_dec_31() -> list[IPO]:
+    """31 December, written on Wednesday 30 Dec's boards for Thursday.
+
+    Listing prints: NSE's 30-Dec closing file. Final books: HDFC Sky 16:59
+    (Transline, Oswal) and Alphave 20:05 (Shriram). Premiums: Alphave,
+    21:20. Derived off the 30-Dec cards."""
+    from dataclasses import replace
+
+    out = []
+    for i in IPOS_2026_12_30:
+        n = i.name
+        if n.startswith("Supreet"):
+            i = replace(
+                i,
+                call="LISTED 30 Dec — ₹153.00 on NSE (+7.75%), closed ₹143.38; the haircut said ~+3.0%",
+                tone="pass",
+                expected="~+3.0% was expected · it listed at +7.75%",
+                horizon="closed — listed 30 Dec",
+                stats=(("issue price", "₹142"),
+                       ("listing price", "₹153.00 NSE (exchange file)"),
+                       ("listing gain", "+7.75%"),
+                       ("first close", "₹143.38 (+0.97% on issue)"),
+                       ("haircut said", "~+3.0%")),
+                flags=(("listed above the issue price", "pass"),
+                       ("the haircut understated it by 4.7 points", "warn"),
+                       ("most of the gain was gone by the close", "warn")),
+                note=i.note + (
+                    " <strong>31 Dec grade.</strong> Listed Wednesday 30 Dec at <b>&#8377;153.00 on NSE against "
+                    "&#8377;142, +7.75%</b>. It touched &#8377;162.00, fell to &#8377;141.03 and <b>closed at "
+                    "&#8377;143.38, +0.97% on the issue price</b>. Selling on listing was the right plan. "
+                    "<b>Whether we were allotted was not read.</b>"
+                ),
+            )
+        elif n.startswith("Krishna"):
+            i = replace(
+                i,
+                call="LISTED 30 Dec — ₹138.99 on NSE (+2.20%), closed ₹132.21; the haircut said ~−1.1%",
+                tone="warn",
+                expected="~−1.1% was expected · it listed at +2.20%",
+                horizon="closed — listed 30 Dec",
+                stats=(("issue price", "₹136"),
+                       ("listing price", "₹138.99 NSE (exchange file)"),
+                       ("listing gain", "+2.20%"),
+                       ("first close", "₹132.21 (−2.79% on issue)"),
+                       ("haircut said", "~−1.1%")),
+                flags=(("listed a little above the issue price", "pass"),
+                       ("the haircut understated it by 3.3 points", "warn"),
+                       ("closed below the issue price", "fail")),
+                note=i.note + (
+                    " <strong>31 Dec grade.</strong> Listed Wednesday 30 Dec at <b>&#8377;138.99 on NSE against "
+                    "&#8377;136, +2.20%</b>. That was the day&rsquo;s high. It <b>closed at &#8377;132.21, 2.79% "
+                    "under the issue price</b>. <b>Whether we were allotted was not read.</b>"
+                ),
+            )
+        elif n.startswith("Sagar Defence"):
+            i = replace(
+                i,
+                call="LISTED 30 Dec — ₹105.00 on NSE (+7.14%), closed ₹97.11, under the issue price; the haircut said ~−2.1%",
+                tone="warn",
+                expected="~−2.1% was expected · it listed at +7.14%",
+                horizon="closed — listed 30 Dec",
+                stats=(("issue price", "₹98"),
+                       ("listing price", "₹105.00 NSE (exchange file)"),
+                       ("listing gain", "+7.14%"),
+                       ("first close", "₹97.11 (−0.91% on issue)"),
+                       ("haircut said", "~−2.1%")),
+                flags=(("⚠ the haircut understated it by 9.2 points", "fail"),
+                       ("the SKIP missed a 7% opening", "warn"),
+                       ("closed below the issue price", "warn")),
+                note=i.note + (
+                    " <strong>31 Dec grade.</strong> Listed Wednesday 30 Dec at <b>&#8377;105.00 on NSE against "
+                    "&#8377;98, +7.14%</b>, when the premium had said almost nothing. <b>The SKIP missed that "
+                    "opening.</b> The gain did not last: it fell as low as &#8377;94.75 and <b>closed at "
+                    "&#8377;97.11, 0.91% under the issue price</b>. Nothing was applied for on our call."
+                ),
+            )
+        elif n.startswith("Transline"):
+            i = replace(
+                i,
+                call="CLOSED 30 Dec at 12.19x — LEAN SKIP stood; institutions only 1.64x, premium ₹2.75 (~−1.6%). Lists 4 Jan",
+                gmp="₹2.75 (Alphave, 30-Dec 21:20)", gmp_pct=1.04, expected="~−1.6%",
+                horizon="closed for bids — lists Mon 4 Jan (tentative)",
+                book="final 12.19x — QIB 1.64x · NII 36.42x · retail 7.84x (HDFC Sky, 30-Dec 16:59)",
+                note=i.note + (
+                    " <strong>31 Dec read, final book.</strong> Bids closed at <b>12.19x</b>, and most of it came from "
+                    "large individual bidders at 36.42x. <b>Institutions finished at only 1.64x.</b> The premium did "
+                    "not move from &#8377;2.75, below zero after the haircut. We said it would take institutions well "
+                    "past 1x to change the call; 1.64x is not that. <b>LEAN SKIP stood.</b> Graded after it lists."
+                ),
+            )
+        elif n.startswith("Oswal Cables"):
+            i = replace(
+                i,
+                call="CLOSED 30 Dec at 6.08x — LEAN SKIP stood; institutions 1.46x, premium ₹1.5 (~−1.2%). Lists 4 Jan",
+                gmp="₹1.5 (Alphave, 30-Dec 21:20)", gmp_pct=1.42, expected="~−1.2%",
+                horizon="closed for bids — lists Mon 4 Jan (tentative)",
+                book="final 6.08x — QIB 1.46x · NII 14.59x · retail 5.08x (HDFC Sky, 30-Dec 16:59)",
+                note=i.note + (
+                    " <strong>31 Dec read, final book.</strong> Bids closed at <b>6.08x</b> (HDFC Sky 16:59; Alphave "
+                    "reads 5.89x), with <b>institutions at 1.46x</b>. The premium slipped again, to &#8377;1.5. "
+                    "<b>LEAN SKIP stood.</b> Graded after it lists."
+                ),
+            )
+        elif n.startswith("Shriram Food"):
+            i = replace(
+                i,
+                call="CLOSED 30 Dec at 12.51x — SKIP stood; still no premium. Lists 4 Jan",
+                gmp="none (Alphave, 30-Dec 21:20)", gmp_pct=0.0,
+                horizon="closed for bids — lists Mon 4 Jan (tentative)",
+                book="final 12.51x — QIB 23.03x · NII 24.68x · retail 7.34x (Alphave, 30-Dec 20:05)",
+                note=i.note + (
+                    " <strong>31 Dec read, final book.</strong> Bids closed at <b>12.51x, with institutions at "
+                    "23.03x</b>, the strongest institutional book of the three. No premium was ever posted. "
+                    "<b>&#9888; On 24 December a similar institutional book beat a thin premium</b>, so this is the "
+                    "call most likely to be wrong. <b>SKIP stood</b> on the company. Graded after it lists."
+                ),
+            )
+        out.append(i)
+    return out
+
+
+IPOS_2026_12_31 = _for_dec_31()
+
+LEAD_DEC_31 = (
+    "<strong>31 December &mdash; written on Wednesday&rsquo;s boards for Thursday.</strong> "
+    "<strong>Three listed on Wednesday, and all three opened above their issue price:</strong> Supreet Chemicals "
+    "&#8377;153.00 (+7.75%), Sagar Defence &#8377;105.00 (+7.14%), Krishna Buildspace &#8377;138.99 (+2.20%). "
+    "<b>None held it.</b> By the close Supreet was up 0.97% and the other two were below the issue price. "
+    "Our estimates were too low on all three, and the SKIP on Sagar Defence missed a 7% opening. "
+    "<strong>Three closed for bids:</strong> Transline 12.19x, Oswal Cables 6.08x, Shriram Food 12.51x. "
+    "The calls stood: LEAN SKIP, LEAN SKIP, SKIP. All three are due to list on Monday 4 January. "
+    "<b>No mainboard issue is open and none is scheduled in the next seven days.</b>"
+)
+
+FOOTNOTE_DEC_31 = (
+    "<strong>Sources and times.</strong> Listing prices, highs, lows and closes: NSE&rsquo;s own closing file for "
+    "30 Dec. BSE prints were not read. Final books: HDFC Sky, 30 Dec 16:59, for Transline and Oswal Cables; Alphave, "
+    "30 Dec 20:05, for Shriram Food. The exchanges&rsquo; final tallies may differ slightly. Premiums: Alphave, "
+    "30 Dec 21:20. &#9888; <b>Every premium comes from one tracker</b>, and regulators have told brokers to stop "
+    "quoting them. <b>No offer document and no allotment result was read.</b> SME issues and the NDR InvIT trust, "
+    "which also listed on Wednesday, were not reviewed. <strong>Haircut applied:</strong> 2.6 points off every "
+    "premium: Transline 1.04% &rarr; ~&minus;1.6%; Oswal Cables 1.42% &rarr; ~&minus;1.2%. Shriram uses the "
+    "zero-premium base rate, &minus;6.6%. <strong>How the haircut did on Wednesday&rsquo;s three:</strong> low by "
+    "4.7, 3.3 and 9.2 points."
+)
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -17126,6 +17272,7 @@ BY_DAY = {
     "2026-12-29": (IPOS_2026_12_29, LEAD_DEC_29, FOOTNOTE_DEC_29),
     # Written on Tuesday 29 Dec's boards for Wednesday 30 Dec; three close and three list that day; nothing to grade.
     "2026-12-30": (IPOS_2026_12_30, LEAD_DEC_30, FOOTNOTE_DEC_30),
+    "2026-12-31": (IPOS_2026_12_31, LEAD_DEC_31, FOOTNOTE_DEC_31),
 }
 
 
