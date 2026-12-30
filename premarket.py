@@ -3437,8 +3437,8 @@ PREMARKET_2026_12_31 = """<h2 id="pre-session-read">Pre-session read</h2>
 
 <h3 class="sub" id="pre-entries">What Wednesday did at the broker</h3>
 <p class="sub">Read from the brokers during and after the session, not from our own records.</p>
-<p class="note"><strong>Ten holdings were sold on Wednesday.</strong> <b>SBC Exports fell about 17% within minutes around 10:04 and its protective stops sold it</b>; it touched the day&rsquo;s 20% limit and closed 16.8% lower. Laurus Labs was also sold by its protective stop. The other eight were sold during the session as the owner tightened exits in a weak market. Every sell filled.</p>
-<p class="note"><strong>No new position was opened.</strong> <b>Entries remain paused.</b> The sale money was moved to the parking fund the same day. Every remaining holding keeps its live stop at the broker.</p>
+<p class="note"><strong>Ten holdings were sold on Wednesday and every sell filled.</strong> No new position was opened, and <b>entries remain paused</b>.</p>
+<p class="note"><strong>SBC Exports was the day&rsquo;s sharpest fall among them.</strong> It dropped about 17% within minutes around 10:04, touched its 20% limit and closed 16.8% lower. No exchange filing explained it.</p>
 
 <h3 class="sub" id="pre-scan">What the scan of Wednesday&rsquo;s close found</h3>
 <p class="note"><strong>All six scanners ran on Wednesday&rsquo;s closing prices.</strong> <b>The daily scan covered 1,224 names and produced 43 actionable names</b>, against 55 on Tuesday; the weekly scan, the two fund scans and the reversal scan produced none.</p>
