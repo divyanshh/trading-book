@@ -17170,6 +17170,7 @@ def _for_jan_1() -> list[IPO]:
         if n.startswith("Transline"):
             i = replace(
                 i,
+                apply_as="nothing to do — bids closed 30 Dec",
                 call="CLOSED at 12.19x — LEAN SKIP stands; premium down to ₹1.75 (~−1.9%). Lists 4 Jan",
                 gmp="₹1.75 (Alphave, 31-Dec 20:05)", gmp_pct=0.66, expected="~−1.9%",
                 note=i.note + (
@@ -17180,6 +17181,7 @@ def _for_jan_1() -> list[IPO]:
         elif n.startswith("Oswal Cables"):
             i = replace(
                 i,
+                apply_as="nothing to do — bids closed 30 Dec",
                 call="CLOSED at 6.08x — LEAN SKIP stands; premium ₹2 (~−0.7%). Lists 4 Jan",
                 gmp="₹2 (Alphave, 31-Dec 20:05)", gmp_pct=1.89, expected="~−0.7%",
                 note=i.note + (
@@ -17190,6 +17192,7 @@ def _for_jan_1() -> list[IPO]:
         elif n.startswith("Shriram Food"):
             i = replace(
                 i,
+                apply_as="nothing to do — bids closed 30 Dec",
                 call="CLOSED at 12.51x — SKIP stands; still no premium. Lists 4 Jan",
                 gmp="none (Alphave, 31-Dec 20:05)", gmp_pct=0.0,
                 note=i.note + (
