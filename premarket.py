@@ -3504,6 +3504,55 @@ PREMARKET_2027_01_01 = """<h2 id="pre-session-read">Pre-session read</h2>
 <p class="note"><strong>Company news they carried.</strong> Transrail Lighting won orders worth &#8377;674 crore; Data Patterns won a &#8377;148.17 crore radar order; Enviro Infra won a &#8377;170 crore water project; Rajesh Power signed a &#8377;3,436 crore agreement with the Gujarat government; HDFC Life received a &#8377;143.62 crore GST demand for FY23.</p>
 """
 
+PREMARKET_2027_01_04 = """<h2 id="pre-session-read">Pre-session read</h2>
+<p class="lead">Monday 4 January, written off Friday&rsquo;s close. <strong>The Nifty 50 slipped 0.14% to 25,275.50 on the first session of 2027.</strong> It opened 0.41% lower after oil jumped and US shares fell, then won most of that back. <b>Three of the seventeen indices we read finished higher: Auto, FMCG and the Smallcap 100.</b> Volume was 36.5% below Thursday&rsquo;s, so MarketSmith reads a lack of conviction on either side.</p>
+<p class="sub"><strong>Breadth is read, not a gate.</strong> <b>32.09% of the scanned universe closes above its own 20-day average</b>, up from 28.16% on Thursday and 23.23% on Wednesday. <b>It is above the mean of its last five readings for the first time in the ten shown.</b> <b>Our own trend board still reads the Nifty as Under Pressure; MarketSmith says Confirmed Uptrend.</b> <b>New entries stay paused by the owner.</b> MarketSmith&rsquo;s pre-open note for Monday is not in this page. <b>Nothing on this page is an instruction to buy.</b></p>
+
+<h3 class="sub" id="pre-divergence">&#9888; More shares are recovering, but the Nifty is still under its 20-day average</h3>
+<p class="note"><strong>The Nifty is 0.99% under its 20-day average on our board.</strong> MarketSmith puts it 1.32% under its 21-day and 0.99% above its 50-day. They say a close above the 21-day on higher volume would revive the recovery, and a decisive break below the 50-day would weaken the trend.</p>
+<p class="note"><strong>Their status did not change: Confirmed Uptrend, two distribution days.</strong> They repeat that they may downgrade if the count rises or key support breaks. <b>Our computed board counts three.</b></p>
+<p class="note"><strong>Pharma and Healthcare are still our only two confirmed uptrends.</strong> Midcap 150, Auto, FMCG, Energy, Metal and Media read Downtrend. <b>30% of the Nifty&rsquo;s members close above their own 20-day average</b>, against 84% thirty sessions ago.</p>
+
+<h3 class="sub" id="pre-rotation">What Friday actually did, across the full board</h3>
+<p class="sub">All seventeen indices read from the exchange archive and stamped 1 January.</p>
+<div class="scroll"><table><thead><tr><th class="l">index</th><th>1 Jan move</th><th class="l">note</th></tr></thead><tbody>
+<tr><td class="l"><b>Auto</b> &middot; FMCG &middot; Smallcap 100</td><td class="pass"><b>+0.51%</b> &middot; +0.40% &middot; +0.07%</td><td class="l"><b>the only three higher</b>; Eicher Motors +4.25%, Nestle India +2.04%</td></tr>
+<tr><td class="l">Consumer Durables &middot; <b>Nifty 50</b></td><td class="bad">&minus;0.01% &middot; <b>&minus;0.14%</b></td><td class="l"><b>25,275.50; high 25,339.95, low 25,138.80</b>. SBI Life &minus;2.74% was weakest</td></tr>
+<tr><td class="l">Midcap 150 &middot; Financial Services &middot; Bank</td><td class="bad">&minus;0.16% &middot; &minus;0.17% &middot; &minus;0.19%</td><td class="l">Axis Bank +1.53%, State Bank of India &minus;1.20%</td></tr>
+<tr><td class="l">Healthcare &middot; Pharma &middot; Next 50</td><td class="bad">&minus;0.23% &middot; &minus;0.25% &middot; &minus;0.26%</td><td class="l">Cipla &minus;1.74%</td></tr>
+<tr><td class="l">Media &middot; Energy &middot; IT</td><td class="bad">&minus;0.33% &middot; &minus;0.51% &middot; &minus;0.65%</td><td class="l"></td></tr>
+<tr><td class="l">Metal &middot; PSU Bank &middot; <b>Realty</b></td><td class="bad">&minus;0.80% &middot; &minus;0.96% &middot; <b>&minus;0.97%</b></td><td class="l">Metal and Realty had led Thursday&rsquo;s rise</td></tr>
+<tr><td class="l">India VIX</td><td class="l">13.28, <b>&minus;0.62%</b></td><td class="l"><b>deliberately kept off the sector chart</b>, it is not a sector</td></tr>
+</tbody></table></div>
+<p class="note"><strong>The cleanest sector trends.</strong> Over twenty sessions <b>Pharma (+4.42%) and Healthcare (+3.87%) still lead</b>, though Pharma has slipped 0.84% over the last five.</p>
+<p class="note"><strong>Institutional flows.</strong> <b>Foreign institutions were net sellers of &#8377;684 crore on Friday and domestic institutions net sellers of &#8377;1,216 crore.</b> The five-session foreign sum is +&#8377;6,469 crore, against +&#8377;5,297 crore on Thursday.</p>
+<p class="note"><strong>Overseas.</strong> US markets were shut on Friday for New Year&rsquo;s Day. On Thursday the S&amp;P 500 lost 0.90% to 7,265.61, a fourth straight fall. Brent crude jumped 7.1% to $90.33 on reports of possible new US strikes on Iran, and the US 10-year yield rose to 5.20%. <b>Two days of weekend news sit between this page and the open.</b></p>
+
+<h3 class="sub" id="pre-gates">What the readings say on Monday morning</h3>
+<div class="scroll"><table><thead><tr><th class="l">reading</th><th class="l">value</th><th class="l">status</th></tr></thead><tbody>
+<tr><td class="l"><b>Market breadth</b>, whole scanned universe</td><td class="l"><b>32.09%</b> above their 20-day average, against a prior-five mean of <b>27.96%</b> &mdash; <b>4.13 points above it</b></td><td class="l"><span>RISING &middot; read only</span></td></tr>
+<tr><td class="l"><b>The index trend</b></td><td class="l"><b>MarketSmith reads Confirmed Uptrend</b> with two distribution days. <b>Our computed board reads Under Pressure</b> with three</td><td class="l bad"><span>SPLIT</span></td></tr>
+<tr><td class="l"><b>The Nifty against its averages</b></td><td class="l"><b>0.99% under its 20-day</b> on our board; MarketSmith puts it 1.32% under its 21-day and 0.99% above its 50-day</td><td class="l bad"><span>UNDER</span></td></tr>
+<tr><td class="l"><b>New entries</b></td><td class="l"><b>Paused by the owner since Tuesday 22 December</b>, until the owner says otherwise</td><td class="l bad"><span>PAUSED</span></td></tr>
+</tbody></table></div>
+
+<h3 class="sub" id="pre-entries">What Friday did at the broker</h3>
+<p class="note"><strong>No order was placed on Friday.</strong> Nothing was bought or sold, and <b>entries remain paused</b>.</p>
+
+<h3 class="sub" id="pre-scan">What the scan of Friday&rsquo;s close found</h3>
+<p class="note"><strong>The daily scan covered 1,232 names and produced 37 actionable names</strong>, against 38 on Thursday. <b>The weekly scan, the two fund scans and the reversal scan produced none.</b></p>
+<p class="note"><strong>&#9888; Actionable means the chart passed, not that the name is ready to buy.</strong> <b>Most of these names have not been audited, and the last column says so.</b></p>
+<p class="note"><strong>&#9888; Names already held appear in the setup tables</strong> with an entry, a stop and a size as though they were new. <b>None of the table is to be bought</b>, and with entries paused nothing from it will be placed.</p>
+<p class="note"><strong>&#9888; No opening quote is shown on this page</strong>; Monday&rsquo;s arrives before the open.</p>
+
+<h3 class="sub" id="pre-ms">MarketSmith, Friday 1 January &mdash; read in full</h3>
+<p class="note"><strong>&ldquo;Crude Spike Sours New Year Debut as Nifty Clings to Key Support Zone.&rdquo;</strong> They blame crude above $90 a barrel on renewed tension between the United States and Iran. 21 of the Nifty&rsquo;s stocks rose and 28 fell. The Nifty is 4.16% under its 52-week high.</p>
+<p class="note"><strong>Their sector read is unchanged from Thursday.</strong> <b>Pharma, Financial Services, Realty and Auto in confirmed uptrends; Bank, Media, IT and FMCG under pressure; Energy, Metal and Consumer Durables in downtrends.</b> <b>Over five sessions</b> material handling led, up 5.04%, ahead of security (+5.03%) and specialty retail (+3.65%). <b>Groups climbing fastest over the quarter:</b> material handling (second, from eleventh), ethical drugs (third from nineteenth), internet retail (fifth from forty-seventh), specialty retail (seventh from sixteenth) and generic drugs (ninth from fifty-sixth).</p>
+<p class="note"><strong>Their buy watchlist</strong> dropped Paras Defence. It now lists Aditya Infotech, Shivalik Bimetal, Rossell Techsys, Sedemac, Aegis Logistics, Centum, Astra Microwave, Data Patterns, BHEL and Global Health. We do not buy from their lists in any case.</p>
+<p class="note"><strong>Their model portfolio gained 1.09% over the week</strong>, while the Nifty slipped 0.02%. Trent +6.60% and Sona BLW +5.27% were the best; Navin Fluorine &minus;6.80% the worst. Paras Defence was their only change.</p>
+<p class="note"><strong>Company news they carried.</strong> KPI Green won a 500 MW solar contract from NTPC; Alembic Pharmaceuticals got a tentative US approval for its generic of Ibrance; Fischer Medical won an order worth at least $25 million for 50 MRI systems.</p>
+"""
+
 BY_DAY: dict[str, str] = {
     "2026-11-12": PREMARKET_2026_11_12,
     "2026-11-16": PREMARKET_2026_11_16,
@@ -3541,6 +3590,8 @@ BY_DAY: dict[str, str] = {
     "2026-12-30": PREMARKET_2026_12_30,
     "2026-12-31": PREMARKET_2026_12_31,
     "2027-01-01": PREMARKET_2027_01_01,
+    # Built on Friday 1 Jan's close; 2-3 Jan a weekend.
+    "2027-01-04": PREMARKET_2027_01_04,
 }
 
 

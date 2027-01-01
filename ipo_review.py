@@ -17228,6 +17228,74 @@ FOOTNOTE_JAN_1 = (
     "&minus;6.6%. The haircut was too low on all three of 30 December&rsquo;s listings."
 )
 
+def _for_jan_4() -> list[IPO]:
+    """4 January 2027, written on Friday 1 Jan's boards for Monday: all three
+    list that day. Premiums: Alphave, stamped 1-Jan 21:20."""
+    from dataclasses import replace
+
+    out = []
+    for i in IPOS_2027_01_01:
+        n = i.name
+        if n.startswith("Transline"):
+            i = replace(
+                i,
+                call="LISTS MON 4 JAN — LEAN SKIP stood; premium ₹1.5 (~−2.0%)",
+                gmp="₹1.5 (Alphave, 1-Jan 21:20)", gmp_pct=0.57, expected="~−2.0%",
+                horizon="lists Mon 4 Jan (tentative)",
+                note=i.note + (
+                    " <strong>4 Jan read, listing day.</strong> The premium slipped again, to <b>&#8377;1.5</b>, about "
+                    "&minus;2.0% after the haircut. <b>LEAN SKIP stood.</b> Graded on Tuesday&rsquo;s page."
+                ),
+            )
+        elif n.startswith("Oswal Cables"):
+            i = replace(
+                i,
+                call="LISTS MON 4 JAN — LEAN SKIP stood; premium ₹2 (~−0.7%)",
+                gmp="₹2 (Alphave, 1-Jan 21:20)", gmp_pct=1.89, expected="~−0.7%",
+                horizon="lists Mon 4 Jan (tentative)",
+                note=i.note + (
+                    " <strong>4 Jan read, listing day.</strong> The premium held at <b>&#8377;2</b>, about &minus;0.7% "
+                    "after the haircut. <b>LEAN SKIP stood.</b> Graded on Tuesday&rsquo;s page."
+                ),
+            )
+        elif n.startswith("Shriram Food"):
+            i = replace(
+                i,
+                call="LISTS MON 4 JAN — SKIP stood; no premium ever posted",
+                gmp="none (Alphave, 1 Jan)", gmp_pct=0.0,
+                horizon="lists Mon 4 Jan (tentative)",
+                note=i.note + (
+                    " <strong>4 Jan read, listing day.</strong> Still no premium. Institutions bid 23.03x, so this is "
+                    "the call most likely to be wrong. <b>SKIP stood.</b> Graded on Tuesday&rsquo;s page."
+                ),
+            )
+        out.append(i)
+    assert len(out) == 3
+    return out
+
+
+IPOS_2027_01_04 = _for_jan_4()
+
+LEAD_JAN_4 = (
+    "<strong>4 January &mdash; written on Friday&rsquo;s boards for Monday.</strong> "
+    "<strong>Three mainboard issues are due to list today:</strong> Transline (issue price &#8377;265), Oswal Cables "
+    "(&#8377;106) and Shriram Food (&#8377;57). <b>Our calls stood:</b> LEAN SKIP, LEAN SKIP, SKIP. Premiums are "
+    "thin at &#8377;1.5, &#8377;2 and none, which points to openings near or a little below the issue price. "
+    "<b>Anyone allotted: selling on listing was the plan for all three.</b> "
+    "<b>No mainboard issue is open, and the tracker shows none opening in the next seven days.</b>"
+)
+
+FOOTNOTE_JAN_4 = (
+    "<strong>Sources and times.</strong> Premiums, listing dates and the upcoming list: Alphave, 1 Jan (premiums "
+    "stamped 21:20). Final books are the 30 December readings: HDFC Sky 16:59 for Transline and Oswal Cables, Alphave "
+    "20:05 for Shriram Food. Listing dates are the tracker&rsquo;s and are tentative. &#9888; <b>Every premium comes "
+    "from one tracker</b>, and regulators have told brokers to stop quoting them. <b>No offer document and no "
+    "allotment result was read.</b> SME issues were not reviewed. <strong>Haircut applied:</strong> 2.6 points off "
+    "every premium: Transline 0.57% &rarr; ~&minus;2.0%; Oswal Cables 1.89% &rarr; ~&minus;0.7%. Shriram uses the "
+    "zero-premium base rate, &minus;6.6%. <strong>&#9888; The haircut was too low on all three of 30 "
+    "December&rsquo;s listings</strong>, by 3 to 9 points."
+)
+
 BY_DAY = {
     "2026-09-23": (IPOS_2026_09_23, LEAD, FOOTNOTE),
     "2026-09-24": (IPOS_2026_09_24, LEAD_24, FOOTNOTE_24),
@@ -17346,6 +17414,8 @@ BY_DAY = {
     "2026-12-31": (IPOS_2026_12_31, LEAD_DEC_31, FOOTNOTE_DEC_31),
     # Written on Thursday 31 Dec's boards for Friday 1 Jan; nothing new listed.
     "2027-01-01": (IPOS_2027_01_01, LEAD_JAN_1, FOOTNOTE_JAN_1),
+    # Written on Friday 1 Jan's boards for Monday 4 Jan; all three list that day.
+    "2027-01-04": (IPOS_2027_01_04, LEAD_JAN_4, FOOTNOTE_JAN_4),
 }
 
 
